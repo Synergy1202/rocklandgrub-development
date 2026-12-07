@@ -377,7 +377,17 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 const SUPABASE_URL      = 'https://lkslkwyphvntsfkuurar.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_dm4FTS8JJpwa6JoVjZ03Aw_e5ekLDNx';
 
-const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
+// Development-only mode: keep all test bookings in this browser, never in production Supabase.
+const DEMO_MODE = true;
+const DEMO_RESERVATIONS_KEY = 'rockland_grub_demo_reservations';
+const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
+function readDemoRows(key){
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+}
+function writeDemoRows(key, rows){
+  try { localStorage.setItem(key, JSON.stringify(rows)); return true; } catch { return false; }
+}
+const sb = (!DEMO_MODE && window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
@@ -447,6 +457,22 @@ function earliestMinDate(){
 /* ── 28-day availability pre-check (mini calendar) ── */
 async function loadAvailabilityMap(){
   availabilityMap = new Map();
+  if (DEMO_MODE){
+    const start = todayISO(0), end = todayISO(35);
+    const reservations = readDemoRows(DEMO_RESERVATIONS_KEY);
+    const catering = readDemoRows(DEMO_CATERING_KEY);
+    const acc = new Map();
+    reservations.filter(r => r.status !== 'cancelled' && r.date >= start && r.date <= end).forEach(r => {
+      const e = acc.get(r.date) || { reserved:0, catering:0 };
+      e.reserved += Number(r.party_size) || 0; acc.set(r.date, e);
+    });
+    catering.filter(r => r.status === 'confirmed' && r.event_date >= start && r.event_date <= end).forEach(r => {
+      const e = acc.get(r.event_date) || { reserved:0, catering:0 };
+      e.catering += Number(r.seats_blocked) || Number(r.guest_count) || 0; acc.set(r.event_date, e);
+    });
+    availabilityMap = acc;
+    return;
+  }
   if (!sb) return;
   const start = todayISO(0);
   const end   = todayISO(35); // include trailing days of week 5 for alignment safety
@@ -617,6 +643,15 @@ dateInput.addEventListener('change', async () => {
 async function loadBookedForDate(iso){
   bookedToday = [];
   cateringBlocked = 0;
+  if (DEMO_MODE){
+    bookedToday = readDemoRows(DEMO_RESERVATIONS_KEY)
+      .filter(r => r.date === iso && r.status !== 'cancelled')
+      .map(r => ({ time_slot:r.time_slot, party_size:Number(r.party_size) || 0 }));
+    cateringBlocked = readDemoRows(DEMO_CATERING_KEY)
+      .filter(r => r.event_date === iso && r.status === 'confirmed')
+      .reduce((sum,r) => sum + (Number(r.seats_blocked) || Number(r.guest_count) || 0), 0);
+    return;
+  }
   if (!sb) return;
   try {
     const [resReq, catReq] = await Promise.all([
@@ -818,6 +853,17 @@ async function attemptInsert(payload){
       submitBtn.disabled = false;
       return;
     }
+  } else if (DEMO_MODE){
+    const rows = readDemoRows(DEMO_RESERVATIONS_KEY);
+    rows.push({ ...payload, id:'demo-' + Date.now(), status:'pending', created_at:new Date().toISOString() });
+    if (!writeDemoRows(DEMO_RESERVATIONS_KEY, rows)){
+      showError('Your browser could not save this demo booking. Please check browser storage.', false);
+      submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
+      submitBtn.disabled = false;
+      return;
+    }
+    await loadBookedForDate(selectedDate);
+    await loadAvailabilityMap();
   }
 
   // Real success — set rate-limit so rapid resubmits are blocked
