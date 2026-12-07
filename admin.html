@@ -367,7 +367,17 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
 const SUPABASE_URL      = 'https://lkslkwyphvntsfkuurar.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_dm4FTS8JJpwa6JoVjZ03Aw_e5ekLDNx';
 
-const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
+// Development-only mode. Prevent this admin page from connecting to production Supabase.
+const DEMO_MODE = true;
+const DEMO_RESERVATIONS_KEY = 'rockland_grub_demo_reservations';
+const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
+function readDemoRows(key){
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+}
+function writeDemoRows(key, rows){
+  try { localStorage.setItem(key, JSON.stringify(rows)); return true; } catch { return false; }
+}
+const sb = (!DEMO_MODE && window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
@@ -577,6 +587,11 @@ async function loadCapacity(){
 
 /* Sum of seats_blocked for confirmed catering events on a given date. */
 async function loadCateringBlockedFor(date){
+  if (DEMO_MODE && date){
+    return readDemoRows(DEMO_CATERING_KEY)
+      .filter(r => r.event_date === date && r.status === 'confirmed')
+      .reduce((sum,r) => sum + (Number(r.seats_blocked) || Number(r.guest_count) || 0), 0);
+  }
   if (!sb || !date) return 0;
   try {
     const { data, error } = await sb
@@ -596,8 +611,16 @@ async function loadCateringBlockedFor(date){
 async function loadReservations(){
   renderSkeleton(document.getElementById('resBody'), document.getElementById('resCards'), 7, 3);
   document.getElementById('resEmpty').style.display = 'none';
-  if (!sb) { renderReservations([], 0); return; }
   const date = resDate.value;
+  if (DEMO_MODE){
+    let rows = readDemoRows(DEMO_RESERVATIONS_KEY).filter(r => r.date === date);
+    const filter = document.getElementById('resStatusFilter').value;
+    if (filter === '') rows = rows.filter(r => r.status !== 'cancelled');
+    else if (filter !== '__all__') rows = rows.filter(r => r.status === filter);
+    renderReservations(rows.sort((x,y) => (x.time_slot || '').localeCompare(y.time_slot || '')), await loadCateringBlockedFor(date));
+    return;
+  }
+  if (!sb) { renderReservations([], 0); return; }
   const filter = document.getElementById('resStatusFilter').value;
   let q = sb.from('reservations').select('*').eq('date', date).order('time_slot', { ascending:true });
   if (filter === ''){
@@ -678,6 +701,13 @@ function renderReservations(rows, cateringBlocked){
 }
 
 async function updateReservation(id, status){
+  if (DEMO_MODE){
+    const rows = readDemoRows(DEMO_RESERVATIONS_KEY);
+    const updated = rows.map(r => String(r.id) === String(id) ? { ...r, status } : r);
+    writeDemoRows(DEMO_RESERVATIONS_KEY, updated);
+    loadReservations();
+    return;
+  }
   if (!sb) return;
   const { error } = await sb.from('reservations').update({ status }).eq('id', id);
   if (error){ alert('Update failed: ' + error.message); return; }
@@ -686,6 +716,11 @@ async function updateReservation(id, status){
 }
 
 async function deleteReservation(id){
+  if (DEMO_MODE){
+    writeDemoRows(DEMO_RESERVATIONS_KEY, readDemoRows(DEMO_RESERVATIONS_KEY).filter(r => String(r.id) !== String(id)));
+    loadReservations();
+    return;
+  }
   if (!sb) return;
   const { error } = await sb.from('reservations').delete().eq('id', id);
   if (error){
@@ -702,8 +737,16 @@ async function deleteReservation(id){
 async function loadCatering(){
   renderSkeleton(document.getElementById('cateringBody'), document.getElementById('cateringCards'), 9, 3);
   document.getElementById('cateringEmpty').style.display = 'none';
-  if (!sb) { renderCatering([]); return; }
   const filter = document.getElementById('cateringStatusFilter').value;
+  if (DEMO_MODE){
+    let rows = readDemoRows(DEMO_CATERING_KEY).slice().sort((x,y) => (y.created_at || '').localeCompare(x.created_at || ''));
+    if (filter) rows = rows.filter(r => r.status === filter);
+    const term = document.getElementById('cateringSearch').value.trim().toLowerCase();
+    if (term) rows = rows.filter(r => (r.name||'').toLowerCase().includes(term) || (r.email||'').toLowerCase().includes(term));
+    renderCatering(rows);
+    return;
+  }
+  if (!sb) { renderCatering([]); return; }
   let q = sb.from('catering_inquiries').select('*').order('created_at', { ascending:false });
   if (filter) q = q.eq('status', filter);
   const { data, error } = await q;
