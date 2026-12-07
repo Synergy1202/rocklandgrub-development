@@ -731,7 +731,16 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 const SUPABASE_URL      = 'https://lkslkwyphvntsfkuurar.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_dm4FTS8JJpwa6JoVjZ03Aw_e5ekLDNx';
 
-const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
+// Development-only mode. Catering test submissions stay in this browser.
+const DEMO_MODE = true;
+const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
+function readDemoCatering(){
+  try { return JSON.parse(localStorage.getItem(DEMO_CATERING_KEY) || '[]'); } catch { return []; }
+}
+function saveDemoCatering(rows){
+  try { localStorage.setItem(DEMO_CATERING_KEY, JSON.stringify(rows)); return true; } catch { return false; }
+}
+const sb = (!DEMO_MODE && window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
@@ -1206,18 +1215,27 @@ document.getElementById('cateringForm').addEventListener('submit', async e => {
   submitBtn.disabled = true;
   submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
 
-  if (!sb){
-    submitBtn.disabled = false; submitBtn.innerHTML = origBtnHTML;
-    alert("Supabase isn't configured yet. Please call (845) 535-3580 or copy the summary above — and we'll wire submissions before launch.");
-    return;
-  }
-
-  const { data, error } = await sb.from('catering_inquiries').insert(v.payload).select();
-  if (error){
-    submitBtn.disabled = false; submitBtn.innerHTML = origBtnHTML;
-    cfShowError("Sorry — we couldn't send your inquiry. Please call (845) 535-3580.");
-    console.error('[catering] insert FAILED:', error.code || '', error.message, error);
-    return;
+  if (DEMO_MODE){
+    const rows = readDemoCatering();
+    rows.push({ ...v.payload, id:'demo-' + Date.now(), status:'new', created_at:new Date().toISOString() });
+    if (!saveDemoCatering(rows)){
+      submitBtn.disabled = false; submitBtn.innerHTML = origBtnHTML;
+      cfShowError('Your browser could not save this demo inquiry. Please check browser storage.');
+      return;
+    }
+  } else {
+    if (!sb){
+      submitBtn.disabled = false; submitBtn.innerHTML = origBtnHTML;
+      alert("Supabase isn't configured yet. Please call (845) 535-3580 or copy the summary above — and we'll wire submissions before launch.");
+      return;
+    }
+    const { error } = await sb.from('catering_inquiries').insert(v.payload).select();
+    if (error){
+      submitBtn.disabled = false; submitBtn.innerHTML = origBtnHTML;
+      cfShowError("Sorry — we couldn't send your inquiry. Please call (845) 535-3580.");
+      console.error('[catering] insert FAILED:', error.code || '', error.message, error);
+      return;
+    }
   }
 
   // Real success — stamp rate-limit and swap the form for a confirmation.
