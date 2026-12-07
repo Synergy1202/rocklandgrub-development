@@ -409,8 +409,11 @@ function showDash(email){ loginView.style.display = 'none'; dashView.classList.a
 if (!sb){
   cfgWarn.style.display = 'block';
   // Without Supabase, we can still demo the UI: skip auth, show dashboard with empty tables.
-  showDash('demo (no Supabase configured)');
-  setLiveStatus(false, 'Offline');
+  showDash('development demo');
+  setLiveStatus(false, 'Demo mode');
+  loadCapacity();
+  loadReservations();
+  loadCatering();
 } else {
   sb.auth.getSession().then(({ data }) => {
     if (data?.session?.user){
@@ -865,8 +868,14 @@ async function updateInquiry(row, status){
     update.seats_blocked = guests;
   }
 
-  const { error } = await sb.from('catering_inquiries').update(update).eq('id', row.id);
-  if (error){ alert('Update failed: ' + error.message); return; }
+  if (DEMO_MODE){
+    const rows = readDemoRows(DEMO_CATERING_KEY);
+    const updated = rows.map(r => String(r.id) === String(row.id) ? { ...r, ...update } : r);
+    writeDemoRows(DEMO_CATERING_KEY, updated);
+  } else {
+    const { error } = await sb.from('catering_inquiries').update(update).eq('id', row.id);
+    if (error){ alert('Update failed: ' + error.message); return; }
+  }
   loadCatering();
   // If the inquiry's date matches the reservations view's date, refresh the seats card too.
   if (update.event_date === resDate.value || row.event_date === resDate.value){
@@ -875,6 +884,12 @@ async function updateInquiry(row, status){
 }
 
 async function deleteInquiry(id){
+  if (DEMO_MODE){
+    writeDemoRows(DEMO_CATERING_KEY, readDemoRows(DEMO_CATERING_KEY).filter(r => String(r.id) !== String(id)));
+    loadCatering();
+    loadReservations();
+    return;
+  }
   if (!sb) return;
   const { error } = await sb.from('catering_inquiries').delete().eq('id', id);
   if (error){
