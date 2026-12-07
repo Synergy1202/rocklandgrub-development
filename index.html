@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Rockland Grub – Asian Fusion Restaurant, West Nyack NY</title>
+<meta name="description"
+      content="Rockland Grub is West Nyack's destination for Asian-fusion cuisine — dine-in, take-home, or private events. View the menu, order online, or visit us at 719 W Nyack Rd.">
+<link rel="canonical" href="https://rocklandgrubs.com/">
+
+<meta property="og:title"       content="Rockland Grub – Asian Fusion in West Nyack, NY">
+<meta property="og:description" content="Chef Waree's bold Asian-fusion kitchen, in the heart of West Nyack's Village Square.">
+<meta property="og:image"       content="https://rocklandgrubs.com/public/images/Fine_Dine.jpg">
+<meta property="og:url"         content="https://rocklandgrubs.com/">
+<meta property="og:type"        content="website">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Rockland Grub",
+  "url": "https://rocklandgrubs.com/",
+  "image": "https://rocklandgrubs.com/public/images/GrubLogo.jpg",
+  "logo": "https://rocklandgrubs.com/public/images/GrubLogo.jpg",
+  "telephone": "+1-845-535-3580",
+  "email": "hello@rocklandgrubs.com",
+  "servesCuisine": "Asian Fusion",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "719 West Nyack Rd, Suite #1",
+    "addressLocality": "West Nyack",
+    "addressRegion": "NY",
+    "postalCode": "10994",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [ "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ],
+    "opens": "12:00",
+    "closes": "21:00"
+  }],
+  "menu": "https://rocklandgrubs.com/menu",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.6",
+    "reviewCount": "743",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "sameAs": [
+    "https://www.instagram.com/grubbywaree/",
+    "https://www.facebook.com/Grubbywaree/",
+    "https://www.yelp.com/biz/grub-west-nyack-2",
+    "https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html"
+  ]
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
+<link rel="icon" type="image/jpeg" href="public/images/GrubLogo.jpg">
+
+<style>
+:root{
+  --bg:#FDF8F0;--bg-alt:#F5EDE0;--card-bg:#FFFFFF;--surface:#FAF6EE;
+  --text:#2C2C2C;--text-secondary:#5A5A5A;--text-light:#8A8A8A;
+  --accent:#c39b6a;--accent-hover:#a8834f;--accent-light:#e4be8a;
+  --accent-deep:#8B6914;
+  --accent-bg:rgba(195,155,106,.08);--accent-border:rgba(195,155,106,.25);
+  --header-bg:#FFFDF9;--header-border:rgba(195,155,106,.3);
+  --footer-bg:#2C2C2C;--footer-text:#F5EDE0;
+  --border:rgba(0,0,0,.08);
+  --shadow:0 2px 12px rgba(0,0,0,.06);--shadow-hover:0 4px 20px rgba(0,0,0,.1);
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
+body{font-family:'Lato',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif;color:var(--text)}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bottom:1px solid var(--header-border);padding:0 1.5rem;backdrop-filter:blur(8px)}
+.nav-container{max-width:1200px;margin:auto;height:80px;display:flex;align-items:center;justify-content:space-between}
+.logo-link{display:flex;align-items:center}
+.logo{height:60px}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links > a, .nav-dropdown-trigger{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;color:var(--text);position:relative;transition:color .25s;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:0}
+.nav-links > a::after, .nav-dropdown-trigger::after{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links > a:hover, .nav-dropdown-trigger:hover{color:var(--accent)}
+.nav-links > a:hover::after, .nav-dropdown-trigger:hover::after{transform:scaleX(1)}
+.nav-links > a.active{color:var(--accent)}
+.nav-links > a.active::after{transform:scaleX(1)}
+.nav-dropdown{position:relative}
+.nav-dropdown::after{content:'';position:absolute;top:100%;left:0;right:0;height:12px}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-width:210px;padding:.5rem 0;z-index:210}
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;padding:.65rem 1.2rem;color:var(--text);font-family:'Playfair Display',serif;font-weight:500;font-size:.95rem;transition:background .2s,color .2s}
+.nav-dropdown-menu a:hover{background:var(--accent-bg);color:var(--accent)}
+.order-link{color:var(--accent) !important}
+.order-link::after{display:none !important}
+.burger{display:none;flex-direction:column;gap:6px;cursor:pointer}
+.burger span{width:28px;height:3px;background:var(--accent);transition:.3s}
+@media(max-width:1024px){.nav-links{gap:1.25rem}}
+@media(max-width:768px){
+  .burger{display:flex}
+  .nav-links{position:fixed;top:80px;left:0;right:0;background:var(--header-bg);flex-direction:column;padding:1.5rem;display:none;gap:1rem;max-height:calc(100vh - 80px);overflow-y:auto;z-index:199;border-bottom:1px solid var(--header-border)}
+  .nav-links > a, .nav-dropdown-trigger{width:100%;justify-content:flex-start}
+  header.open .nav-links{display:flex}
+  header.open .burger span:nth-child(1){transform:rotate(45deg) translateY(8px)}
+  header.open .burger span:nth-child(2){opacity:0}
+  header.open .burger span:nth-child(3){transform:rotate(-45deg) translateY(-8px)}
+  .nav-dropdown{width:100%}
+  .nav-dropdown-menu{position:static;display:none;box-shadow:none;border:none;background:transparent;padding:.25rem 0 0 1rem;min-width:0}
+  .nav-dropdown.open .nav-dropdown-menu{display:block}
+}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;font-size:.9rem;transition:all .25s;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-family:'Lato',sans-serif}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-outline{background:transparent;color:var(--accent)}
+.btn-outline:hover{background:var(--accent);color:#fff}
+.btn-light{background:#fff;border-color:#fff;color:var(--text)}
+.btn-light:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ===== HERO ===== */
+.hero{min-height:88vh;background:url('public/images/Fine_Dine.jpg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;color:#fff;padding:6rem 1.25rem 5rem}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6))}
+.hero-content{position:relative;z-index:1;max-width:900px;display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.hero-headline{font-family:'Playfair Display',serif;color:#fff;line-height:1.05;text-transform:uppercase;letter-spacing:1px}
+.hero-headline .hero-top{display:block;font-size:clamp(1.3rem,3.5vw,2.1rem);font-weight:500;opacity:.92;letter-spacing:.5px}
+.hero-headline .hero-grub{display:block;font-size:clamp(3.5rem,11vw,7rem);font-weight:700;letter-spacing:3px;margin-top:.4rem}
+.hero-tagline{color:#fff;font-size:clamp(1rem,1.5vw,1.2rem);opacity:.92;max-width:640px}
+.hero-actions{display:inline-flex;gap:.85rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+
+/* ===== SECTIONS ===== */
+.section{padding:4.5rem 1.25rem}
+.section-alt{background:var(--bg-alt)}
+.section-inner{max-width:1100px;margin:0 auto}
+.section h2{font-size:clamp(1.9rem,4vw,2.4rem);text-align:center;color:var(--text);margin-bottom:.75rem}
+.section .lead{max-width:780px;margin:0 auto 3rem;text-align:center;font-size:1.05rem;color:var(--text-secondary);line-height:1.8}
+
+/* ===== HOURS STRIP ===== */
+.hours-card{max-width:880px;margin:-2.75rem auto 0;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem 1.75rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem 2rem;position:relative;z-index:5}
+.hours-card .hours-item{display:flex;align-items:flex-start;gap:.85rem;color:var(--text-secondary);font-size:.95rem;line-height:1.55}
+.hours-card .hours-item i{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.hours-card .hours-item strong{display:block;color:var(--text);font-weight:600;margin-bottom:.15rem}
+.hours-card a{color:var(--text-secondary);transition:color .2s}
+.hours-card a:hover{color:var(--accent)}
+
+/* ===== SOCIAL PROOF ===== */
+.platforms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-bottom:3rem}
+.platform-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem 1.25rem;text-align:center;display:flex;flex-direction:column;gap:.45rem;color:var(--text);transition:transform .3s,box-shadow .3s}
+.platform-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.platform-card .platform-icon{font-size:1.7rem;color:var(--accent);margin-bottom:.25rem}
+.platform-card .platform-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--text)}
+.platform-card .platform-rating{font-size:1.65rem;font-family:'Playfair Display',serif;color:var(--accent-deep);line-height:1}
+.platform-card .platform-rating .stars{font-size:.9rem;color:var(--accent);margin-left:.25rem;letter-spacing:1px}
+.platform-card .platform-count{font-size:.85rem;color:var(--text-secondary)}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.review-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem 1.4rem;line-height:1.65;color:var(--text-secondary);font-size:.97rem;position:relative}
+.review-card::before{content:"\f10d";font-family:"Font Awesome 6 Free";font-weight:900;color:var(--accent);opacity:.4;font-size:1.1rem;display:block;margin-bottom:.6rem}
+
+/* ===== FEATURED IN ===== */
+.press-bar{background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 1.25rem;text-align:center}
+.press-bar-label{display:block;font-size:.8rem;letter-spacing:1.4px;color:var(--text-light);text-transform:uppercase;margin-bottom:1rem;font-weight:700}
+.press-bar-items{display:inline-flex;gap:1.5rem 2.5rem;flex-wrap:wrap;justify-content:center;align-items:center;max-width:1000px}
+.press-bar-items a{font-family:'Playfair Display',serif;font-weight:600;font-size:1.05rem;color:var(--text);transition:color .25s;display:inline-flex;align-items:center;gap:.5rem}
+.press-bar-items a:hover{color:var(--accent-deep)}
+.press-bar-items a i{font-size:.95rem;color:var(--accent)}
+
+/* ===== TWO-COLUMN BLOCKS ===== */
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1200px;margin:0 auto}
+.feature-row.reverse .feature-img{order:2}
+.feature-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.feature-img img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.feature-text h2{text-align:left;color:var(--text);margin-bottom:1rem}
+.feature-text h2 .dream-line{display:block;color:var(--accent-deep);font-size:1.15em;margin-top:.25rem}
+.feature-text p{color:var(--text-secondary);font-size:1.02rem;line-height:1.75;margin-bottom:1.5rem}
+.feature-text .feature-actions{display:inline-flex;gap:.75rem;flex-wrap:wrap}
+@media(max-width:900px){
+  .feature-row{grid-template-columns:1fr;gap:2rem}
+  .feature-row.reverse .feature-img{order:0}
+  .feature-text h2{text-align:center}
+  .feature-text .feature-actions{display:flex;justify-content:center}
+}
+
+/* ===== LOCATION CTA ===== */
+.location-cta{background:var(--bg-alt);text-align:center;padding:4.5rem 1.25rem;border-top:1px solid var(--border)}
+.location-cta h2{font-size:clamp(1.9rem,4vw,2.4rem);margin-bottom:1.5rem;color:var(--text)}
+.location-cta .map-thumb{display:inline-block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:1.75rem;transition:transform .3s,box-shadow .3s}
+.location-cta .map-thumb:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.location-cta .map-thumb img{display:block;width:min(380px,90vw);height:auto}
+.location-cta .cta-actions{display:inline-flex;gap:.85rem;flex-wrap:wrap;justify-content:center}
+
+/* ===== FOOTER ===== */
+/* CALL CTA — desktop header phone + mobile-only sticky bottom bar */
+.header-phone{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-secondary);font-family:'Lato',sans-serif;font-size:.88rem;font-weight:600;transition:color .2s;letter-spacing:.2px;margin-left:.4rem;white-space:nowrap}
+.header-phone i{color:var(--accent);font-size:.85rem}
+.header-phone:hover{color:var(--accent-deep)}
+.header-phone:hover i{color:var(--accent-hover)}
+.header-phone::after{display:none !important}
+@media(max-width:768px){.header-phone{display:none}}
+.mobile-call-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;background-color:var(--accent-deep);color:#fff;text-align:center;padding:.7rem 1rem;font-family:'Lato',sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.3px;box-shadow:0 -2px 12px rgba(0,0,0,.18);transition:transform .3s ease-out;text-decoration:none;line-height:1.2}
+.mobile-call-bar i{margin-right:.55rem;color:var(--accent-light)}
+.mobile-call-bar.hide{transform:translateY(100%)}
+@media(max-width:768px){.mobile-call-bar{display:block}body{padding-bottom:48px}}
+
+footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem 1.5rem 1.75rem}
+.footer-container{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
+.footer-col h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1rem;color:var(--accent-light)}
+.footer-logo{height:60px;margin-bottom:.75rem;filter:brightness(0) invert(1)}
+.footer-tagline{font-style:italic;opacity:.85;margin-bottom:.75rem;font-size:.95rem}
+.footer-address,.footer-phone{font-size:.95rem;line-height:1.6;opacity:.85}
+.footer-phone a{color:var(--accent-light);font-weight:600}
+.footer-col p{font-size:.95rem;line-height:1.7;opacity:.85;margin-bottom:.4rem}
+.footer-col > a{display:block;font-size:.95rem;opacity:.85;margin:.4rem 0;transition:opacity .2s,color .2s}
+.footer-col > a:hover{opacity:1;color:var(--accent-light)}
+.social-links{display:flex;gap:.75rem;margin-top:.5rem}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);font-size:1.05rem;margin:0;transition:background .25s,color .25s,transform .25s}
+.social-links a:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.footer-bottom{max-width:1200px;margin:2.5rem auto 0;padding-top:1.5rem;text-align:center;font-size:.85rem;opacity:.7;border-top:1px solid rgba(255,255,255,.1)}
+.footer-bottom p{margin:0}
+.footer-credit{margin-top:.55rem !important;font-size:.8rem;font-weight:500;opacity:1}
+.ali-credit{color:#ff4fa3;text-shadow:0 0 8px rgba(255,79,163,.5),0 0 16px rgba(255,79,163,.25);text-decoration:none;letter-spacing:.3px;transition:text-shadow .25s ease}
+.ali-credit:hover{text-shadow:0 0 16px rgba(255,79,163,.6),0 0 32px rgba(255,79,163,.3);text-decoration:underline}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease}
+.reveal.active{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header id="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo-link">
+      <img src="public/images/GrubLogo_nobg.png" class="logo" alt="Rockland Grub logo">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/" class="active">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down"></i></button>
+        <div class="nav-dropdown-menu">
+          <a href="/menu">Dine-In Menu</a>
+          <a href="/takehome">Take Home Trays</a>
+          <a href="/catering">Private Events</a>
+        </div>
+      </div>
+      <a href="/reservations">Reservations</a>
+      <a href="/location">Our Location</a>
+      <a href="/about">About Us</a>
+      <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-utensils"></i> Order&nbsp;Online
+      </a>
+      <a href="/contact">Contact Us</a>
+      <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-headline">
+      <span class="hero-top">Welcome to Rockland's</span>
+      <span class="hero-grub">Grub</span>
+    </h1>
+    <p class="hero-tagline">Refined Asian-fusion cuisine — bold spices, house-made sauces, and a kitchen you can watch from your table.</p>
+    <div class="hero-actions">
+      <a href="/menu" class="btn"><i class="fas fa-book-open"></i> View Menu</a>
+      <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="btn btn-light" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-utensils"></i> Order Online
+      </a>
+      <a href="/reservations" class="btn btn-outline" style="color:#fff;border-color:#fff"><i class="fas fa-calendar"></i> Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<div class="hours-card reveal">
+  <div class="hours-item">
+    <i class="fas fa-clock"></i>
+    <div>
+      <strong>Hours</strong>
+      Tue – Sat: 12 PM – 9 PM<br>
+      <span style="color:var(--text-light);font-size:.88rem">Last seating 7:30 PM · Closed Sun &amp; Mon</span>
+    </div>
+  </div>
+  <div class="hours-item">
+    <i class="fas fa-map-marker-alt"></i>
+    <div>
+      <strong>Find Us</strong>
+      719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994
+    </div>
+  </div>
+  <div class="hours-item">
+    <i class="fas fa-phone-alt"></i>
+    <div>
+      <strong>Call Ahead</strong>
+      <a href="tel:+18455353580">(845) 535-3580</a>
+    </div>
+  </div>
+</div>
+
+<section class="section reveal">
+  <div class="section-inner">
+    <h2>What People Are Saying</h2>
+    <p class="lead">Nine-plus years in West Nyack — and the locals keep telling us we're doing something right.</p>
+
+    <div class="platforms-grid">
+      <a class="platform-card" href="https://www.google.com/maps?q=Rockland+Grub+West+Nyack" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-google platform-icon"></i>
+        <span class="platform-name">Google</span>
+        <span class="platform-rating">4.6<span class="stars"><i class="fas fa-star"></i></span></span>
+        <span class="platform-count">743+ reviews</span>
+      </a>
+      <a class="platform-card" href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-facebook platform-icon"></i>
+        <span class="platform-name">Facebook</span>
+        <span class="platform-rating">4.9<span class="stars"><i class="fas fa-star"></i></span></span>
+        <span class="platform-count">2,888 likes</span>
+      </a>
+      <a class="platform-card" href="https://www.yelp.com/biz/grub-west-nyack-2" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-yelp platform-icon"></i>
+        <span class="platform-name">Yelp</span>
+        <span class="platform-rating">267<span class="stars" style="font-size:.7rem;letter-spacing:0;margin-left:.3rem"></span></span>
+        <span class="platform-count">community reviews</span>
+      </a>
+      <a class="platform-card" href="https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-tripadvisor platform-icon"></i>
+        <span class="platform-name">TripAdvisor</span>
+        <span class="platform-rating">4.7<span class="stars"><i class="fas fa-star"></i></span></span>
+        <span class="platform-count">#3 in West Nyack</span>
+      </a>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        Diners single out the bold spices and house-made sauces — Pad Thai and Drunken Noodles get name-checked again and again, often with a recommendation to order them medium-spicy at minimum.
+      </div>
+      <div class="review-card">
+        Regulars mention Chef Waree by name. She tends to come out of the kitchen to greet familiar faces, and first-time guests leave feeling like they've already been adopted.
+      </div>
+      <div class="review-card">
+        Take-out and party trays earn steady praise for arriving hot, generously portioned, and on time — even for last-minute office orders.
+      </div>
+      <div class="review-card">
+        Many describe it as their go-to for date nights and family birthdays alike: a small dining room with an open kitchen, ambient lighting, and food that holds up to the hype.
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="press-bar reveal">
+  <span class="press-bar-label">Featured In</span>
+  <div class="press-bar-items">
+    <a href="https://rcbizjournal.com/2021/10/19/restaurateur-builds-new-culinary-dream-in-old-bank-building/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-newspaper"></i> Rockland County Business Journal
+    </a>
+    <a href="https://dailyvoice.com/new-york/ramapo/lifestyle/eatery-offers-people-place-to-get-their-grub-on-at-new-rockland-locale/816651/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-newspaper"></i> Daily Voice
+    </a>
+    <a href="https://hudsonvalleyexplored.com/best-restaurants-in-rockland-county/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-newspaper"></i> Hudson Valley Explored
+    </a>
+  </div>
+</aside>
+
+<section class="section reveal">
+  <div class="section-inner">
+    <div class="feature-row">
+      <div class="feature-img">
+        <img src="public/images/chef_image2.png" alt="Chef Waree at the kitchen line">
+      </div>
+      <div class="feature-text">
+        <h2>Get Your Grub On <span class="dream-line">For a Dream Come True</span></h2>
+        <p>From family-run kitchens in Southern Thailand to a beloved pop-up in Pearl River, Chef Waree has chased one flavor-packed dream for over a decade. Today, that dream lives in West Nyack — and every plate is part of the story.</p>
+        <div class="feature-actions">
+          <a href="/about" class="btn"><i class="fas fa-utensils"></i> Meet Chef Waree</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt reveal">
+  <div class="section-inner">
+    <div class="feature-row reverse">
+      <div class="feature-img">
+        <img src="public/images/perfect_for_dates.jpeg" alt="A candlelit table at Rockland Grub set for two" loading="lazy">
+      </div>
+      <div class="feature-text">
+        <h2>Our Food, Up Close</h2>
+        <p>Immerse yourself in a West Nyack culinary adventure where pan-Asian flavors, locally-sourced produce, and contemporary techniques collide on every plate.</p>
+        <div class="feature-actions">
+          <a href="/gallery" class="btn btn-outline"><i class="fas fa-images"></i> Browse the Gallery</a>
+          <a href="/menu" class="btn"><i class="fas fa-book-open"></i> See the Menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-inner">
+    <div class="feature-row">
+      <div class="feature-img">
+        <img src="public/images/catering_hero.jpg" alt="Private event spread at Rockland Grub">
+      </div>
+      <div class="feature-text">
+        <h2>Turn Any Gathering Into a Grub-Fest</h2>
+        <p>From corporate luncheons to weddings to backyard birthdays — Rockland Grub builds wok-fired menus and private events designed around your guest list, your timing, and your budget.</p>
+        <div class="feature-actions">
+          <a href="/catering" class="btn"><i class="fas fa-utensils"></i> Explore Private Events</a>
+          <a href="/takehome" class="btn btn-outline"><i class="fas fa-box"></i> Take-Home Trays</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location-cta reveal">
+  <h2>Flavorful Journey, Every Visit</h2>
+  <a class="map-thumb" href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" target="_blank" rel="noopener noreferrer">
+    <img src="public/images/map_image.JPG" alt="Map to Rockland Grub, 719 W Nyack Rd">
+  </a>
+  <div class="cta-actions">
+    <a href="/location" class="btn"><i class="fas fa-location-dot"></i> View Our Location</a>
+    <a href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-directions"></i> Get Directions
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <img src="public/images/GrubLogo_nobg.png" class="footer-logo" alt="Rockland Grub">
+      <p class="footer-tagline">Asian Fusion Cuisine by Chef Waree</p>
+      <p class="footer-address">719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</p>
+      <p class="footer-phone"><a href="tel:+18455353580">(845) 535-3580</a></p>
+    </div>
+    <div class="footer-col">
+      <h3>Hours</h3>
+      <p>Tuesday – Saturday: 12 PM – 9 PM</p>
+      <p>Sunday – Monday: Closed</p>
+    </div>
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="/menu">Dine-In Menu</a>
+      <a href="/takehome">Take Home Trays</a>
+      <a href="/catering">Private Events</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/reservations">Reservations</a>
+    </div>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <div class="social-links">
+        <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.yelp.com/biz/grub-west-nyack-2" target="_blank" rel="noopener" aria-label="Yelp"><i class="fab fa-yelp"></i></a>
+        <a href="https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Rockland Grub. All rights reserved.</p>
+    <p class="footer-credit"><a href="https://alinquality.com/" target="_blank" rel="noopener noreferrer" class="ali-credit">Architected by AliNQuality</a></p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('burger').addEventListener('click', () =>
+  document.getElementById('navbar').classList.toggle('open'));
+
+document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+  btn.addEventListener('click', e => {
+    if (window.innerWidth <= 768) {
+      e.preventDefault();
+      btn.parentElement.classList.toggle('open');
+    }
+  });
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

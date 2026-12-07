@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Reservations – Rockland Grub | Book a Table, West Nyack</title>
+<meta name="description" content="Reserve your table at Rockland Grub in West Nyack. Asian-fusion dining Tuesday through Saturday, 12 PM–9 PM. Book online or call (845) 535-3580 for parties of 11+.">
+<link rel="canonical" href="https://rocklandgrubs.com/reservations">
+
+<meta property="og:title"       content="Reservations – Rockland Grub">
+<meta property="og:description" content="Book a table online — Asian-fusion dining Tuesday through Saturday in West Nyack, NY.">
+<meta property="og:image"       content="https://rocklandgrubs.com/public/images/reservation_table_example.jpeg">
+<meta property="og:url"         content="https://rocklandgrubs.com/reservations">
+<meta property="og:type"        content="website">
+
+<link rel="icon" type="image/jpeg" href="public/images/GrubLogo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Rockland Grub","url":"https://rocklandgrubs.com/","image":"https://rocklandgrubs.com/public/images/GrubLogo.jpg","logo":"https://rocklandgrubs.com/public/images/GrubLogo.jpg","telephone":"+1-845-535-3580","email":"hello@rocklandgrubs.com","servesCuisine":"Asian Fusion","priceRange":"$$","acceptsReservations":"True","address":{"@type":"PostalAddress","streetAddress":"719 West Nyack Rd, Suite #1","addressLocality":"West Nyack","addressRegion":"NY","postalCode":"10994","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"21:00"}],"potentialAction":{"@type":"ReserveAction","name":"Book a table","target":"https://rocklandgrubs.com/reservations"},"sameAs":["https://www.instagram.com/grubbywaree/","https://www.facebook.com/Grubbywaree/","https://www.yelp.com/biz/grub-west-nyack-2","https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html"]}
+</script>
+
+<style>
+:root{
+  --bg:#FDF8F0;--bg-alt:#F5EDE0;--card-bg:#FFFFFF;--surface:#FAF6EE;
+  --text:#2C2C2C;--text-secondary:#5A5A5A;--text-light:#8A8A8A;
+  --accent:#c39b6a;--accent-hover:#a8834f;--accent-light:#e4be8a;--accent-deep:#8B6914;
+  --accent-bg:rgba(195,155,106,.08);--accent-border:rgba(195,155,106,.25);
+  --header-bg:#FFFDF9;--header-border:rgba(195,155,106,.3);
+  --footer-bg:#2C2C2C;--footer-text:#F5EDE0;
+  --border:rgba(0,0,0,.08);--border-soft:rgba(0,0,0,.06);
+  --shadow:0 2px 12px rgba(0,0,0,.06);--shadow-hover:0 4px 20px rgba(0,0,0,.1);
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background-color:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:'Lato',sans-serif}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif;color:var(--text)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bottom:1px solid var(--header-border);padding:0 1.5rem;backdrop-filter:blur(8px)}
+.nav-container{max-width:1260px;margin:auto;height:80px;display:flex;align-items:center;justify-content:space-between}
+.logo-link{display:flex;align-items:center}
+.logo{height:60px}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links > a, .nav-dropdown-trigger{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;color:var(--text);position:relative;transition:color .25s;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:0}
+.nav-links > a::after, .nav-dropdown-trigger::after{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links > a:hover, .nav-dropdown-trigger:hover{color:var(--accent)}
+.nav-links > a:hover::after, .nav-dropdown-trigger:hover::after{transform:scaleX(1)}
+.nav-links > a.active{color:var(--accent)}
+.nav-links > a.active::after{transform:scaleX(1)}
+.nav-dropdown{position:relative}
+.nav-dropdown::after{content:'';position:absolute;top:100%;left:0;right:0;height:12px}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-width:210px;padding:.5rem 0;z-index:210}
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;padding:.65rem 1.2rem;color:var(--text);font-family:'Playfair Display',serif;font-weight:500;font-size:.95rem;transition:background .2s,color .2s}
+.nav-dropdown-menu a:hover{background:var(--accent-bg);color:var(--accent)}
+.order-link{color:var(--accent) !important}
+.order-link::after{display:none !important}
+.burger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:.3rem}
+.burger span{width:28px;height:3px;background:var(--accent);transition:.3s;display:block}
+@media(max-width:1024px){.nav-links{gap:1.25rem}}
+@media(max-width:768px){
+  .burger{display:flex}
+  .nav-links{position:fixed;top:80px;left:0;right:0;background:var(--header-bg);flex-direction:column;padding:1.5rem;display:none;gap:1rem;max-height:calc(100vh - 80px);overflow-y:auto;z-index:199;border-bottom:1px solid var(--header-border)}
+  .nav-links > a, .nav-dropdown-trigger{width:100%;justify-content:flex-start}
+  header.open .nav-links{display:flex}
+  header.open .burger span:nth-child(1){transform:rotate(45deg) translateY(8px)}
+  header.open .burger span:nth-child(2){opacity:0}
+  header.open .burger span:nth-child(3){transform:rotate(-45deg) translateY(-8px)}
+  .nav-dropdown{width:100%}
+  .nav-dropdown-menu{position:static;display:none;box-shadow:none;border:none;background:transparent;padding:.25rem 0 0 1rem;min-width:0}
+  .nav-dropdown.open .nav-dropdown-menu{display:block}
+}
+
+/* HERO */
+.hero{height:32vh;min-height:240px;background-color:#2C2C2C;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;padding:1.5rem 1rem}
+.hero-bg{position:absolute;inset:0;background:url('public/images/reservation_table_example.jpeg') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65))}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:680px}
+.hero h1{color:#fff;font-size:clamp(2rem,5.5vw,3.4rem);letter-spacing:1px;margin-bottom:.5rem;text-transform:uppercase}
+.hero-sub{font-style:italic;color:#fff;opacity:.92;font-size:1rem;letter-spacing:.3px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;border-radius:8px;font-weight:700;font-size:.92rem;letter-spacing:.3px;transition:transform .2s,background-color .2s,color .2s,border-color .2s,box-shadow .2s;border:1.5px solid;font-family:'Lato',sans-serif}
+.btn-gold{background-color:var(--accent);border-color:var(--accent);color:#fff}
+.btn-gold:hover{background-color:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px);box-shadow:0 6px 20px rgba(195,155,106,.35)}
+.btn-outline{background-color:transparent;color:var(--accent-deep);border-color:var(--accent-border)}
+.btn-outline:hover{border-color:var(--accent);background-color:var(--accent-bg)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* RESERVATION WRAPPER */
+.reserve-wrap{max-width:720px;margin:0 auto;padding:3rem 1.25rem 5rem}
+.reserve-card{background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem 1.75rem}
+@media(min-width:769px){.reserve-card{padding:2.5rem 2.25rem}}
+
+.step-h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--accent-deep);margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem}
+.step-h2 i{font-size:.9rem;color:var(--accent)}
+.step-block{margin-bottom:1.75rem}
+.step-block:last-of-type{margin-bottom:0}
+.step-hint{font-size:.88rem;color:var(--text-secondary);margin-bottom:.85rem}
+.step-error{font-size:.88rem;color:#c44;margin-top:.4rem;min-height:1.1em}
+
+/* DATE PICKER */
+.date-input{width:100%;max-width:280px;padding:.7rem .85rem;border:1px solid var(--border);border-radius:6px;background-color:var(--surface);color:var(--text);font-family:'Lato',sans-serif;font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.date-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);background-color:#fff}
+
+.closed-note{background-color:var(--accent-bg);border:1px solid var(--accent-border);border-radius:6px;padding:.7rem 1rem;color:var(--text-secondary);font-size:.92rem;margin-top:.65rem}
+
+/* Mini calendar — next 4 weeks, two states only (open vs unavailable). */
+.cal-wrap{margin-top:1rem;max-width:520px}
+.cal-headline{display:flex;align-items:baseline;justify-content:space-between;font-size:.85rem;color:var(--text-secondary);margin-bottom:.4rem;gap:.5rem;flex-wrap:wrap}
+.cal-headline strong{color:var(--accent-deep);font-family:'Playfair Display',serif;font-size:.95rem}
+.cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;text-align:center;font-size:.66rem;color:var(--text-secondary);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.35rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.cal-cell{aspect-ratio:1/1;border:1px solid var(--accent-border);border-radius:6px;background-color:var(--card-bg);color:var(--accent-deep);font-size:.95rem;font-weight:700;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s,transform .15s;padding:.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:inherit}
+.cal-cell:hover:not(:disabled){border-color:var(--accent);background-color:var(--accent-bg);transform:translateY(-1px)}
+.cal-cell.past,.cal-cell.unavailable,.cal-cell:disabled{color:var(--text-light);background-color:var(--bg-alt);cursor:not-allowed;border-color:transparent;font-weight:600}
+.cal-cell.on{background-color:var(--accent);color:#fff;border-color:var(--accent);transform:none}
+.cal-day{line-height:1;font-size:.95rem;font-weight:700}
+
+/* TIME SLOTS — responsive grid: 2 mobile / 4 tablet / 6 desktop */
+.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+@media(min-width:681px){.slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.slot-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.slot-btn{padding:.6rem .35rem;border-radius:8px;border:1px solid var(--border);background-color:var(--card-bg);color:var(--text);font-weight:600;font-size:.9rem;transition:border-color .2s,background-color .2s,color .2s,transform .15s;text-align:center}
+.slot-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent-deep);transform:translateY(-1px)}
+.slot-btn.on{background-color:var(--accent);color:#fff;border-color:var(--accent)}
+.slot-btn:disabled{background-color:var(--bg-alt);color:var(--text-light);border-color:var(--border-soft);cursor:not-allowed}
+.slot-btn small{display:block;font-size:.7rem;font-weight:500;opacity:.85;margin-top:.1rem}
+.slots-loading{font-size:.9rem;color:var(--text-secondary);font-style:italic;padding:.5rem 0}
+.slots-fetching{display:inline-flex;align-items:center;gap:.5rem;font-size:.92rem;color:var(--text-secondary);padding:.6rem 0}
+.slots-fetching i{color:var(--accent);font-size:.9rem;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PARTY SIZE */
+.party-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+@media(min-width:681px){.party-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.party-btn{padding:.55rem .25rem;border-radius:8px;border:1px solid var(--border);background-color:var(--card-bg);color:var(--text);font-weight:700;font-size:.95rem;transition:border-color .2s,background-color .2s,color .2s}
+.party-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.party-btn.on{background-color:var(--accent);color:#fff;border-color:var(--accent)}
+.party-large-note{font-size:.88rem;color:var(--text-secondary);margin-top:.5rem;text-align:center}
+.party-large-note a{color:var(--accent-deep);font-weight:600}
+
+/* GUEST INFO FORM */
+.guest-form{display:flex;flex-direction:column;gap:.85rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+@media(max-width:680px){.form-row{grid-template-columns:1fr}}
+.guest-form label{display:block;font-weight:700;font-size:.85rem;color:var(--text);margin-bottom:.3rem}
+.guest-form input,.guest-form textarea{width:100%;padding:.7rem .85rem;border:1px solid var(--border);border-radius:6px;background-color:var(--surface);color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.guest-form input:focus,.guest-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);background-color:#fff}
+.guest-form textarea{min-height:90px;resize:vertical}
+
+.submit-row{display:flex;justify-content:flex-end;align-items:center;gap:.85rem;margin-top:.5rem;flex-wrap:wrap}
+.submit-note{font-size:.85rem;color:var(--text-secondary);flex:1;min-width:200px}
+.retry-btn{margin-left:.4rem;background-color:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-deep);padding:.35rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;transition:background-color .2s,color .2s,border-color .2s;font-family:'Lato',sans-serif;display:none}
+.retry-btn:hover{background-color:var(--accent);color:#fff;border-color:var(--accent)}
+.retry-btn.show{display:inline-flex;align-items:center;gap:.35rem}
+
+/* CONFIRMATION */
+.confirm-card{display:none;background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:2.5rem 2rem;text-align:center}
+.confirm-card.show{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.confirm-icon{width:72px;height:72px;border-radius:50%;background-color:var(--accent-bg);color:var(--accent-deep);display:inline-flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1rem}
+.confirm-card h2{font-size:1.8rem;color:var(--text);margin-bottom:.75rem}
+.confirm-card p{color:var(--text-secondary);line-height:1.7;font-size:1rem;max-width:480px;margin:0 auto 1rem}
+.confirm-details{background-color:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.4rem;margin:1.5rem auto;max-width:420px;text-align:left;font-size:.95rem;color:var(--text)}
+.confirm-details strong{color:var(--accent-deep);margin-right:.4rem}
+.confirm-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem}
+
+/* FOOTER */
+/* CALL CTA — desktop header phone + mobile-only sticky bottom bar */
+.header-phone{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-secondary);font-family:'Lato',sans-serif;font-size:.88rem;font-weight:600;transition:color .2s;letter-spacing:.2px;margin-left:.4rem;white-space:nowrap}
+.header-phone i{color:var(--accent);font-size:.85rem}
+.header-phone:hover{color:var(--accent-deep)}
+.header-phone:hover i{color:var(--accent-hover)}
+.header-phone::after{display:none !important}
+@media(max-width:768px){.header-phone{display:none}}
+.mobile-call-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;background-color:var(--accent-deep);color:#fff;text-align:center;padding:.7rem 1rem;font-family:'Lato',sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.3px;box-shadow:0 -2px 12px rgba(0,0,0,.18);transition:transform .3s ease-out;text-decoration:none;line-height:1.2}
+.mobile-call-bar i{margin-right:.55rem;color:var(--accent-light)}
+.mobile-call-bar.hide{transform:translateY(100%)}
+@media(max-width:768px){.mobile-call-bar{display:block}body{padding-bottom:48px}}
+
+footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem 1.5rem 1.75rem}
+.footer-container{max-width:1260px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
+.footer-col h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1rem;color:var(--accent-light)}
+.footer-logo{height:60px;margin-bottom:.75rem;filter:brightness(0) invert(1)}
+.footer-tagline{font-style:italic;opacity:.85;margin-bottom:.75rem;font-size:.95rem}
+.footer-address,.footer-phone{font-size:.95rem;line-height:1.6;opacity:.85}
+.footer-phone a{color:var(--accent-light);font-weight:600}
+.footer-col p{font-size:.95rem;line-height:1.7;opacity:.85;margin-bottom:.4rem}
+.footer-col > a{display:block;font-size:.95rem;opacity:.85;margin:.4rem 0;transition:opacity .2s,color .2s}
+.footer-col > a:hover{opacity:1;color:var(--accent-light)}
+.social-links{display:flex;gap:.75rem;margin-top:.5rem}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);font-size:1.05rem;margin:0;transition:background .25s,color .25s,transform .25s}
+.social-links a:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.footer-bottom{max-width:1260px;margin:2.5rem auto 0;padding-top:1.5rem;text-align:center;font-size:.85rem;opacity:.7;border-top:1px solid rgba(255,255,255,.1)}
+.footer-bottom p{margin:0}
+.footer-credit{margin-top:.55rem !important;font-size:.8rem;font-weight:500;opacity:1}
+.ali-credit{color:#ff4fa3;text-shadow:0 0 8px rgba(255,79,163,.5),0 0 16px rgba(255,79,163,.25);text-decoration:none;letter-spacing:.3px;transition:text-shadow .25s ease}
+.ali-credit:hover{text-shadow:0 0 16px rgba(255,79,163,.6),0 0 32px rgba(255,79,163,.3);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header id="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo-link"><img src="public/images/GrubLogo_nobg.png" class="logo" alt="Rockland Grub logo"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down"></i></button>
+        <div class="nav-dropdown-menu">
+          <a href="/menu">Dine-In Menu</a>
+          <a href="/takehome">Take Home Trays</a>
+          <a href="/catering">Private Events</a>
+        </div>
+      </div>
+      <a href="/reservations" class="active">Reservations</a>
+      <a href="/location">Our Location</a>
+      <a href="/about">About Us</a>
+      <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-utensils"></i> Order&nbsp;Online</a>
+      <a href="/contact">Contact Us</a>
+      <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" aria-label="Reservations hero">
+  <div class="hero-bg" role="img" aria-label="A set dining table at Rockland Grub"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Book a Table</h1>
+    <p class="hero-sub">Tuesday – Saturday · 12 PM – 9 PM (last seating 7:30 PM)</p>
+  </div>
+</section>
+
+<main class="reserve-wrap">
+  <div class="reserve-card" id="reserveForm">
+    <div class="step-block">
+      <h2 class="step-h2"><i class="fas fa-calendar-day"></i> 1. Pick a date</h2>
+      <p class="step-hint">Earliest seating is 3 hours from now; latest is 60 days out. Tuesday through Saturday only.</p>
+      <input type="date" id="dateInput" class="date-input" autocomplete="off">
+      <p class="step-error" id="dateError" role="status" aria-live="polite"></p>
+      <div id="closedNote" class="closed-note" style="display:none">We're closed on Sundays and Mondays. Please pick a Tuesday – Saturday.</div>
+
+      <div class="cal-wrap" id="miniCalWrap">
+        <div class="cal-headline">
+          <strong>Next 4 weeks at a glance</strong>
+          <span id="miniCalSubtitle">Tap a date to pick it</span>
+        </div>
+        <div class="cal-header" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="cal-grid" id="miniCalGrid" role="grid" aria-label="Booking calendar"></div>
+      </div>
+    </div>
+
+    <div class="step-block" id="partyBlock">
+      <h2 class="step-h2"><i class="fas fa-user-group"></i> 2. How many in your party?</h2>
+      <p class="step-hint">Tap a number. Parties of 11+ — please call us so we can plan properly.</p>
+      <div class="party-grid" id="partyGrid"></div>
+      <p class="party-large-note">11 or more? <a href="tel:+18455353580">Call (845) 535-3580</a> or <a href="/catering">explore private events</a>.</p>
+    </div>
+
+    <div class="step-block" id="slotsBlock">
+      <h2 class="step-h2"><i class="fas fa-clock"></i> 3. Pick a time</h2>
+      <p class="step-hint">Available 30-min seating slots. We'll hold your table for 15 minutes after the booked time.</p>
+      <div id="slotsContainer">
+        <p class="slots-loading">Pick a date and party size to see times.</p>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <h2 class="step-h2"><i class="fas fa-user-pen"></i> 4. Your details</h2>
+      <form class="guest-form" id="guestForm" autocomplete="on" novalidate>
+        <!-- Honeypot: real users never see/fill this; bots typically do. -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for="rf-website">Website (leave blank)</label>
+          <input id="rf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="rf-name">Full name *</label>
+            <input id="rf-name" name="name" type="text" required autocomplete="name">
+          </div>
+          <div>
+            <label for="rf-phone">Phone *</label>
+            <input id="rf-phone" name="phone" type="tel" required autocomplete="tel" placeholder="(845) 555-1234">
+          </div>
+        </div>
+        <div>
+          <label for="rf-email">Email (for confirmation)</label>
+          <input id="rf-email" name="email" type="email" autocomplete="email" placeholder="optional, recommended">
+        </div>
+        <div>
+          <label for="rf-notes">Special requests <span style="font-weight:400;color:var(--text-secondary)">(optional)</span></label>
+          <textarea id="rf-notes" name="special_requests" placeholder="Allergies, occasion, seating preference…"></textarea>
+        </div>
+        <div class="submit-row">
+          <span class="submit-note">By booking you agree we may text/email you confirmation details.</span>
+          <button type="submit" id="submitBtn" class="btn btn-gold" disabled><i class="fas fa-calendar-check"></i> Reserve My Table</button>
+        </div>
+        <p class="step-error" id="submitError" role="status" aria-live="polite">
+          <button type="button" class="retry-btn" id="retryBtn"><i class="fas fa-rotate-right" aria-hidden="true"></i> Try again</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div class="confirm-card" id="confirmCard">
+    <div class="confirm-icon"><i class="fas fa-check"></i></div>
+    <h2>You're all set!</h2>
+    <p>Here are your reservation details:</p>
+    <div class="confirm-details" id="confirmDetails"></div>
+    <div class="confirm-actions">
+      <a href="/menu" class="btn btn-gold"><i class="fas fa-book-open"></i> Browse Menu</a>
+      <a href="tel:+18455353580" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <img src="public/images/GrubLogo_nobg.png" class="footer-logo" alt="Rockland Grub">
+      <p class="footer-tagline">Asian Fusion Cuisine by Chef Waree</p>
+      <p class="footer-address">719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</p>
+      <p class="footer-phone"><a href="tel:+18455353580">(845) 535-3580</a></p>
+    </div>
+    <div class="footer-col">
+      <h3>Hours</h3>
+      <p>Tuesday – Saturday: 12 PM – 9 PM</p>
+      <p>Sunday – Monday: Closed</p>
+    </div>
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="/menu">Dine-In Menu</a>
+      <a href="/takehome">Take Home Trays</a>
+      <a href="/catering">Private Events</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/reservations">Reservations</a>
+    </div>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <div class="social-links">
+        <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.yelp.com/biz/grub-west-nyack-2" target="_blank" rel="noopener" aria-label="Yelp"><i class="fab fa-yelp"></i></a>
+        <a href="https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Rockland Grub. All rights reserved.</p>
+    <p class="footer-credit"><a href="https://alinquality.com/" target="_blank" rel="noopener noreferrer" class="ali-credit">Architected by AliNQuality</a></p>
+  </div>
+</footer>
+
+<!-- Supabase client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+/* ───────────────────────────────────────────────
+   TODO for Jordan — set these after creating the
+   Supabase project and running supabase-setup.sql.
+   The anon key is safe to expose: RLS protects data.
+─────────────────────────────────────────────── */
+const SUPABASE_URL      = 'https://lkslkwyphvntsfkuurar.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_dm4FTS8JJpwa6JoVjZ03Aw_e5ekLDNx';
+
+const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+/* Config defaults (overridden by restaurant_config when available) */
+const cfg = {
+  total_capacity: 30,
+  dining_duration_minutes: 90,
+  slot_interval_minutes: 30,
+  first_slot: '12:00',
+  last_slot: '19:30',
+  open_days: [2, 3, 4, 5, 6] // ISO weekday: Tue–Sat
+};
+
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('burger').addEventListener('click', () => document.getElementById('navbar').classList.toggle('open'));
+document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+  btn.addEventListener('click', e => { e.preventDefault(); btn.closest('.nav-dropdown').classList.toggle('open'); });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-dropdown')) document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+});
+
+/* ── State ── */
+let selectedDate = null;
+let selectedSlot = null;
+let selectedParty = null;
+let bookedToday = []; // [{time_slot, party_size}, ...] for selectedDate
+let cateringBlocked = 0; // sum(seats_blocked) for confirmed catering on selectedDate
+let availabilityMap = new Map(); // ISO date → { reserved, catering, status: 'open'|'limited'|'full'|'closed' }
+const FULL_DATE_THRESHOLD = 55;   // catering ≥ this on a date → block entire date
+const LIMITED_REMAINING = 20;     // dot indicator when remaining < this
+
+/* ── Helpers ── */
+function timeToMinutes(t){ const [h,m] = t.split(':').map(Number); return h*60 + m; }
+function pad(n){ return String(n).padStart(2,'0'); }
+function fmtSlotLabel(t){
+  const [h, m] = t.split(':').map(Number);
+  const period = h >= 12 ? 'PM' : 'AM';
+  const h12 = ((h + 11) % 12) + 1;
+  return `${h12}:${pad(m)} ${period}`;
+}
+function todayISO(offset){
+  const d = new Date(); d.setDate(d.getDate() + (offset || 0));
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+function isOpenDay(iso){
+  const d = new Date(iso + 'T12:00');
+  const iso_wd = ((d.getDay() + 6) % 7) + 1; // 1=Mon..7=Sun
+  return cfg.open_days.includes(iso_wd);
+}
+/* 3-hour same-day cut-off — earliest time-of-day a slot may sit at, in minutes-since-midnight. */
+function cutoffMinutes(){
+  const d = new Date();
+  d.setMinutes(d.getMinutes() + 180);
+  return d.getHours()*60 + d.getMinutes();
+}
+function todayHasBookableSlot(){
+  const iso = todayISO(0);
+  if (!isOpenDay(iso)) return false;
+  // Last slot today must be at-or-after the 3-hour cut-off.
+  return timeToMinutes(cfg.last_slot) >= cutoffMinutes();
+}
+function earliestMinDate(){
+  return todayHasBookableSlot() ? todayISO(0) : todayISO(1);
+}
+
+/* ── 28-day availability pre-check (mini calendar) ── */
+async function loadAvailabilityMap(){
+  availabilityMap = new Map();
+  if (!sb) return;
+  const start = todayISO(0);
+  const end   = todayISO(35); // include trailing days of week 5 for alignment safety
+  try {
+    const [resReq, catReq] = await Promise.all([
+      sb.from('reservations').select('date, party_size').gte('date', start).lte('date', end).neq('status','cancelled'),
+      sb.from('public_catering_blocks').select('event_date, seats_blocked').gte('event_date', start).lte('event_date', end)
+    ]);
+    const acc = new Map();
+    (resReq.data || []).forEach(r => {
+      const e = acc.get(r.date) || { reserved:0, catering:0 };
+      e.reserved += r.party_size || 0;
+      acc.set(r.date, e);
+    });
+    (catReq.data || []).forEach(r => {
+      const e = acc.get(r.event_date) || { reserved:0, catering:0 };
+      e.catering += r.seats_blocked || 0;
+      acc.set(r.event_date, e);
+    });
+    availabilityMap = acc;
+  } catch (e) { console.error('Could not load availability map', e); }
+}
+
+// Public calendar shows only TWO states: 'open' (clickable) or 'unavailable' (closed,
+// fully booked, or catering-blocked). No "limited" indicator exposed publicly —
+// staff see the detailed breakdown in admin.html.
+function dateStatusFor(iso){
+  if (!isOpenDay(iso)) return { code:'unavailable', reason:'closed' };
+  const e = availabilityMap.get(iso) || { reserved:0, catering:0 };
+  if (e.catering >= FULL_DATE_THRESHOLD) return { code:'unavailable', reason:'full' };
+  const remaining = cfg.total_capacity - e.reserved - e.catering;
+  if (remaining < 2) return { code:'unavailable', reason:'full' };
+  return { code:'open' };
+}
+
+function renderMiniCal(){
+  const grid = document.getElementById('miniCalGrid');
+  grid.innerHTML = '';
+  const today = new Date(todayISO(0) + 'T12:00');
+  // Start at this week's Sunday (so calendar feels familiar).
+  const start = new Date(today);
+  start.setDate(today.getDate() - today.getDay()); // back to Sun (0)
+  const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const minISO = earliestMinDate();
+  const maxISO = todayISO(60);
+  let prevMonth = -1;
+
+  for (let i = 0; i < 28; i++){
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    const iso = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-cell';
+    btn.dataset.iso = iso;
+
+    const isPast = iso < minISO;
+    const isAfterMax = iso > maxISO;
+    let info = null;
+    if (!isPast && !isAfterMax) info = dateStatusFor(iso);
+
+    // Day-of-month label
+    const dayLabel = document.createElement('span');
+    dayLabel.className = 'cal-day';
+    dayLabel.textContent = d.getDate();
+    btn.appendChild(dayLabel);
+    // Tiny month label on the 1st of each month for orientation
+    if (d.getDate() === 1 || (i === 0)){
+      const m = document.createElement('span');
+      m.style.cssText = 'position:absolute;top:1px;left:3px;font-size:.6rem;color:var(--text-light);font-weight:600;line-height:1';
+      m.textContent = MONTH_SHORT[d.getMonth()];
+      btn.appendChild(m);
+    }
+
+    // Public calendar: two-state only — clickable or disabled.
+    // No dots, no "limited" labels, no remaining-seat tooltips.
+    if (isPast || isAfterMax){
+      btn.classList.add('past');
+      btn.disabled = true;
+    } else if (info.code === 'open'){
+      btn.title = 'Available';
+      btn.addEventListener('click', () => {
+        dateInput.value = iso;
+        dateInput.dispatchEvent(new Event('change', { bubbles:true }));
+        grid.querySelectorAll('.cal-cell').forEach(c => c.classList.toggle('on', c === btn));
+      });
+    } else {
+      btn.classList.add('unavailable');
+      btn.disabled = true;
+      btn.title = 'Unavailable';
+    }
+    grid.appendChild(btn);
+    prevMonth = d.getMonth();
+  }
+}
+
+/* ── Load config from Supabase (best-effort, falls back to defaults) ── */
+async function loadConfig(){
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.from('restaurant_config').select('key, value');
+    if (error || !data) return;
+    const map = Object.fromEntries(data.map(r => [r.key, r.value]));
+    if (map.total_capacity)          cfg.total_capacity = parseInt(map.total_capacity, 10);
+    if (map.dining_duration_minutes) cfg.dining_duration_minutes = parseInt(map.dining_duration_minutes, 10);
+    if (map.slot_interval_minutes)   cfg.slot_interval_minutes = parseInt(map.slot_interval_minutes, 10);
+    if (map.first_slot)              cfg.first_slot = map.first_slot.slice(0,5);
+    if (map.last_slot)               cfg.last_slot  = map.last_slot.slice(0,5);
+    if (map.open_days)               cfg.open_days  = map.open_days.split(',').map(s => parseInt(s.trim(), 10));
+  } catch (e) { /* network blip — defaults are fine */ }
+}
+
+/* ── Date input setup ── */
+const dateInput = document.getElementById('dateInput');
+dateInput.min = earliestMinDate();
+dateInput.max = todayISO(60);
+
+/* ── Party-size buttons ── */
+const partyGrid = document.getElementById('partyGrid');
+for (let n = 1; n <= 10; n++){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'party-btn';
+  b.textContent = n;
+  b.dataset.size = n;
+  b.addEventListener('click', () => {
+    selectedParty = n;
+    partyGrid.querySelectorAll('.party-btn').forEach(x => x.classList.toggle('on', x === b));
+    renderSlots();
+    updateSubmitState();
+  });
+  partyGrid.appendChild(b);
+}
+
+/* ── Date change ── */
+function setSlotsLoading(){
+  document.getElementById('slotsContainer').innerHTML =
+    '<p class="slots-fetching"><i class="fas fa-spinner" aria-hidden="true"></i> Loading available times…</p>';
+}
+
+function syncMiniCalSelection(){
+  const grid = document.getElementById('miniCalGrid');
+  if (!grid) return;
+  grid.querySelectorAll('.cal-cell').forEach(c => c.classList.toggle('on', c.dataset.iso === selectedDate));
+}
+
+dateInput.addEventListener('change', async () => {
+  selectedDate = dateInput.value;
+  selectedSlot = null;
+  syncMiniCalSelection();
+  document.getElementById('dateError').textContent = '';
+  const closedNote = document.getElementById('closedNote');
+  if (!selectedDate){ closedNote.style.display = 'none'; renderSlots(); updateSubmitState(); return; }
+  if (!isOpenDay(selectedDate)){
+    closedNote.style.display = 'block';
+    bookedToday = [];
+    renderSlots();
+    updateSubmitState();
+    return;
+  }
+  closedNote.style.display = 'none';
+  if (selectedParty) setSlotsLoading();
+  await loadBookedForDate(selectedDate);
+  renderSlots();
+  updateSubmitState();
+});
+
+async function loadBookedForDate(iso){
+  bookedToday = [];
+  cateringBlocked = 0;
+  if (!sb) return;
+  try {
+    const [resReq, catReq] = await Promise.all([
+      sb.from('reservations').select('time_slot, party_size').eq('date', iso).neq('status','cancelled'),
+      sb.from('public_catering_blocks').select('seats_blocked').eq('event_date', iso)
+    ]);
+    if (resReq.error) throw resReq.error;
+    bookedToday = resReq.data || [];
+    if (!catReq.error){
+      cateringBlocked = (catReq.data || [])
+        .reduce((s, r) => s + (r.seats_blocked || 0), 0);
+    }
+  } catch (e) {
+    // Without Supabase wired, treat all slots as fully open.
+    console.error('Could not load reservations for', iso, e);
+  }
+}
+
+/* ── Slot generation ── */
+function allSlots(){
+  const first = timeToMinutes(cfg.first_slot);
+  const last  = timeToMinutes(cfg.last_slot);
+  const step  = cfg.slot_interval_minutes;
+  const out = [];
+  for (let t = first; t <= last; t += step){
+    out.push(`${pad(Math.floor(t/60))}:${pad(t%60)}`);
+  }
+  return out;
+}
+function occupiedAt(slot){
+  const window = cfg.dining_duration_minutes - cfg.slot_interval_minutes; // 60min for default 90
+  const tgt = timeToMinutes(slot);
+  let occ = 0;
+  bookedToday.forEach(r => {
+    const s = timeToMinutes(typeof r.time_slot === 'string' ? r.time_slot.slice(0,5) : r.time_slot);
+    if (tgt >= s && tgt <= s + window) occ += r.party_size;
+  });
+  // Confirmed catering events block their guest_count from every slot on that date.
+  return occ + cateringBlocked;
+}
+
+function renderSlots(){
+  const container = document.getElementById('slotsContainer');
+  container.innerHTML = '';
+  if (!selectedDate || !isOpenDay(selectedDate)){
+    container.innerHTML = '<p class="slots-loading">Pick an open date to see available times.</p>';
+    return;
+  }
+  // Catering blocks the whole date if a confirmed event takes >= 55 seats.
+  // Public-facing message stays generic — no mention of the private event.
+  if (cateringBlocked >= FULL_DATE_THRESHOLD){
+    container.innerHTML = '<p class="slots-loading">This date isn\'t available. Pick another or give us a call.</p>';
+    return;
+  }
+  if (!selectedParty){
+    container.innerHTML = '<p class="slots-loading">Tell us your party size first.</p>';
+    return;
+  }
+  const grid = document.createElement('div');
+  grid.className = 'slot-grid';
+  const isToday = selectedDate === todayISO(0);
+  const minSlotMinutes = isToday ? cutoffMinutes() : -1;
+  const slots = allSlots().filter(s => timeToMinutes(s) >= minSlotMinutes);
+  let anyAvail = false;
+  slots.forEach(s => {
+    const remaining = cfg.total_capacity - occupiedAt(s);
+    const fits = remaining >= selectedParty;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot-btn';
+    btn.dataset.slot = s;
+    // Public UX: show only the time. Disabled state conveys "not available";
+    // we deliberately don't show "X seats left" or "Full".
+    btn.textContent = fmtSlotLabel(s);
+    btn.disabled = !fits;
+    if (fits){
+      anyAvail = true;
+      btn.addEventListener('click', () => {
+        selectedSlot = s;
+        grid.querySelectorAll('.slot-btn').forEach(x => x.classList.toggle('on', x === btn));
+        updateSubmitState();
+      });
+    }
+    grid.appendChild(btn);
+  });
+  container.appendChild(grid);
+  if (slots.length === 0){
+    const note = document.createElement('p');
+    note.className = 'slots-loading';
+    note.textContent = isToday
+      ? "We're past the 3-hour booking window for today — pick another date or call us."
+      : "No times available for that date. Try another or give us a call.";
+    container.appendChild(note);
+  } else if (!anyAvail){
+    const note = document.createElement('p');
+    note.className = 'slots-loading';
+    note.textContent = "No times available for this date — try another or give us a call.";
+    container.appendChild(note);
+  }
+}
+
+/* ── Submit ── */
+const submitBtn = document.getElementById('submitBtn');
+function updateSubmitState(){
+  const name = document.getElementById('rf-name').value.trim();
+  const phone = document.getElementById('rf-phone').value.trim();
+  const ready = selectedDate && isOpenDay(selectedDate) && selectedSlot && selectedParty && name && phone.length >= 7;
+  submitBtn.disabled = !ready;
+}
+['rf-name','rf-phone','rf-email','rf-notes'].forEach(id => document.getElementById(id).addEventListener('input', updateSubmitState));
+
+/* ── Anti-spam + rate-limit ── */
+const FORM_RENDERED_AT  = Date.now();
+const MIN_FILL_MS       = 3000;          // anything faster is a bot
+const RATE_LIMIT_KEY    = 'rg_last_reservation_submit';
+const RATE_LIMIT_MS     = 60_000;
+const VALID_SLOT_SET    = new Set(allSlots());
+
+function showError(msg, withRetry){
+  const errEl = document.getElementById('submitError');
+  const retryBtn = document.getElementById('retryBtn');
+  [...errEl.childNodes].forEach(n => { if (n.nodeType === 3) errEl.removeChild(n); });
+  if (msg) errEl.insertBefore(document.createTextNode(msg + ' '), retryBtn);
+  retryBtn.classList.toggle('show', !!withRetry);
+}
+function clearError(){ showError('', false); }
+
+function silentSuccess(){
+  // Honeypot / time-gate hit — show a generic success card so the bot thinks it worked.
+  // Crucially: do NOT insert into Supabase, do NOT set the rate-limit timestamp.
+  document.getElementById('confirmDetails').innerHTML =
+    `<p>Your reservation request has been received.</p>`;
+  document.getElementById('reserveForm').style.display = 'none';
+  document.getElementById('confirmCard').classList.add('show');
+}
+
+/* Structured payload validation. Returns { ok: bool, msg?: string, payload?: {} }. */
+function validateAndBuildPayload(){
+  if (!selectedDate || !isOpenDay(selectedDate)) return { ok:false, msg:'Pick an open date (Tue–Sat).' };
+  // Date range: between earliestMinDate() and +60 days
+  const minISO = earliestMinDate();
+  const maxISO = todayISO(60);
+  if (selectedDate < minISO || selectedDate > maxISO) return { ok:false, msg:'That date is outside the booking window.' };
+  // Same-day cut-off
+  if (selectedDate === todayISO(0) && selectedSlot && timeToMinutes(selectedSlot) < cutoffMinutes()){
+    return { ok:false, msg:'That time is within our 3-hour same-day window — pick a later slot.' };
+  }
+  const party = parseInt(selectedParty, 10);
+  if (!(party >= 1 && party <= 10)) return { ok:false, msg:'Party size must be between 1 and 10.' };
+  if (!selectedSlot || !VALID_SLOT_SET.has(selectedSlot)) return { ok:false, msg:'Pick a valid time slot.' };
+
+  const name = document.getElementById('rf-name').value.trim();
+  const phone = document.getElementById('rf-phone').value.trim();
+  const email = document.getElementById('rf-email').value.trim();
+  const notes = document.getElementById('rf-notes').value.trim();
+  if (!name) return { ok:false, msg:'Please enter your name.' };
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (phoneDigits.length < 7) return { ok:false, msg:'Please enter a phone number with at least 7 digits.' };
+  if (email && !(email.includes('@') && email.includes('.'))) return { ok:false, msg:'That email address doesn’t look quite right.' };
+
+  return {
+    ok: true,
+    payload: {
+      date: selectedDate,
+      time_slot: selectedSlot,
+      party_size: party,
+      name,
+      phone,
+      email: email || null,
+      special_requests: notes || null
+    }
+  };
+}
+
+let lastPayload = null;
+
+async function attemptInsert(payload){
+  clearError();
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking…';
+  lastPayload = payload;
+
+  if (sb){
+    await loadBookedForDate(selectedDate);
+    const remaining = cfg.total_capacity - occupiedAt(selectedSlot);
+    if (remaining < selectedParty){
+      showError('Someone just booked the last seats at that time — please pick another slot.', false);
+      submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
+      submitBtn.disabled = false;
+      renderSlots();
+      updateSubmitState();
+      return;
+    }
+    const { error } = await sb.from('reservations').insert(payload);
+    if (error){
+      console.error('[reservations] insert FAILED:', error.code || '', error.message, error);
+      showError("Sorry — we couldn't save your reservation.", true);
+      submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
+      submitBtn.disabled = false;
+      return;
+    }
+  }
+
+  // Real success — set rate-limit so rapid resubmits are blocked
+  try { sessionStorage.setItem(RATE_LIMIT_KEY, String(Date.now())); } catch {}
+
+  document.getElementById('reserveForm').style.display = 'none';
+  const card = document.getElementById('confirmCard');
+  const dateLabel = new Date(selectedDate + 'T12:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+  document.getElementById('confirmDetails').innerHTML =
+    `<p><strong>Date:</strong> ${dateLabel}</p>` +
+    `<p><strong>Time:</strong> ${fmtSlotLabel(selectedSlot)}</p>` +
+    `<p><strong>Party:</strong> ${selectedParty} ${selectedParty === 1 ? 'guest' : 'guests'}</p>` +
+    `<p><strong>Name:</strong> ${escapeHTML(payload.name)}</p>` +
+    `<p><strong>Phone:</strong> ${escapeHTML(payload.phone)}</p>`;
+  card.classList.add('show');
+  window.scrollTo({ top: 0, behavior:'smooth' });
+}
+
+document.getElementById('guestForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  // Honeypot — silently pretend success.
+  if (e.target.elements.website && e.target.elements.website.value){
+    silentSuccess();
+    return;
+  }
+  // Time-gate — humans don't fill a form in under 3 seconds.
+  const elapsedSinceRender = Date.now() - FORM_RENDERED_AT;
+  if (elapsedSinceRender < MIN_FILL_MS){
+    silentSuccess();
+    return;
+  }
+
+  // Rate-limit — block rapid resubmits within 60s.
+  let lastSubmit = 0;
+  try { lastSubmit = parseInt(sessionStorage.getItem(RATE_LIMIT_KEY) || '0', 10) || 0; } catch {}
+  const elapsed = Date.now() - lastSubmit;
+  if (elapsed < RATE_LIMIT_MS){
+    const wait = Math.ceil((RATE_LIMIT_MS - elapsed) / 1000);
+    showError(`Please wait ${wait}s before submitting again.`, false);
+    return;
+  }
+
+  if (submitBtn.disabled) return;
+
+  // Structured validation
+  const v = validateAndBuildPayload();
+  if (!v.ok){ showError(v.msg, false); return; }
+
+  attemptInsert(v.payload);
+});
+
+document.getElementById('retryBtn').addEventListener('click', () => {
+  if (lastPayload) attemptInsert(lastPayload);
+});
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ── Init ── */
+(async () => {
+  await loadConfig();
+  // Re-apply min/max after config loads — uses 3-hour cut-off, max stays at +60.
+  dateInput.min = earliestMinDate();
+  dateInput.max = todayISO(60);
+  await loadAvailabilityMap();
+  renderMiniCal();
+})();
+</script>
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

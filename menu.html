@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Rockland Grub Menu – Asian-Fusion Dishes &amp; Prices</title>
+<meta name="description" content="Explore Rockland Grub's complete Asian-fusion menu — small plates, noodle bowls, burgers, curries, desserts and drinks. Search, filter, and build your order.">
+<link rel="canonical" href="https://rocklandgrubs.com/menu">
+
+<meta property="og:title"       content="Dine-In Menu – Rockland Grub">
+<meta property="og:description" content="Search, filter and build an order from Chef Waree's full Asian-fusion menu — small plates, noodles, curries, burgers, desserts, drinks.">
+<meta property="og:image"       content="https://rocklandgrubs.com/public/images/GrubLogo.jpg">
+<meta property="og:url"         content="https://rocklandgrubs.com/menu">
+<meta property="og:type"        content="website">
+<link rel="icon" type="image/jpeg" href="public/images/GrubLogo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Rockland Grub","url":"https://rocklandgrubs.com/","image":"https://rocklandgrubs.com/public/images/GrubLogo.jpg","logo":"https://rocklandgrubs.com/public/images/GrubLogo.jpg","telephone":"+1-845-535-3580","servesCuisine":"Asian Fusion","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"719 West Nyack Rd, Suite #1","addressLocality":"West Nyack","addressRegion":"NY","postalCode":"10994","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"21:00"}],"menu":"https://rocklandgrubs.com/menu","sameAs":["https://www.instagram.com/grubbywaree/","https://www.facebook.com/Grubbywaree/","https://www.yelp.com/biz/grub-west-nyack-2","https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html"]}
+</script>
+
+<style>
+:root{
+  --bg:#FDF8F0;--bg-alt:#F5EDE0;--card-bg:#FFFFFF;--surface:#FAF6EE;
+  --text:#2C2C2C;--text-secondary:#5A5A5A;--text-light:#8A8A8A;
+  --accent:#c39b6a;--accent-hover:#a8834f;--accent-light:#e4be8a;--accent-deep:#8B6914;
+  --accent-bg:rgba(195,155,106,.08);--accent-border:rgba(195,155,106,.25);
+  --header-bg:#FFFDF9;--header-border:rgba(195,155,106,.3);
+  --footer-bg:#2C2C2C;--footer-text:#F5EDE0;
+  --border:rgba(0,0,0,.08);--border-soft:rgba(0,0,0,.06);
+  --shadow:0 2px 12px rgba(0,0,0,.06);--shadow-hover:0 4px 20px rgba(0,0,0,.1);
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background-color:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:'Lato',sans-serif}
+img{display:block}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif;color:var(--text)}
+.badge{display:inline-flex;align-items:center;padding:.1rem .4rem;border-radius:4px;font-size:.65rem;font-weight:700;background:var(--accent-bg);color:var(--accent-deep);letter-spacing:.3px;margin-left:.2rem;border:1px solid var(--accent-border)}
+
+/* ===== HEADER (shared) ===== */
+header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bottom:1px solid var(--header-border);padding:0 1.5rem;backdrop-filter:blur(8px)}
+.nav-container{max-width:1260px;margin:auto;height:80px;display:flex;align-items:center;justify-content:space-between}
+.logo-link{display:flex;align-items:center}
+.logo{height:60px}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links > a, .nav-dropdown-trigger{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;color:var(--text);position:relative;transition:color .25s;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:0}
+.nav-links > a::after, .nav-dropdown-trigger::after{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links > a:hover, .nav-dropdown-trigger:hover{color:var(--accent)}
+.nav-links > a:hover::after, .nav-dropdown-trigger:hover::after{transform:scaleX(1)}
+.nav-links > a.active{color:var(--accent)}
+.nav-links > a.active::after{transform:scaleX(1)}
+.nav-dropdown-trigger.active{color:var(--accent)}
+.nav-dropdown-trigger.active::after{transform:scaleX(1)}
+.nav-dropdown-menu a.active{background-color:var(--accent-bg);color:var(--accent-deep);font-weight:700}
+.nav-dropdown{position:relative}
+.nav-dropdown::after{content:'';position:absolute;top:100%;left:0;right:0;height:12px}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-width:210px;padding:.5rem 0;z-index:210}
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;padding:.65rem 1.2rem;color:var(--text);font-family:'Playfair Display',serif;font-weight:500;font-size:.95rem;transition:background .2s,color .2s}
+.nav-dropdown-menu a:hover{background:var(--accent-bg);color:var(--accent)}
+.order-link{color:var(--accent) !important}
+.order-link::after{display:none !important}
+.burger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:.3rem}
+.burger span{width:28px;height:3px;background:var(--accent);transition:.3s;display:block}
+@media(max-width:1024px){.nav-links{gap:1.25rem}}
+@media(max-width:768px){
+  .burger{display:flex}
+  .nav-links{position:fixed;top:80px;left:0;right:0;background:var(--header-bg);flex-direction:column;padding:1.5rem;display:none;gap:1rem;max-height:calc(100vh - 80px);overflow-y:auto;z-index:199;border-bottom:1px solid var(--header-border)}
+  .nav-links > a, .nav-dropdown-trigger{width:100%;justify-content:flex-start}
+  header.open .nav-links{display:flex}
+  header.open .burger span:nth-child(1){transform:rotate(45deg) translateY(8px)}
+  header.open .burger span:nth-child(2){opacity:0}
+  header.open .burger span:nth-child(3){transform:rotate(-45deg) translateY(-8px)}
+  .nav-dropdown{width:100%}
+  .nav-dropdown-menu{position:static;display:none;box-shadow:none;border:none;background:transparent;padding:.25rem 0 0 1rem;min-width:0}
+  .nav-dropdown.open .nav-dropdown-menu{display:block}
+}
+
+/* ===== HERO (kept dark for splash) ===== */
+.hero{height:42vh;min-height:280px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;background-color:#2C2C2C}
+.hero-bg{position:absolute;inset:0;background:url('public/images/galleryexample.jpg') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65))}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 1rem}
+.hero h1{color:#fff;font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:1px;margin-bottom:.75rem;text-transform:uppercase}
+.hero-sub{font-style:italic;color:#fff;opacity:.9;font-size:.95rem;margin-bottom:1.5rem;letter-spacing:.5px;font-family:'Playfair Display',serif}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.5rem;border-radius:8px;font-weight:600;font-size:.88rem;letter-spacing:.3px;transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s;border:1.5px solid;font-family:'Lato',sans-serif}
+.btn-gold{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-gold:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px);box-shadow:0 6px 20px rgba(195,155,106,.35)}
+.btn-outline{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.btn-order-hero{background:transparent;border-color:#fff;color:#fff}
+.btn-order-hero:hover{background:rgba(255,255,255,.08)}
+
+/* ===== QUICK NAV ===== */
+.quick-nav{position:sticky;top:80px;z-index:150;background:var(--surface);border-bottom:1px solid var(--border-soft)}
+.quick-strip{list-style:none;display:inline-flex;gap:.4rem;padding:.55rem 1rem;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.quick-strip::-webkit-scrollbar{display:none}
+.quick-strip a{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem 1rem;border-radius:20px;background:var(--card-bg);color:var(--text-secondary);font-size:.8rem;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;border:1px solid var(--border)}
+.quick-strip a:hover{color:var(--accent-deep);border-color:var(--accent-border)}
+.quick-strip a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.quick-strip i{font-size:.7rem;opacity:.7}
+
+/* ===== TOOLBAR (search + filters) ===== */
+.menu-toolbar{background:var(--bg-alt);padding:.85rem 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem;border-bottom:1px solid var(--border-soft)}
+.search-wrap{position:relative;width:100%;max-width:360px}
+.search-input{width:100%;padding:.6rem 1rem .6rem 2.5rem;border:1px solid var(--border);border-radius:24px;background:var(--card-bg);color:var(--text);font-size:.9rem;font-family:'Lato',sans-serif;outline:none;transition:border-color .25s,box-shadow .2s}
+.search-input::placeholder{color:var(--text-light)}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.search-icon{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:.85rem;pointer-events:none}
+.search-clear{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-light);font-size:.9rem;display:none;padding:.2rem}
+.search-clear.vis{display:block}
+.search-clear:hover{color:var(--text)}
+.filter-pills{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+.fpill{padding:.32rem .85rem;border-radius:20px;border:1px solid var(--border);background:var(--card-bg);color:var(--text-secondary);font-size:.78rem;font-weight:600;transition:border-color .2s,color .2s,background .2s;white-space:nowrap}
+.fpill:hover{border-color:var(--accent);color:var(--accent-deep)}
+.fpill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fpill .badge{background:rgba(255,255,255,.18);color:inherit;border-color:transparent;margin:0}
+.fpill:not(.on) .badge{background:var(--accent-bg);color:var(--accent-deep);border-color:var(--accent-border)}
+.results-count{width:100%;text-align:center;font-size:.78rem;color:var(--text-secondary);padding:.2rem 0}
+.results-count.active{color:var(--accent-deep);font-weight:600}
+
+/* ===== DISH FINDER ===== */
+.finder-wrapper{background:var(--bg-alt);border-bottom:1px solid var(--border-soft)}
+.finder-toggle{width:100%;padding:1.1rem 1.5rem;background:transparent;border:none;color:var(--text);display:flex;align-items:center;justify-content:space-between;font-family:'Lato',sans-serif;max-width:1260px;margin:auto}
+.finder-toggle-inner{display:flex;align-items:center;gap:.85rem;text-align:left}
+.finder-toggle h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--accent-deep);text-align:left;white-space:normal}
+.finder-toggle p{font-size:.85rem;color:var(--text-secondary);margin-top:.15rem}
+.finder-toggle-arrow{color:var(--accent);font-size:.85rem;transition:transform .3s}
+.finder-toggle.open .finder-toggle-arrow{transform:rotate(180deg)}
+.finder-body{display:none;padding:1.5rem;max-width:860px;margin:0 auto}
+.finder-body.vis{display:block}
+.finder-step{display:none}
+.finder-step.active{display:block;animation:fadeSlide .3s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.finder-q{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text);margin-bottom:1.1rem;text-align:center}
+.finder-opts{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-bottom:1.1rem}
+.finder-opt{padding:.5rem 1.1rem;border-radius:6px;border:1px solid var(--border);background:var(--card-bg);color:var(--text);font-size:.88rem;font-weight:500;transition:border-color .2s,background .2s,color .2s;display:inline-flex;align-items:center;gap:.5rem}
+.finder-opt:hover{border-color:var(--accent);background:var(--accent-bg)}
+.finder-opt.selected{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-deep);font-weight:700}
+.finder-opt i,.finder-opt .fi{font-size:.85rem;color:var(--accent);width:14px;text-align:center;flex-shrink:0}
+.finder-progress{display:flex;gap:.4rem;justify-content:center;margin-bottom:1.25rem}
+.finder-progress-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:transform .3s,background .3s}
+.finder-progress-dot.done{background:var(--accent)}
+.finder-progress-dot.active{background:var(--accent);transform:scale(1.3)}
+.finder-nav{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:1rem}
+.finder-btn-next{padding:.6rem 1.75rem;border-radius:8px;background:var(--accent);color:#fff;border:none;font-weight:700;font-size:.9rem;transition:background .2s,transform .2s}
+.finder-btn-next:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.finder-btn-next:disabled{opacity:.4;pointer-events:none}
+.finder-btn-back{padding:.6rem 1rem;border-radius:8px;background:transparent;color:var(--text-secondary);border:1px solid var(--border);font-size:.85rem;transition:color .2s,border-color .2s}
+.finder-btn-back:hover{color:var(--text);border-color:var(--text-secondary)}
+.finder-results{display:none}
+.finder-results.vis{display:block;animation:fadeSlide .3s ease}
+.finder-results-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--accent-deep);text-align:center;margin-bottom:1rem}
+.finder-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.85rem;margin-bottom:1.1rem}
+.finder-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;transition:border-color .2s,transform .2s,box-shadow .2s}
+.finder-card:hover{border-color:var(--accent-border);transform:translateY(-3px);box-shadow:var(--shadow)}
+.finder-card-name{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;margin-bottom:.3rem;color:var(--text)}
+.finder-card-desc{font-size:.82rem;color:var(--text-secondary);margin-bottom:.7rem;line-height:1.5}
+.finder-card-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.finder-card-price{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--accent-deep);font-weight:700}
+.finder-card-add{padding:.35rem .85rem;border-radius:6px;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-deep);font-size:.75rem;font-weight:700;transition:background .2s,color .2s}
+.finder-card-add:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.finder-restart{background:transparent;border:1px solid var(--border);color:var(--text-secondary);padding:.5rem 1.25rem;border-radius:8px;font-size:.85rem;transition:color .2s,border-color .2s;margin:0 auto;display:block}
+.finder-restart:hover{color:var(--text);border-color:var(--text-secondary)}
+
+/* ===== PRE-BANNER (chef note + key) ===== */
+.pre-banner{display:flex;flex-wrap:wrap;gap:1.25rem;max-width:1260px;margin:2rem auto;padding:0 1rem}
+.chef-note{flex:1 1 360px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.3rem;font-style:italic;color:var(--text-secondary);font-size:.92rem;line-height:1.65;box-shadow:var(--shadow)}
+.chef-note strong{color:var(--accent-deep);font-style:normal}
+.chef-note i.fa-quote-left{color:var(--accent);margin-right:.45rem}
+.menu-key{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;min-width:220px;box-shadow:var(--shadow)}
+.menu-key h3{font-family:'Playfair Display',serif;color:var(--accent-deep);font-size:1rem;margin-bottom:.6rem;letter-spacing:.4px}
+.menu-key ul{list-style:none;display:grid;gap:.3rem}
+.menu-key li{font-size:.84rem;color:var(--text-secondary);display:flex;align-items:center;gap:.4rem}
+
+/* ===== MENU SECTIONS ===== */
+.menu-wrapper{max-width:1260px;margin:0 auto;padding:1rem 1rem 5rem}
+.menu-section{margin-bottom:3.5rem}
+.menu-section.hidden-by-filter{display:none}
+.menu-section.collapsed .section-body{display:none}
+@media(min-width:769px){.menu-section.collapsed .section-body{display:block}}
+.section-header{display:flex;align-items:center;gap:.75rem;cursor:pointer;padding:.6rem 0;margin-bottom:1.25rem;user-select:none;-webkit-tap-highlight-color:transparent}
+.section-header::before,.section-header::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent-border),transparent)}
+.section-header h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--text);white-space:nowrap;text-align:center}
+.section-icon{color:var(--accent);font-size:1.15rem}
+.section-toggle{color:var(--text-light);font-size:.8rem;transition:transform .3s}
+.menu-section.collapsed .section-toggle{transform:rotate(-90deg)}
+@media(min-width:769px){.section-toggle{display:none}}
+.section-note{text-align:center;font-size:.88rem;color:var(--text-secondary);max-width:680px;margin:0 auto .9rem;line-height:1.6;font-style:italic}
+.sub-header{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--accent-deep);margin:1.75rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border-soft)}
+
+/* ===== SHARE PLATE BANNER (Fix 2) ===== */
+.share-plate-banner{display:flex;align-items:center;gap:.75rem;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:var(--radius);padding:.85rem 1.1rem;margin-bottom:1.5rem;font-size:.92rem;color:var(--text)}
+.share-plate-banner i{color:var(--accent);font-size:1.1rem;flex-shrink:0}
+.share-plate-banner strong{color:var(--accent-deep)}
+
+/* ===== ITEM CARD ===== */
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1.1rem}
+.item-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.item-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .25s}
+.item-card:hover{transform:translateY(-3px);border-color:var(--accent-border);box-shadow:var(--shadow-hover)}
+.item-card:hover::before{opacity:1}
+.item-card.hidden-by-search,.item-card.hidden-by-diet{display:none}
+.item-card h3{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:600;margin-bottom:.35rem;line-height:1.35;color:var(--text)}
+.item-card p{font-size:.86rem;color:var(--text-secondary);line-height:1.55;margin-bottom:.6rem;flex:1}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.65rem;border-top:1px solid var(--border-soft);gap:.5rem;flex-wrap:wrap}
+.price{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--accent-deep);font-weight:700}
+.card-badges{display:flex;flex-wrap:wrap;gap:.2rem}
+.add-btn{padding:.32rem .85rem;border-radius:6px;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-deep);font-size:.75rem;font-weight:700;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.add-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.add-btn.added{background:#3ea561;border-color:#3ea561;color:#fff}
+
+/* ===== ENTREE BUILDER ===== */
+.entree-builder{background:var(--card-bg);border:1px solid var(--accent-border);border-radius:12px;padding:1.25rem;margin-bottom:2rem;box-shadow:var(--shadow)}
+.entree-builder-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--accent-deep);margin-bottom:.3rem;font-weight:700}
+.entree-builder-hint{font-size:.83rem;color:var(--text-secondary);margin-bottom:.9rem}
+.protein-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.ppill{padding:.4rem .95rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);color:var(--text-secondary);font-size:.8rem;font-weight:600;transition:border-color .2s,color .2s,background .2s;white-space:nowrap}
+.ppill:hover{border-color:var(--accent);color:var(--accent-deep)}
+.ppill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.entree-selected-label{margin-top:.8rem;font-size:.85rem;color:var(--text-secondary);min-height:1rem}
+.entree-selected-label strong{color:var(--accent-deep)}
+.item-card.entree.unavail{opacity:.4}
+.item-card.entree .add-btn:disabled{opacity:.4;pointer-events:none}
+
+/* ===== FLOATING ORDER ===== */
+#order-fab{position:fixed;bottom:88px;right:20px;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.order-pill{display:flex;align-items:center;gap:.55rem;background:var(--accent);color:#fff;border:none;border-radius:30px;padding:.7rem 1.25rem;font-size:.9rem;font-weight:700;box-shadow:0 4px 20px rgba(195,155,106,.4);transition:background .2s,transform .2s,box-shadow .2s}
+.order-pill:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 28px rgba(195,155,106,.5)}
+.order-count{background:#fff;color:var(--accent-deep);border-radius:50%;width:20px;height:20px;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.order-panel{background-color:var(--card-bg);border:1px solid var(--border);border-radius:14px;width:320px;max-height:70vh;overflow:hidden;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.18);display:none}
+.order-panel.vis{display:flex;animation:slideUp .25s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.order-panel-head{padding:1rem 1.1rem .75rem;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.order-panel-head h3{font-family:'Playfair Display',serif;color:var(--accent-deep);font-size:1.05rem}
+.order-close{background:none;border:none;color:var(--text-secondary);font-size:1rem;padding:.2rem}
+.order-close:hover{color:var(--text)}
+.order-items{flex:1;overflow-y:auto;padding:.75rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.order-empty{font-size:.85rem;color:var(--text-secondary);text-align:center;padding:1.5rem 0;font-style:italic}
+.order-item{display:flex;align-items:center;gap:.5rem;font-size:.84rem;color:var(--text)}
+.order-item-name{flex:1;line-height:1.35}
+.order-item-price{color:var(--accent-deep);font-weight:700;white-space:nowrap}
+.order-item-remove{background:none;border:none;color:var(--text-light);font-size:.85rem;padding:.1rem .3rem;transition:color .2s;flex-shrink:0}
+.order-item-remove:hover{color:#c44}
+.order-panel-foot{padding:.75rem 1rem 1rem;border-top:1px solid var(--border-soft);flex-shrink:0;background:var(--surface)}
+.order-total-row{display:flex;justify-content:space-between;margin-bottom:.35rem;font-size:.88rem;color:var(--text)}
+.order-subtotal-row span:last-child,.order-tax-row span:last-child{font-family:'Lato',sans-serif;font-size:.9rem;color:var(--text);font-weight:600}
+.order-final-row{margin-top:.4rem;padding-top:.55rem;border-top:1px solid var(--border-soft);margin-bottom:.5rem;font-size:.95rem;font-weight:600}
+.order-final-row span:last-child{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--accent-deep);font-weight:700}
+.order-disclaimer{font-size:.78rem;color:var(--text-secondary);font-style:italic;line-height:1.45;margin:0 0 .75rem;text-align:center;padding:0 .2rem}
+.call-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;padding:.75rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.95rem;transition:background .2s,transform .2s;text-decoration:none;font-family:'Lato',sans-serif}
+.call-btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.order-actions{display:flex;gap:.5rem;margin-top:.55rem}
+.order-copy-btn,.order-clear-btn{flex:1;padding:.5rem;border-radius:6px;font-size:.78rem;font-weight:600;transition:border-color .2s,color .2s;border:1px solid var(--border);background:var(--card-bg);color:var(--text-secondary)}
+.order-copy-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.order-clear-btn:hover{border-color:#c44;color:#c44}
+
+/* ===== NO RESULTS ===== */
+.no-results{display:none;text-align:center;padding:4rem 1rem;color:var(--text-secondary)}
+.no-results i{font-size:2rem;color:var(--accent);display:block;margin-bottom:.75rem}
+
+/* ===== INFO ===== */
+.info-section{background:var(--bg-alt);padding:3rem 1rem;text-align:center;border-top:1px solid var(--border-soft)}
+.info-section h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.75rem;color:var(--text)}
+.hours{line-height:1.75;margin-bottom:.75rem;font-size:.98rem;color:var(--text-secondary)}
+.info-section p{color:var(--text-secondary)}
+.info-section a{color:var(--accent-deep);font-weight:600}
+.socials a{color:var(--text);font-size:1.3rem;margin:0 .4rem;transition:color .2s}
+.socials a:hover{color:var(--accent)}
+
+/* ===== FOOTER (shared) ===== */
+/* CALL CTA — desktop header phone + mobile-only sticky bottom bar */
+.header-phone{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-secondary);font-family:'Lato',sans-serif;font-size:.88rem;font-weight:600;transition:color .2s;letter-spacing:.2px;margin-left:.4rem;white-space:nowrap}
+.header-phone i{color:var(--accent);font-size:.85rem}
+.header-phone:hover{color:var(--accent-deep)}
+.header-phone:hover i{color:var(--accent-hover)}
+.header-phone::after{display:none !important}
+@media(max-width:768px){.header-phone{display:none}}
+.mobile-call-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;background-color:var(--accent-deep);color:#fff;text-align:center;padding:.7rem 1rem;font-family:'Lato',sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.3px;box-shadow:0 -2px 12px rgba(0,0,0,.18);transition:transform .3s ease-out;text-decoration:none;line-height:1.2}
+.mobile-call-bar i{margin-right:.55rem;color:var(--accent-light)}
+.mobile-call-bar.hide{transform:translateY(100%)}
+@media(max-width:768px){.mobile-call-bar{display:block}body{padding-bottom:48px}}
+
+footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem 1.5rem 1.75rem}
+.footer-container{max-width:1260px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
+.footer-col h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1rem;color:var(--accent-light)}
+.footer-logo{height:60px;margin-bottom:.75rem;filter:brightness(0) invert(1)}
+.footer-tagline{font-style:italic;opacity:.85;margin-bottom:.75rem;font-size:.95rem}
+.footer-address,.footer-phone{font-size:.95rem;line-height:1.6;opacity:.85}
+.footer-phone a{color:var(--accent-light);font-weight:600}
+.footer-col p{font-size:.95rem;line-height:1.7;opacity:.85;margin-bottom:.4rem}
+.footer-col > a{display:block;font-size:.95rem;opacity:.85;margin:.4rem 0;transition:opacity .2s,color .2s}
+.footer-col > a:hover{opacity:1;color:var(--accent-light)}
+.social-links{display:flex;gap:.75rem;margin-top:.5rem}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);font-size:1.05rem;margin:0;transition:background .25s,color .25s,transform .25s}
+.social-links a:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.footer-bottom{max-width:1260px;margin:2.5rem auto 0;padding-top:1.5rem;text-align:center;font-size:.85rem;opacity:.7;border-top:1px solid rgba(255,255,255,.1)}
+.footer-bottom p{margin:0}
+.footer-credit{margin-top:.55rem !important;font-size:.8rem;font-weight:500;opacity:1}
+.ali-credit{color:#ff4fa3;text-shadow:0 0 8px rgba(255,79,163,.5),0 0 16px rgba(255,79,163,.25);text-decoration:none;letter-spacing:.3px;transition:text-shadow .25s ease}
+.ali-credit:hover{text-shadow:0 0 16px rgba(255,79,163,.6),0 0 32px rgba(255,79,163,.3);text-decoration:underline}
+
+/* ===== BACK TO TOP ===== */
+#backTop{position:fixed;right:20px;bottom:28px;z-index:299;width:44px;height:44px;border-radius:50%;background:var(--accent);border:none;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s,background .3s;box-shadow:0 4px 14px rgba(195,155,106,.45)}
+#backTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#backTop:hover{background:var(--accent-hover)}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.reveal.active{opacity:1;transform:none}
+
+@media(max-width:768px){
+  .items-grid{grid-template-columns:1fr}
+  .section-header h2{font-size:1.55rem}
+  .finder-cards{grid-template-columns:1fr 1fr}
+  .order-panel{width:calc(100vw - 2rem);max-height:65vh}
+  #order-fab{right:12px;bottom:80px}
+  .hero-ctas .btn{padding:.55rem 1.1rem;font-size:.82rem}
+}
+@media(max-width:480px){.finder-cards{grid-template-columns:1fr}}
+.noscript-banner{background-color:var(--accent-bg);border-bottom:1px solid var(--accent-border);color:var(--text);padding:.9rem 1.25rem;text-align:center;font-size:.95rem;line-height:1.5}
+.noscript-banner strong{color:var(--accent-deep);font-family:'Playfair Display',serif}
+.noscript-banner a{color:var(--accent-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.noscript-banner a:hover{color:var(--accent-hover)}
+</style>
+</head>
+<body>
+<noscript>
+  <div class="noscript-banner">
+    <strong>Heads up —</strong> search, filters, and the order cart need JavaScript. The full menu is still readable below, or <a href="public/files/Rockland_Dine_In_Menu.pdf" target="_blank" rel="noopener">view the PDF menu</a>.
+  </div>
+</noscript>
+
+<header id="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo-link"><img src="public/images/GrubLogo_nobg.png" class="logo" alt="Rockland Grub logo"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-trigger active" type="button">Menus <i class="fas fa-chevron-down"></i></button>
+        <div class="nav-dropdown-menu">
+          <a href="/menu" class="active">Dine-In Menu</a>
+          <a href="/takehome">Take Home Trays</a>
+          <a href="/catering">Private Events</a>
+        </div>
+      </div>
+      <a href="/reservations">Reservations</a>
+      <a href="/location">Our Location</a>
+      <a href="/about">About Us</a>
+      <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-utensils"></i> Order&nbsp;Online</a>
+      <a href="/contact">Contact Us</a>
+      <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-sub">Asian-Fusion Kitchen · West Nyack, NY</p>
+    <h1>Our Menu</h1>
+    <div class="hero-ctas">
+      <a href="tel:+18455353580" class="btn btn-gold"><i class="fas fa-phone-alt"></i> Call to Order</a>
+      <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="btn btn-order-hero" target="_blank" rel="noopener">Order Online <i class="fas fa-arrow-right"></i></a>
+      <a href="public/files/Rockland_Dine_In_Menu.pdf" class="btn btn-outline" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> PDF Menu</a>
+      <a href="/catering" class="btn btn-outline">Private Events</a>
+    </div>
+  </div>
+</section>
+
+<nav class="quick-nav" id="quickNav">
+  <ul class="quick-strip" id="quickStrip">
+    <li><a href="#small-plates"><i class="fas fa-bowl-food"></i> Small Plates</a></li>
+    <li><a href="#tacos"><i class="fas fa-pepper-hot"></i> Tacos</a></li>
+    <li><a href="#quesadillas"><i class="fas fa-cheese"></i> Quesadillas</a></li>
+    <li><a href="#tostadas"><i class="fas fa-bread-slice"></i> Tostadas</a></li>
+    <li><a href="#empanadas"><i class="fas fa-cookie"></i> Empanadas</a></li>
+    <li><a href="#street-food"><i class="fas fa-fire"></i> Street Food</a></li>
+    <li><a href="#burgers"><i class="fas fa-burger"></i> Burgers</a></li>
+    <li><a href="#soups"><i class="fas fa-bowl-rice"></i> Soup Bowls</a></li>
+    <li><a href="#soup-cups"><i class="fas fa-mug-hot"></i> Soup Cups</a></li>
+    <li><a href="#salads"><i class="fas fa-leaf"></i> Salads</a></li>
+    <li><a href="#entrees"><i class="fas fa-utensils"></i> Entrées</a></li>
+    <li><a href="#tofu-veg"><i class="fas fa-seedling"></i> Tofu/Veg</a></li>
+    <li><a href="#chef-faves"><i class="fas fa-star"></i> Chef's Faves</a></li>
+    <li><a href="#sides"><i class="fas fa-plus-circle"></i> Sides</a></li>
+    <li><a href="#addons"><i class="fas fa-plus"></i> Add-Ons</a></li>
+    <li><a href="#desserts"><i class="fas fa-ice-cream"></i> Desserts</a></li>
+    <li><a href="#drinks"><i class="fas fa-glass-water"></i> Drinks</a></li>
+  </ul>
+</nav>
+
+<div class="menu-toolbar">
+  <div class="search-wrap">
+    <i class="fas fa-search search-icon"></i>
+    <input type="text" class="search-input" id="menuSearch" placeholder="Search dishes, ingredients…" autocomplete="off">
+    <button class="search-clear" id="searchClear" aria-label="Clear search"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="filter-pills" id="filterRow">
+    <button class="fpill" data-filter="V"><span class="badge">V</span> Vegetarian</button>
+    <button class="fpill" data-filter="GF"><span class="badge">GF</span> Gluten-Free</button>
+    <button class="fpill" data-filter="no-nuts" data-exclude="Nuts">No Nuts</button>
+    <button class="fpill" data-filter="no-coconut" data-exclude="Coconut">No Coconut</button>
+    <button class="fpill" data-filter="Spicy"><span class="badge">Spicy</span> Spicy</button>
+  </div>
+  <div class="results-count" id="resultsCount"></div>
+</div>
+
+<div class="finder-wrapper">
+  <button class="finder-toggle" id="finderToggle">
+    <div class="finder-toggle-inner">
+      <i class="fas fa-compass" style="color:var(--accent);font-size:1.2rem"></i>
+      <div>
+        <h2>Not sure what to order?</h2>
+        <p>Answer 3 quick questions and we'll find your perfect dish</p>
+      </div>
+    </div>
+    <i class="fas fa-chevron-down finder-toggle-arrow"></i>
+  </button>
+  <div class="finder-body" id="finderBody">
+    <div class="finder-progress" id="finderProgress">
+      <div class="finder-progress-dot active" id="fdot0"></div>
+      <div class="finder-progress-dot" id="fdot1"></div>
+      <div class="finder-progress-dot" id="fdot2"></div>
+    </div>
+    <div class="finder-step active" id="fstep0">
+      <p class="finder-q">What are you in the mood for?</p>
+      <div class="finder-opts">
+        <button class="finder-opt" data-mood="noodles"><i class="fas fa-bowl-rice"></i> Noodles &amp; Bowls</button>
+        <button class="finder-opt" data-mood="curries"><i class="fas fa-mortar-pestle"></i> Curries &amp; Rice</button>
+        <button class="finder-opt" data-mood="small"><i class="fas fa-pepper-hot"></i> Tacos &amp; Small Plates</button>
+        <button class="finder-opt" data-mood="burgers"><i class="fas fa-burger"></i> Burgers &amp; Sandwiches</button>
+        <button class="finder-opt" data-mood="light"><i class="fas fa-leaf"></i> Something Light</button>
+        <button class="finder-opt" data-mood="any"><i class="fas fa-shuffle"></i> Surprise Me!</button>
+      </div>
+      <div class="finder-nav"><button class="finder-btn-next" id="fnext0" disabled>Next →</button></div>
+    </div>
+    <div class="finder-step" id="fstep1">
+      <p class="finder-q">Any dietary preferences?</p>
+      <div class="finder-opts">
+        <button class="finder-opt" data-diet="none"><i class="fas fa-check"></i> No Restrictions</button>
+        <button class="finder-opt" data-diet="V"><i class="fas fa-seedling"></i> Vegetarian</button>
+        <button class="finder-opt" data-diet="GF"><i class="fas fa-circle-exclamation"></i> Gluten-Free</button>
+        <button class="finder-opt" data-diet="no-nuts"><i class="fas fa-ban"></i> No Nuts</button>
+        <button class="finder-opt" data-diet="no-coconut"><i class="fas fa-ban"></i> No Coconut</button>
+      </div>
+      <div class="finder-nav"><button class="finder-btn-back" id="fback1">← Back</button><button class="finder-btn-next" id="fnext1" disabled>Next →</button></div>
+    </div>
+    <div class="finder-step" id="fstep2">
+      <p class="finder-q">What's your budget?</p>
+      <div class="finder-opts">
+        <button class="finder-opt" data-budget="low"><i class="fas fa-dollar-sign"></i> Under $15</button>
+        <button class="finder-opt" data-budget="mid"><i class="fas fa-dollar-sign"></i><i class="fas fa-dollar-sign"></i> $15 – $20</button>
+        <button class="finder-opt" data-budget="high"><span style="font-weight:700;color:var(--accent-deep);font-size:.8rem">$$$</span> Over $20</button>
+        <button class="finder-opt" data-budget="any"><i class="fas fa-infinity"></i> No Limit</button>
+      </div>
+      <div class="finder-nav"><button class="finder-btn-back" id="fback2">← Back</button><button class="finder-btn-next" id="fnext2" disabled>See My Picks <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+    <div class="finder-results" id="finderResults">
+      <p class="finder-results-title">Here's what we think you'll love</p>
+      <div class="finder-cards" id="finderCards"></div>
+      <button class="finder-restart" id="finderRestart">← Start Over</button>
+    </div>
+  </div>
+</div>
+
+<div class="pre-banner reveal">
+  <div class="chef-note">
+    <i class="fas fa-quote-left"></i><strong>Chef's Note:</strong> Please keep modifications to a minimum — our flavor balances were crafted to highlight authentic cultural tastes.
+    <br><br>
+    <span style="font-size:.83rem">All entrées served with jasmine rice unless noted. Noodle choice for stir-fry dishes. Ramen makes a dish not gluten-free.</span>
+  </div>
+  <div class="menu-key">
+    <h3>Symbol Key</h3>
+    <ul>
+      <li><span class="badge">V</span> Vegetarian</li>
+      <li><span class="badge">GF</span> Gluten-Free</li>
+      <li><span class="badge">Nuts</span> Peanuts / Tree Nuts</li>
+      <li><span class="badge">Egg</span> Contains Egg</li>
+      <li><span class="badge">Coconut</span> Contains Coconut</li>
+      <li><span class="badge">Spicy</span> Spicy / Hot</li>
+    </ul>
+  </div>
+</div>
+
+<main class="menu-wrapper" id="menuWrapper">
+<section id="small-plates" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-bowl-food"></i></span><h2>Small Plates</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <h3 class="sub-header">Grub Buns <span style="font-weight:400;font-size:.9rem;color:var(--text-secondary)">(2) — Steamed bao with pickled veg, paired with a small-plate choice</span></h3>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Soft Shell Crab</h3><p>Fried soft-shell crab with smack sauce, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$15</span><button class="add-btn" data-name="Grub Bun – Soft Shell Crab" data-price="15">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Korean Beef BBQ</h3><p>Bulgogi-marinated beef with carrots &amp; onions, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Grub Bun – Korean Beef BBQ" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Smack Shrimp</h3><p>Panko-fried shrimp with smack sauce, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Grub Bun – Smack Shrimp" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Smack Chicken</h3><p>Panko-fried chicken with smack sauce, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Grub Bun – Smack Chicken" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="Nuts Coconut"><h3>Chicken Satay <span class="badge">Nuts</span><span class="badge">Coconut</span></h3><p>Pan-grilled chicken in peanut sauce with crushed peanuts, fried shallots &amp; cilantro.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Grub Bun – Chicken Satay" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Nuts Coconut"><h3>Tofu Satay <span class="badge">V</span><span class="badge">Nuts</span><span class="badge">Coconut</span></h3><p>Fried tofu wedges with peanut sauce, crushed peanuts, fried shallots &amp; cilantro.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Grub Bun – Tofu Satay" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Portobello Bulgogi <span class="badge">V</span></h3><p>Sautéed portobello with carrots &amp; onions, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Grub Bun – Portobello Bulgogi" data-price="9">+ Add</button></div></div>
+    </div>
+
+    <h3 class="sub-header">Lettuce Wraps <span style="font-weight:400;font-size:.9rem;color:var(--text-secondary)">(3)</span></h3>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Korean Beef BBQ</h3><p>Bulgogi beef with carrots &amp; onions, pickled vegetables, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Lettuce Wrap – Korean Beef BBQ" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Smack Shrimp</h3><p>Panko-fried shrimp, smack sauce, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Lettuce Wrap – Smack Shrimp" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Smack Chicken</h3><p>Panko-fried chicken, smack sauce, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Lettuce Wrap – Smack Chicken" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="Nuts"><h3>Chicken Satay <span class="badge">Nuts</span></h3><p>Pan-grilled chicken in peanut sauce, peanuts, fried shallots &amp; cilantro.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Lettuce Wrap – Chicken Satay" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Nuts"><h3>Tofu Satay <span class="badge">V</span><span class="badge">Nuts</span></h3><p>Fried tofu, peanut sauce, crushed peanuts, fried shallots &amp; cilantro.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Lettuce Wrap – Tofu Satay" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Portobello Bulgogi <span class="badge">V</span></h3><p>Sautéed portobello, pickled vegetables, sesame seeds &amp; scallions.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Lettuce Wrap – Portobello Bulgogi" data-price="9">+ Add</button></div></div>
+      <div class="item-card" data-tags="Nuts Spicy"><h3>Spicy Thai Chicken <span class="badge">Nuts</span><span class="badge">Spicy</span></h3><p>Tapioca-fried chicken in house spicy Thai sauce with peanuts &amp; cilantro.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Lettuce Wrap – Spicy Thai Chicken" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Nuts Spicy"><h3>Spicy Thai Tofu <span class="badge">V</span><span class="badge">Nuts</span><span class="badge">Spicy</span></h3><p>Fried tofu cubes in house spicy Thai sauce with peanuts &amp; cilantro.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Lettuce Wrap – Spicy Thai Tofu" data-price="9">+ Add</button></div></div>
+    </div>
+
+    <h3 class="sub-header">Dumplings <span style="font-weight:400;font-size:.9rem;color:var(--text-secondary)">(Steamed or Fried)</span></h3>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Chicken (4)</h3><p>Steamed or fried.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Chicken Dumplings" data-price="9">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Shrimp (4)</h3><p>Steamed or fried.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Shrimp Dumplings" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Vegetarian (5) <span class="badge">V</span></h3><p>Sweet potato, taro, scallion, water chestnut &amp; shiitake. Steamed or fried.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Vegetarian Dumplings" data-price="9">+ Add</button></div></div>
+    </div>
+
+    <h3 class="sub-header">Spring Rolls <span style="font-weight:400;font-size:.9rem;color:var(--text-secondary)">(4, fried)</span></h3>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Shrimp</h3><p>Crispy fried shrimp spring rolls.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Shrimp Spring Rolls" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Vegetarian <span class="badge">V</span></h3><p>Glass noodle, carrot, cabbage, scallion, beansprout &amp; taro.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Vegetarian Spring Rolls" data-price="9">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tacos" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-pepper-hot"></i></span><h2>Tacos (2) · Asian-Latin</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Korean Beef BBQ</h3><p>Bulgogi beef, carrots &amp; onions, pickled vegetables, sesame seeds, scallions &amp; spicy-sweet Korean sauce.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Tacos – Korean Beef BBQ" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Chipotle Beef BBQ</h3><p>Smoky-sweet chipotle beef, pico de gallo, avocado-jalapeño salsa &amp; cilantro.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Tacos – Chipotle Beef BBQ" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Cod</h3><p>Grilled cod, pico de gallo, avocado-jalapeño salsa &amp; cilantro.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Tacos – Grilled Cod" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Shrimp</h3><p>Grilled shrimp, pico de gallo, avocado-jalapeño salsa &amp; cilantro.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Tacos – Grilled Shrimp" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Chicken</h3><p>Grilled chicken, pico de gallo, avocado-jalapeño salsa &amp; cilantro.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Tacos – Grilled Chicken" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Buffalo Cauliflower <span class="badge">V</span></h3><p>Fried cauliflower in buffalo sauce, pico de gallo, avocado-jalapeño salsa &amp; cilantro.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Tacos – Buffalo Cauliflower" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Portobello Mushroom <span class="badge">V</span></h3><p>Grilled portobello, pico de gallo, avocado-jalapeño salsa &amp; cilantro.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Tacos – Portobello" data-price="9">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="quesadillas" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-cheese"></i></span><h2>Quesadillas</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <p class="section-note">Flour tortilla &amp; cheddar cheese, served with pico de gallo &amp; avocado-jalapeño salsa.</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Chipotle Beef BBQ</h3><p>Sautéed beef with chipotle BBQ sauce.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Quesadilla – Chipotle Beef BBQ" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Cod</h3><p>Grilled cod.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Quesadilla – Grilled Cod" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Shrimp</h3><p>Grilled shrimp.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Quesadilla – Grilled Shrimp" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Chicken</h3><p>Grilled chicken.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Quesadilla – Grilled Chicken" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Portobello Mushroom <span class="badge">V</span></h3><p>Portobello sautéed with onions &amp; peppers.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Quesadilla – Portobello" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Cheese <span class="badge">V</span></h3><p>Flour tortilla with melted cheddar cheese.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Quesadilla – Cheese" data-price="10">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tostadas" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-bread-slice"></i></span><h2>Tostadas (2)</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <p class="section-note">Fried corn tortillas topped with pico de gallo, avocado-jalapeño salsa &amp; cilantro.</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Chipotle Beef BBQ</h3><p>Sautéed beef with chipotle BBQ.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Tostadas – Chipotle Beef BBQ" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Cod</h3><p>Grilled cod.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Tostadas – Grilled Cod" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Shrimp</h3><p>Grilled shrimp.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Tostadas – Grilled Shrimp" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Grilled Chicken</h3><p>Grilled chicken.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Tostadas – Grilled Chicken" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Portobello Mushroom <span class="badge">V</span></h3><p>Portobello sautéed with onions &amp; peppers.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Tostadas – Portobello" data-price="11">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="empanadas" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-cookie"></i></span><h2>Empanadas (3 of the same)</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Curried Chicken</h3><p>Curried chicken &amp; potatoes. Served with smack sauce.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Empanadas – Curried Chicken" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Buffalo Chicken</h3><p>Pulled chicken &amp; provolone tossed in buffalo sauce. Served with bleu cheese.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Empanadas – Buffalo Chicken" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Cheesesteak</h3><p>Sliced beef, onions &amp; peppers (Philly style). Served with smack sauce.</p><div class="card-footer"><span class="price">$15</span><button class="add-btn" data-name="Empanadas – Cheesesteak" data-price="15">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="street-food" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-fire"></i></span><h2>Street-Food Snacks &amp; Shareables</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Shrimp Cakes (6)</h3><p>Panko-crusted shrimp patties served with sweet-chili sauce.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Shrimp Cakes" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Spicy"><h3>Golden Mountain Tofu — Thai Sauce <span class="badge">V</span><span class="badge">Spicy</span></h3><p>Crispy tofu over lettuce with house spicy Thai sauce &amp; cilantro.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Golden Mountain Tofu (Thai)" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Nuts"><h3>Golden Mountain Tofu — Peanut Sauce <span class="badge">V</span><span class="badge">Nuts</span></h3><p>Crispy tofu over lettuce with peanut sauce, peanuts &amp; cilantro.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Golden Mountain Tofu (Peanut)" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Soft Baked Pretzel Sticks (3) <span class="badge">V</span></h3><p>Served with cheese sauce.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Pretzel Sticks" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Thai Beef Jerky</h3><p>Thai-style beef jerky with pickled vegetables &amp; sriracha.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Thai Beef Jerky" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Egg"><h3>Thai Omelette over Rice <span class="badge">GF</span><span class="badge">Egg</span></h3><p>Fluffy wok-fried eggs (2) over jasmine rice.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Thai Omelette over Rice" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Calamari — Plain</h3><p>Fried; served with smack &amp; spicy Thai sauce.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Calamari (Plain)" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Calamari — Garlic Pepper</h3><p>Wok-tossed in garlic-pepper seasoning.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Calamari (Garlic Pepper)" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Calamari — Thai Basil</h3><p>Pad Graprow style.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Calamari (Thai Basil)" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Calamari — Dry Tom Yum</h3><p>Crispy calamari tossed with Tom Yum herbs &amp; spices. Medium spice level.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Calamari (Dry Tom Yum)" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Crispy Green Beans <span class="badge">V</span></h3><p>Lightly fried; served with smack sauce.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Crispy Green Beans" data-price="9">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>French Fries</h3><p>Sea-salt classics.</p><div class="card-footer"><span class="price">$4</span><button class="add-btn" data-name="French Fries" data-price="4">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Classic Poutine</h3><p>Fries, hearty gravy &amp; cheese curds.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Classic Poutine" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Buffalo Chicken Poutine</h3><p>Buffalo chicken with house poutine gravy &amp; cheese curds.</p><div class="card-footer"><span class="price">$20</span><button class="add-btn" data-name="Buffalo Chicken Poutine" data-price="20">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Cheesesteak Poutine</h3><p>Classic cheesesteak over poutine — beef, onions, peppers, cheddar.</p><div class="card-footer"><span class="price">$22</span><button class="add-btn" data-name="Cheesesteak Poutine" data-price="22">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Chicken Fingers</h3><p>Panko-fried tenders; choice of fries or jasmine rice.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Chicken Fingers" data-price="10">+ Add</button></div></div>
+    </div>
+
+    <h3 class="sub-header">Wings (6) — Regular, Boneless, or Cauliflower</h3>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Plain</h3><p>Served with bleu cheese.</p><div class="card-footer"><span class="price">$11</span><button class="add-btn" data-name="Wings – Plain" data-price="11">+ Add</button></div></div>
+      <div class="item-card" data-tags="Spicy"><h3>House Spicy Thai <span class="badge">Spicy</span></h3><p>Served with bleu cheese.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Wings – Spicy Thai" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Thai Basil</h3><p>Served with bleu cheese.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Wings – Thai Basil" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Garlic Pepper</h3><p>Served with bleu cheese.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Wings – Garlic Pepper" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Teriyaki-Wasabi</h3><p>Served with bleu cheese.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Wings – Teriyaki-Wasabi" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Buffalo</h3><p>Served with bleu cheese.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Wings – Buffalo" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Chipotle BBQ</h3><p>Served with bleu cheese.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Wings – Chipotle BBQ" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Dry Tom Yum</h3><p>Specialty dry-rub. Served with bleu cheese.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Wings – Dry Tom Yum" data-price="12">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="burgers" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-burger"></i></span><h2>Burgers &amp; Sandwiches</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <p class="section-note">All served with fries.</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Angus Beef Sliders (2)</h3><p>Mini patties, cheddar, caramelized onions, chipotle BBQ &amp; garlic-truffle aioli.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Angus Beef Sliders" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Chicken Parm Sliders (2)</h3><p>Panko-fried chicken, herb marinara &amp; provolone.</p><div class="card-footer"><span class="price">$13</span><button class="add-btn" data-name="Chicken Parm Sliders" data-price="13">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Dry-Aged Beef Burger</h3><p>8 oz patty, cheddar, chipotle BBQ, garlic-truffle aioli, lettuce, tomato &amp; caramelized onions.</p><div class="card-footer"><span class="price">$16</span><button class="add-btn" data-name="Dry-Aged Beef Burger" data-price="16">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Dry-Aged Masala Burger</h3><p>8 oz dry-aged patty with house masala blend, cheddar, lettuce, tomato &amp; raw onions.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Dry-Aged Masala Burger" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Wagyu Beef Burger</h3><p>8 oz wagyu patty, cheddar, chipotle BBQ, garlic-truffle aioli, lettuce, tomato &amp; caramelized onions.</p><div class="card-footer"><span class="price">$20</span><button class="add-btn" data-name="Wagyu Beef Burger" data-price="20">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Soft-Shell Crab Burger</h3><p>Whole fried crab, lettuce, tomato, pickled vegetables, smack sauce &amp; garlic-truffle aioli.</p><div class="card-footer"><span class="price">$20</span><button class="add-btn" data-name="Soft-Shell Crab Burger" data-price="20">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Buttermilk Fried Chicken Sandwich</h3><p>Panko-crusted chicken breast, provolone, lettuce, tomato, smack sauce &amp; garlic-truffle aioli.</p><div class="card-footer"><span class="price">$16</span><button class="add-btn" data-name="Buttermilk Fried Chicken Sandwich" data-price="16">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Cheesesteak Sandwich</h3><p>Thin-sliced beef with onions &amp; peppers, cheddar, smack sauce &amp; garlic-truffle aioli.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Cheesesteak Sandwich" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Portobello Sandwich <span class="badge">V</span></h3><p>Grilled portobello, onions &amp; peppers, lettuce, tomato, smack sauce &amp; garlic-truffle aioli.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Portobello Sandwich" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Burger Bundle <span class="badge">Best Value</span></h3><p>Dry-aged beef burger + four jumbo wings (any sauce) + fries. The ultimate combo.</p><div class="card-footer"><span class="price">$24</span><button class="add-btn" data-name="Burger Bundle" data-price="24">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="soups" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-bowl-rice"></i></span><h2>Soup Noodle Bowls</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <p class="section-note">Choice of rice noodles or ramen — selecting ramen makes the dish not gluten-free.</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Chicken Wonton</h3><p>Miso broth with three chicken wontons, sliced boiled chicken, bok choy &amp; scallions.</p><div class="card-footer"><span class="price">$14</span><button class="add-btn" data-name="Chicken Wonton Soup Bowl" data-price="14">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Stewed Beef</h3><p>Slow-braised short ribs in cinnamon–star-anise bone broth with Chinese broccoli &amp; bean sprouts.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Stewed Beef Soup Bowl" data-price="19">+ Add</button></div></div>
+    </div>
+    <h3 class="sub-header">Tom Yum <span style="font-weight:400;font-size:.9rem;color:var(--text-secondary)">— Zesty herb broth (GF)</span></h3>
+    <div class="items-grid">
+      <div class="item-card" data-tags="GF V Egg"><h3>Vegetarian <span class="badge">GF</span><span class="badge">V</span><span class="badge">Egg</span></h3><p>Egg, onions, mushrooms, bean sprouts, eggplant, broccoli, green beans &amp; zucchini; cilantro &amp; scallions.</p><div class="card-footer"><span class="price">$15</span><button class="add-btn" data-name="Tom Yum – Vegetarian" data-price="15">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Egg"><h3>Chicken <span class="badge">GF</span><span class="badge">Egg</span></h3><p>Vegetarian bowl with tender chicken added.</p><div class="card-footer"><span class="price">$16</span><button class="add-btn" data-name="Tom Yum – Chicken" data-price="16">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Egg"><h3>Shrimp <span class="badge">GF</span><span class="badge">Egg</span></h3><p>Vegetarian bowl with grilled shrimp added.</p><div class="card-footer"><span class="price">$17</span><button class="add-btn" data-name="Tom Yum – Shrimp" data-price="17">+ Add</button></div></div>
+    </div>
+    <h3 class="sub-header">Tom Kha <span style="font-weight:400;font-size:.9rem;color:var(--text-secondary)">— Coconut herb broth (GF)</span></h3>
+    <div class="items-grid">
+      <div class="item-card" data-tags="GF Coconut V Egg"><h3>Vegetarian <span class="badge">GF</span><span class="badge">Coconut</span><span class="badge">V</span><span class="badge">Egg</span></h3><p>Coconut-enriched herb broth, same vegetables as Tom Yum.</p><div class="card-footer"><span class="price">$15</span><button class="add-btn" data-name="Tom Kha – Vegetarian" data-price="15">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Coconut Egg"><h3>Chicken <span class="badge">GF</span><span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>Vegetarian bowl with chicken added.</p><div class="card-footer"><span class="price">$16</span><button class="add-btn" data-name="Tom Kha – Chicken" data-price="16">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Coconut Egg"><h3>Shrimp <span class="badge">GF</span><span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>Vegetarian bowl with shrimp added.</p><div class="card-footer"><span class="price">$17</span><button class="add-btn" data-name="Tom Kha – Shrimp" data-price="17">+ Add</button></div></div>
+    </div>
+    <h3 class="sub-header">Laksa Mee Kari <span style="font-weight:400;font-size:.9rem;color:var(--text-secondary)">— Malaysian curry broth (Coconut)</span></h3>
+    <p class="section-note">Fiery Malaysian curry broth with soft-boiled egg, bok choy, bean sprouts, vegetables, fried shallots, crispy wonton strips, cilantro &amp; scallions.</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags="Coconut V Egg"><h3>Vegetarian <span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>The signature Malaysian bowl.</p><div class="card-footer"><span class="price">$16</span><button class="add-btn" data-name="Laksa – Vegetarian" data-price="16">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut Egg"><h3>Chicken <span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>With juicy chicken added.</p><div class="card-footer"><span class="price">$17</span><button class="add-btn" data-name="Laksa – Chicken" data-price="17">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut Egg"><h3>Tempura Shrimp <span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>With tempura-battered shrimp.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Laksa – Tempura Shrimp" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut Egg"><h3>Stewed Beef <span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>Short ribs added.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Laksa – Stewed Beef" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut Egg"><h3>Crispy Duck <span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>Crispy fried duck added.</p><div class="card-footer"><span class="price">$21</span><button class="add-btn" data-name="Laksa – Crispy Duck" data-price="21">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut Egg"><h3>Soft-Shell Crab <span class="badge">Coconut</span><span class="badge">Egg</span></h3><p>Whole fried soft-shell crab crowning the bowl.</p><div class="card-footer"><span class="price">$22</span><button class="add-btn" data-name="Laksa – Soft-Shell Crab" data-price="22">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="soup-cups" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-mug-hot"></i></span><h2>Soup Cups</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Chicken Wonton</h3><p>Miso broth with a chicken wonton &amp; sliced chicken.</p><div class="card-footer"><span class="price">$7.50</span><button class="add-btn" data-name="Soup Cup – Chicken Wonton" data-price="7.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF V"><h3>Tom Yum — Vegetarian <span class="badge">GF</span></h3><p>Herb broth with onions &amp; mushrooms; cilantro finish.</p><div class="card-footer"><span class="price">$6.50</span><button class="add-btn" data-name="Soup Cup – Tom Yum Veg" data-price="6.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF"><h3>Tom Yum — Chicken <span class="badge">GF</span></h3><p>Vegetarian cup with chicken added.</p><div class="card-footer"><span class="price">$7.50</span><button class="add-btn" data-name="Soup Cup – Tom Yum Chicken" data-price="7.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF"><h3>Tom Yum — Shrimp <span class="badge">GF</span></h3><p>Vegetarian cup with shrimp added.</p><div class="card-footer"><span class="price">$8.50</span><button class="add-btn" data-name="Soup Cup – Tom Yum Shrimp" data-price="8.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Coconut V"><h3>Tom Kha — Vegetarian <span class="badge">GF</span><span class="badge">Coconut</span></h3><p>Coconut-herb broth with onions &amp; mushrooms.</p><div class="card-footer"><span class="price">$6.50</span><button class="add-btn" data-name="Soup Cup – Tom Kha Veg" data-price="6.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Coconut"><h3>Tom Kha — Chicken <span class="badge">GF</span><span class="badge">Coconut</span></h3><p>Vegetarian cup with chicken added.</p><div class="card-footer"><span class="price">$7.50</span><button class="add-btn" data-name="Soup Cup – Tom Kha Chicken" data-price="7.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Coconut"><h3>Tom Kha — Shrimp <span class="badge">GF</span><span class="badge">Coconut</span></h3><p>Vegetarian cup with shrimp added.</p><div class="card-footer"><span class="price">$8.50</span><button class="add-btn" data-name="Soup Cup – Tom Kha Shrimp" data-price="8.50">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="salads" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-leaf"></i></span><h2>Salads</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <p class="section-note">Add-ons: Grilled/crispy chicken +$4 · Grilled/crispy shrimp +$5 · Salmon +$8 · Soft-shell crab +$12</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Smack Kani Salad</h3><p>Iceberg, cucumber, imitation crab, sesame seeds &amp; crispy wontons in smack sauce.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Smack Kani Salad" data-price="9">+ Add</button></div></div>
+      <div class="item-card" data-tags="Nuts"><h3>Green Papaya Salad <span class="badge">Nuts</span></h3><p>Shredded papaya, carrots, cherry tomato &amp; green beans in lime dressing; peanuts; fish-sauce base.</p><div class="card-footer"><span class="price">$9</span><button class="add-btn" data-name="Green Papaya Salad" data-price="9">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Baby Kale Caesar</h3><p>Baby kale, house croutons &amp; shaved parmesan.</p><div class="card-footer"><span class="price">$12</span><button class="add-btn" data-name="Baby Kale Caesar" data-price="12">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Nuts"><h3>Arugula, Pear &amp; Goat Cheese <span class="badge">V</span><span class="badge">Nuts</span></h3><p>Mixed greens, pear, toasted almonds, tomatoes &amp; goat cheese with balsamic vinaigrette.</p><div class="card-footer"><span class="price">$15</span><button class="add-btn" data-name="Arugula, Pear & Goat Cheese Salad" data-price="15">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Ahi Tuna Salad</h3><p>Mixed greens, carrots, tomatoes, seared Ahi tuna, ginger dressing &amp; crispy wontons.</p><div class="card-footer"><span class="price">$21</span><button class="add-btn" data-name="Ahi Tuna Salad" data-price="21">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="entrees" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-utensils"></i></span><h2>Entrées</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+
+    <p class="share-plate-banner"><i class="fas fa-plate-wheat"></i><span><strong>Share Plate:</strong> A $5.95 charge applies if the kitchen splits or plates an entrée for sharing.</span></p>
+
+    <div class="entree-builder">
+      <p class="entree-builder-title"><i class="fas fa-utensils"></i> Select your protein — prices update on all dishes below</p>
+      <p class="entree-builder-hint">Jasmine rice served with curries &amp; rice plates. Noodle choice for stir-fry dishes.</p>
+      <div class="protein-pills" id="proteinPills">
+        <button class="ppill" data-pid="chx">Chicken</button>
+        <button class="ppill" data-pid="beef">Beef</button>
+        <button class="ppill" data-pid="shrimp">Shrimp</button>
+        <button class="ppill" data-pid="cod">Crispy Cod</button>
+        <button class="ppill" data-pid="seabass">½ Seabass</button>
+        <button class="ppill" data-pid="salmon">Salmon</button>
+        <button class="ppill" data-pid="duck">Crispy Duck</button>
+        <button class="ppill" data-pid="ahi">Ahi Tuna</button>
+        <button class="ppill" data-pid="ssc">Soft-Shell Crab</button>
+      </div>
+      <p class="entree-selected-label" id="entreeLabel">← Pick a protein above to see exact pricing</p>
+    </div>
+
+    <h3 class="sub-header">Stir-Fry Noodles <span style="font-weight:400;font-size:.85rem;color:var(--text-secondary)">— Lo mein, rice noodles, or ramen</span></h3>
+    <div class="items-grid">
+      <div class="item-card entree" data-tags="" data-eprices='{"chx":18,"beef":20,"shrimp":20,"cod":22,"seabass":23,"salmon":22,"duck":23,"ahi":23,"ssc":23}'><h3>Drunken Noodles</h3><p>Stir-fried with garlic, carrots, red bell pepper &amp; broccoli in smoky sweet-soy sauce.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Drunken Noodles" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Egg GF Coconut" data-eprices='{"chx":20,"beef":21,"shrimp":21,"cod":22,"seabass":24,"salmon":24,"duck":24,"ahi":24,"ssc":24}'><h3>Pad Thai <span class="badge">Egg</span><span class="badge">GF</span><span class="badge">Coconut</span></h3><p>Thin rice noodles, fried tofu, palm sugar, garlic chives, onions &amp; carrots in coconut-tamarind sauce; topped with a fried egg &amp; bean sprouts. Side of peanut (optional).</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Pad Thai" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="" data-eprices='{"chx":20,"beef":21,"shrimp":21,"cod":22,"seabass":24,"salmon":24,"duck":24,"ahi":24,"ssc":24}'><h3>Garlic Ramen</h3><p>Ramen blanched with garlic oil, eggplant, zucchini, green beans &amp; red bell pepper. Choice of Red Curry, Green Curry or Thai Basil sauce.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Garlic Ramen" data-price="0" disabled>+ Add</button></div></div>
+    </div>
+
+    <h3 class="sub-header">Thai Curries <span style="font-weight:400;font-size:.85rem;color:var(--text-secondary)">— Served with jasmine rice</span></h3>
+    <div class="items-grid">
+      <div class="item-card entree" data-tags="Coconut" data-eprices='{"chx":19,"beef":21,"shrimp":20,"cod":22,"seabass":23,"salmon":23,"duck":23,"ahi":23,"ssc":23}'><h3>Red Curry <span class="badge">Coconut</span></h3><p>House red curry paste with coconut milk, palm sugar &amp; Thai basil.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Red Curry" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Coconut" data-eprices='{"chx":19,"beef":21,"shrimp":20,"cod":22,"seabass":23,"salmon":23,"duck":23,"ahi":23,"ssc":23}'><h3>Green Curry <span class="badge">Coconut</span></h3><p>Green herb curry paste with coconut milk, palm sugar &amp; Thai basil.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Green Curry" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Nuts Coconut" data-eprices='{"chx":20,"beef":23,"shrimp":20,"cod":22,"seabass":24,"salmon":24,"duck":24,"ahi":24,"ssc":24}'><h3>Panang Curry <span class="badge">Nuts</span><span class="badge">Coconut</span></h3><p>Red curry with coconut milk, kaffir-lime leaves, peanuts &amp; red bell pepper.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Panang Curry" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Spicy" data-eprices='{"chx":19,"beef":21,"shrimp":20,"cod":22,"seabass":23,"salmon":23,"duck":23,"ahi":23,"ssc":23}'><h3>Jungle Curry <span class="badge">Spicy</span></h3><p>Red curry paste in vegetable broth with wild ginger &amp; kaffir-lime leaves. No coconut. <strong>Salmon &amp; half seabass served non-fried.</strong></p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Jungle Curry" data-price="0" disabled>+ Add</button></div></div>
+    </div>
+
+    <h3 class="sub-header">Rice Plates &amp; Stir-Fries</h3>
+    <div class="items-grid">
+      <div class="item-card entree" data-tags="" data-eprices='{"chx":18,"beef":20,"shrimp":20,"cod":22,"seabass":24,"salmon":23,"duck":24,"ahi":24,"ssc":24}'><h3>Stir-Fried Mixed Vegetables</h3><p>Medley in light garlic sauce, jasmine rice.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Stir-Fried Mixed Veg" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="" data-eprices='{"chx":18,"beef":20,"shrimp":20,"cod":22,"seabass":24,"salmon":23,"duck":24,"ahi":24,"ssc":23}'><h3>Baby Bok Choy</h3><p>Bok choy &amp; king oyster mushrooms in garlic sauce. Jasmine rice.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Baby Bok Choy" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Nuts" data-eprices='{"chx":20,"beef":23,"shrimp":22,"cod":24,"seabass":24,"salmon":24,"duck":24,"ahi":25,"ssc":24}'><h3>Cashew Nut Stir-Fry <span class="badge">Nuts</span></h3><p>Cashews with dried chilies, onions, scallions, carrots &amp; red bell pepper. Jasmine rice.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Cashew Nut Stir-Fry" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Egg" data-eprices='{"chx":18,"beef":21,"shrimp":20,"cod":22,"seabass":24,"salmon":23,"duck":24,"ahi":24,"ssc":24}'><h3>Nasi Goreng <span class="badge">Egg</span></h3><p>Indonesian fried rice with red bell pepper, Chinese broccoli, carrots &amp; onions; topped with a fried egg.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Nasi Goreng" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="" data-eprices='{"chx":20,"beef":22,"shrimp":21,"cod":22,"seabass":24,"salmon":23,"duck":24,"ahi":24,"ssc":24}'><h3>Tom Yum Fried Rice</h3><p>Jasmine rice wok-fried with Tom Yum herbs and aromatics.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Tom Yum Fried Rice" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Coconut" data-eprices='{"chx":20,"beef":21,"shrimp":21,"cod":22,"seabass":24,"salmon":24,"duck":24,"ahi":24,"ssc":24}'><h3>Coconut-Garlic Rice <span class="badge">Coconut</span></h3><p>Coconut-garlic rice with Thai Basil, Red Curry or Green Curry sauce; eggplant, zucchini, green beans, red bell pepper.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Coconut-Garlic Rice" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="Spicy Egg" data-eprices='{"chx":20,"beef":21,"shrimp":21,"cod":22,"seabass":24,"salmon":24,"duck":24,"ahi":24,"ssc":24}'><h3>Pad Grapow <span class="badge">Spicy</span><span class="badge">Egg</span></h3><p>Thai basil stir-fry with eggplant, zucchini, green beans &amp; red bell pepper over rice; fried egg on top.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Pad Grapow" data-price="0" disabled>+ Add</button></div></div>
+      <div class="item-card entree" data-tags="" data-eprices='{"chx":null,"beef":null,"shrimp":null,"cod":23,"seabass":24,"salmon":24,"duck":null,"ahi":24,"ssc":24}'><h3>Ginger Sauce</h3><p>Fermented black beans, ginger, scallions &amp; red bell peppers. For seafood only.</p><div class="card-footer"><span class="price entree-price">Select protein</span><button class="add-btn" data-name="Ginger Sauce" data-price="0" disabled>+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tofu-veg" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-seedling"></i></span><h2>Tofu / Vegetarian Entrées</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <p class="section-note">Fixed-price tofu &amp; portobello versions of our most-loved entrées. Served with jasmine rice unless noted.</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags="V"><h3>Drunken Noodles – Tofu <span class="badge">V</span></h3><p>Lo mein stir-fried with garlic, carrots, red bell pepper &amp; broccoli in smoky sweet-soy sauce.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Drunken Noodles – Tofu" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Stir-Fried Mixed Vegetables – Tofu <span class="badge">V</span></h3><p>Seasonal vegetable medley in light garlic sauce, jasmine rice.</p><div class="card-footer"><span class="price">$17</span><button class="add-btn" data-name="Stir-Fried Mixed Veg – Tofu" data-price="17">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Baby Bok Choy – Tofu <span class="badge">V</span></h3><p>Bok choy &amp; king oyster mushrooms in garlic sauce, jasmine rice.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Baby Bok Choy – Tofu" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Nuts"><h3>Stir-Fried Cashew Nuts – Tofu <span class="badge">V</span><span class="badge">Nuts</span></h3><p>Cashews, dried chilies, onions, scallions, carrots &amp; red bell pepper.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Cashew Nut Stir-Fry – Tofu" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Egg"><h3>Nasi Goreng – Tofu <span class="badge">V</span><span class="badge">Egg</span></h3><p>Indonesian fried rice with red bell pepper, Chinese broccoli &amp; carrots; topped with a fried egg.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Nasi Goreng – Tofu" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Tom Yum Fried Rice – Tofu <span class="badge">V</span></h3><p>Jasmine rice wok-fried with Tom Yum herbs &amp; aromatics.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Tom Yum Fried Rice – Tofu" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Garlic Ramen – Vegetarian <span class="badge">V</span></h3><p>Garlic-oil ramen with eggplant, zucchini, green beans &amp; red bell pepper. Choice of Thai Basil, Red Curry, or Green Curry sauce.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Garlic Ramen – Vegetarian" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Spicy Egg"><h3>Pad Graprow – Tofu <span class="badge">V</span><span class="badge">Spicy</span><span class="badge">Egg</span></h3><p>Thai basil stir-fry over rice with fried egg.</p><div class="card-footer"><span class="price">$18</span><button class="add-btn" data-name="Pad Graprow – Tofu" data-price="18">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Coconut"><h3>Red or Green Curry – Tofu <span class="badge">V</span><span class="badge">Coconut</span></h3><p>House curry paste with coconut milk, palm sugar &amp; Thai basil.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Red or Green Curry – Tofu" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Coconut Nuts"><h3>Panang Curry – Tofu <span class="badge">V</span><span class="badge">Coconut</span><span class="badge">Nuts</span></h3><p>Red curry with coconut milk, kaffir-lime, peanuts &amp; red bell pepper.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Panang Curry – Tofu" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Spicy"><h3>Jungle Curry – Vegetarian <span class="badge">V</span><span class="badge">Spicy</span></h3><p>Spicy curry broth with herbs &amp; vegetables. No coconut.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Jungle Curry – Vegetarian" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Egg Coconut"><h3>Pad Thai – Tofu <span class="badge">V</span><span class="badge">Egg</span><span class="badge">Coconut</span></h3><p>Rice noodles with tamarind-coconut sauce, fried egg &amp; bean sprouts. Side of peanut (optional).</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Pad Thai – Tofu" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="V Coconut"><h3>Coconut Garlic Rice w/ Tofu — Thai Basil / Red / Green Curry <span class="badge">V</span><span class="badge">Coconut</span></h3><p>Coconut-garlic rice with choice of Thai Basil, Red Curry, or Green Curry sauce.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Coconut Garlic Rice w/ Tofu (TB/Red/Green)" data-price="19">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="chef-faves" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-star"></i></span><h2>Chef's Favorites</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Korean Beef BBQ Plate</h3><p>Bulgogi beef with carrots &amp; onions. Steamed broccoli, carrots &amp; jasmine rice.</p><div class="card-footer"><span class="price">$21</span><button class="add-btn" data-name="Korean Beef BBQ Plate" data-price="21">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut Nuts"><h3>Massaman Beef Curry <span class="badge">Coconut</span><span class="badge">Nuts</span></h3><p>Southeast Asian beef curry with potatoes, coconut milk &amp; peanuts. Jasmine rice.</p><div class="card-footer"><span class="price">$20</span><button class="add-btn" data-name="Massaman Beef Curry" data-price="20">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Roti Canai Chicken Curry</h3><p>Malaysian-style chicken curry stewed with potatoes. Served with 3 roti pancakes.</p><div class="card-footer"><span class="price">$20</span><button class="add-btn" data-name="Roti Canai Chicken Curry" data-price="20">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Ginger Sea Bass</h3><p>Crispy half seabass with ginger, fermented black beans, scallions, red bell peppers &amp; onions. Jasmine rice.</p><div class="card-footer"><span class="price">$24</span><button class="add-btn" data-name="Ginger Sea Bass" data-price="24">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut"><h3>Chicken &amp; Coconut-Garlic Rice — Teriyaki <span class="badge">Coconut</span></h3><p>Crispy or grilled chicken breast, coconut-garlic rice &amp; teriyaki sauce. Steamed broccoli &amp; carrots.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Chicken & Coconut Rice – Teriyaki" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut"><h3>Chicken &amp; Coconut-Garlic Rice — Chipotle BBQ <span class="badge">Coconut</span></h3><p>Crispy or grilled chicken breast, coconut-garlic rice &amp; chipotle BBQ sauce.</p><div class="card-footer"><span class="price">$19</span><button class="add-btn" data-name="Chicken & Coconut Rice – Chipotle BBQ" data-price="19">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut Nuts"><h3>Chicken &amp; Coconut-Garlic Rice — Peanut Satay <span class="badge">Coconut</span><span class="badge">Nuts</span></h3><p>Crispy or grilled chicken breast, coconut-garlic rice &amp; satay peanut sauce.</p><div class="card-footer"><span class="price">$20</span><button class="add-btn" data-name="Chicken & Coconut Rice – Peanut Satay" data-price="20">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>P.E.I. Mussels</h3><p>Mussels in Red Curry, Green Curry or Thai Basil sauce. Jasmine rice.</p><div class="card-footer"><span class="price">$21</span><button class="add-btn" data-name="PEI Mussels" data-price="21">+ Add</button></div></div>
+    </div>
+    <h3 class="sub-header">Whole Crispy Sea Bass — Bone-in or Boneless — $38</h3>
+    <p class="section-note">Choice of sauce: Ginger · Red Curry · Green Curry · Thai Basil · Spicy Thai. Served with jasmine rice.</p>
+    <div class="items-grid" style="margin-top:.75rem">
+      <div class="item-card" data-tags=""><h3>Whole Crispy Sea Bass</h3><p>Fried whole sea bass — choose your sauce at time of order. Served with jasmine rice.</p><div class="card-footer"><span class="price">$38</span><button class="add-btn" data-name="Whole Crispy Sea Bass" data-price="38">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="sides" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-plus-circle"></i></span><h2>Sides &amp; Extras</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Roti Pancake (1)</h3><p>Flaky roti — perfect for dipping in curries.</p><div class="card-footer"><span class="price">$2.50</span><button class="add-btn" data-name="Roti Pancake" data-price="2.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="V GF"><h3>White Rice <span class="badge">V</span><span class="badge">GF</span></h3><p>Steamed jasmine rice.</p><div class="card-footer"><span class="price">$2.50</span><button class="add-btn" data-name="White Rice" data-price="2.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Lo Mein / Rice Noodles / Ramen</h3><p>Side portion of noodles.</p><div class="card-footer"><span class="price">$4</span><button class="add-btn" data-name="Noodles (lo mein/rice/ramen)" data-price="4">+ Add</button></div></div>
+      <div class="item-card" data-tags="Coconut"><h3>Coconut-Garlic Rice <span class="badge">Coconut</span></h3><p>Side portion of coconut-garlic rice.</p><div class="card-footer"><span class="price">$4.50</span><button class="add-btn" data-name="Coconut-Garlic Rice (side)" data-price="4.50">+ Add</button></div></div>
+      <div class="item-card" data-tags="V"><h3>Side Tofu <span class="badge">V</span></h3><p>Plain or fried.</p><div class="card-footer"><span class="price">$3</span><button class="add-btn" data-name="Side Tofu" data-price="3">+ Add</button></div></div>
+      <div class="item-card" data-tags="Egg"><h3>Extra Egg <span class="badge">Egg</span></h3><p>Add a fried egg to any dish.</p><div class="card-footer"><span class="price">$2</span><button class="add-btn" data-name="Extra Egg" data-price="2">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Extra Sauce (2 oz)</h3><p>Any house sauce.</p><div class="card-footer"><span class="price">$1.50</span><button class="add-btn" data-name="Extra Sauce" data-price="1.50">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="addons" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-plus"></i></span><h2>Add-Ons</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <p class="section-note">Extra protein upcharges for customizing any dish. Tofu, egg, noodles, rice &amp; sauce add-ons are listed under Sides &amp; Extras above.</p>
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Chicken</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$3.50</span></div></div>
+      <div class="item-card" data-tags=""><h3>Beef</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$5</span></div></div>
+      <div class="item-card" data-tags=""><h3>Shrimp</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$5</span></div></div>
+      <div class="item-card" data-tags=""><h3>Cod</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$7</span></div></div>
+      <div class="item-card" data-tags=""><h3>Salmon</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$8</span></div></div>
+      <div class="item-card" data-tags=""><h3>Ahi Tuna</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$10</span></div></div>
+      <div class="item-card" data-tags=""><h3>Filet Seabass</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$12</span></div></div>
+      <div class="item-card" data-tags="V"><h3>Bok Choy <span class="badge">V</span></h3><p>Extra vegetable add-on.</p><div class="card-footer"><span class="price">$3</span></div></div>
+      <div class="item-card" data-tags=""><h3>Crispy Duck</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$8.50</span></div></div>
+      <div class="item-card" data-tags=""><h3>Soft Shell Crab</h3><p>Extra protein add-on.</p><div class="card-footer"><span class="price">$12</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="desserts" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-ice-cream"></i></span><h2>Desserts</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Mango Cheesecake</h3><p>NY-style slice with fresh mango &amp; purée.</p><div class="card-footer"><span class="price">$7.50</span><button class="add-btn" data-name="Mango Cheesecake" data-price="7.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Crème Brûlée Cheesecake</h3><p>Custard-infused cheesecake torched to perfection.</p><div class="card-footer"><span class="price">$7.50</span><button class="add-btn" data-name="Crème Brûlée Cheesecake" data-price="7.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Banana Fritters (Turon)</h3><p>Filipino turon with jackfruit &amp; a scoop of vanilla ice cream.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Banana Fritters (Turon)" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags="GF Coconut"><h3>Mango Sticky Rice <span class="badge">GF</span><span class="badge">Coconut</span></h3><p>(Seasonal) Champagne mango with sweet sticky rice &amp; coconut milk.</p><div class="card-footer"><span class="price">$10</span><button class="add-btn" data-name="Mango Sticky Rice" data-price="10">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>2 Scoops of Ice Cream</h3><p>Vanilla $3.50 · Green Tea $4 · Red Bean $4 · Chocolate Hazelnut Gelato $6</p><div class="card-footer"><span class="price">from $3.50</span></div></div>
+      <div class="item-card" data-tags=""><h3>Affogato — Vanilla</h3><p>Espresso (or Hot Thai Coffee/Tea) over vanilla ice cream. Served with biscotti.</p><div class="card-footer"><span class="price">$6.50</span><button class="add-btn" data-name="Affogato (Vanilla)" data-price="6.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Affogato — Chocolate Hazelnut Gelato</h3><p>Espresso (or Hot Thai Coffee/Tea) over rich chocolate hazelnut gelato. Served with biscotti.</p><div class="card-footer"><span class="price">$8.50</span><button class="add-btn" data-name="Affogato (Choc Hazelnut)" data-price="8.50">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="drinks" class="menu-section reveal">
+  <div class="section-header" role="button" tabindex="0" aria-expanded="true"><span class="section-icon"><i class="fas fa-glass-water"></i></span><h2>Drinks</h2><span class="section-toggle"><i class="fas fa-chevron-down"></i></span></div>
+  <div class="section-body">
+    <div class="items-grid">
+      <div class="item-card" data-tags=""><h3>Thai Iced Tea</h3><p>Classic Thai iced tea.</p><div class="card-footer"><span class="price">$4.50</span><button class="add-btn" data-name="Thai Iced Tea" data-price="4.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Thai Lychee Iced Tea</h3><p>Thai iced tea with lychee.</p><div class="card-footer"><span class="price">$4</span><button class="add-btn" data-name="Thai Lychee Iced Tea" data-price="4">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Thai Iced Coffee</h3><p>Classic Thai iced coffee.</p><div class="card-footer"><span class="price">$4.50</span><button class="add-btn" data-name="Thai Iced Coffee" data-price="4.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Juice (Apple / Cranberry)</h3><p>Apple or cranberry juice.</p><div class="card-footer"><span class="price">$3</span><button class="add-btn" data-name="Juice" data-price="3">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Soda (can)</h3><p>Assorted Coke products.</p><div class="card-footer"><span class="price">$2.50</span><button class="add-btn" data-name="Soda" data-price="2.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Pellegrino (Sparkling)</h3><p>Italian sparkling water.</p><div class="card-footer"><span class="price">$3.50</span><button class="add-btn" data-name="Pellegrino" data-price="3.50">+ Add</button></div></div>
+      <div class="item-card" data-tags=""><h3>Fresh Coconut</h3><p>Whole fresh coconut.</p><div class="card-footer"><span class="price">$6.50</span><button class="add-btn" data-name="Fresh Coconut" data-price="6.50">+ Add</button></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="no-results" id="noResults"><i class="fas fa-search"></i>No dishes match your search or filters.<br><small>Try a different keyword or clear your filters.</small></div>
+</main>
+
+<div id="order-fab">
+  <div class="order-panel" id="orderPanel">
+    <div class="order-panel-head">
+      <h3><i class="fas fa-clipboard-list"></i> My Order</h3>
+      <button class="order-close" id="orderClose" aria-label="Close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="order-items" id="orderItems"><p class="order-empty">Your list is empty.<br>Hit "+ Add" on any dish!</p></div>
+    <div class="order-panel-foot">
+      <div class="order-total-row order-subtotal-row"><span>Subtotal</span><span id="orderSubtotal">$0.00</span></div>
+      <div class="order-total-row order-tax-row"><span>Estimated tax</span><span id="orderTax">$0.00</span></div>
+      <div class="order-total-row order-final-row"><span>Estimated total</span><span id="orderTotal">$0.00</span></div>
+      <p class="order-disclaimer">Tax is estimated; some items may be exempt. Excludes tip. Actual receipt may vary.</p>
+      <a href="tel:+18455353580" class="call-btn"><i class="fas fa-phone-alt"></i> Call to Order · 845-535-3580</a>
+      <div class="order-actions">
+        <button class="order-copy-btn" id="orderCopy"><i class="fas fa-copy"></i> Copy List</button>
+        <button class="order-clear-btn" id="orderClear"><i class="fas fa-trash"></i> Clear</button>
+      </div>
+    </div>
+  </div>
+  <button class="order-pill" id="orderPill"><i class="fas fa-clipboard-list"></i> My Order <span class="order-count" id="orderCount">0</span></button>
+</div>
+
+<button id="backTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<section class="info-section reveal">
+  <h2>Hours &amp; Info</h2>
+  <div class="hours">
+    <p><strong>Closed Sunday &amp; Monday</strong></p>
+    <p>Tuesday – Saturday · 12 PM – 9 PM<br><em style="font-size:.85rem">(Last seating 7:30 PM)</em></p>
+  </div>
+  <p>719 West Nyack Rd · Suite #1 · West Nyack, NY 10994</p>
+  <p style="margin:.4rem 0"><strong>Phone:</strong> <a href="tel:+18455353580">845-535-3580</a></p>
+  <div class="socials" style="margin-top:.75rem">
+    <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <img src="public/images/GrubLogo_nobg.png" class="footer-logo" alt="Rockland Grub">
+      <p class="footer-tagline">Asian Fusion Cuisine by Chef Waree</p>
+      <p class="footer-address">719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</p>
+      <p class="footer-phone"><a href="tel:+18455353580">(845) 535-3580</a></p>
+    </div>
+    <div class="footer-col">
+      <h3>Hours</h3>
+      <p>Tuesday – Saturday: 12 PM – 9 PM</p>
+      <p>Sunday – Monday: Closed</p>
+    </div>
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="/menu">Dine-In Menu</a>
+      <a href="/takehome">Take Home Trays</a>
+      <a href="/catering">Private Events</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/reservations">Reservations</a>
+    </div>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <div class="social-links">
+        <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.yelp.com/biz/grub-west-nyack-2" target="_blank" rel="noopener" aria-label="Yelp"><i class="fab fa-yelp"></i></a>
+        <a href="https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Rockland Grub. All rights reserved.</p>
+    <p class="footer-credit"><a href="https://alinquality.com/" target="_blank" rel="noopener noreferrer" class="ali-credit">Architected by AliNQuality</a></p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const HEADER_H = () => document.querySelector('header').offsetHeight;
+let cart = [];
+let searchTerm = '';
+let activeFilters = new Set();
+let selectedProtein = null;
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('burger').addEventListener('click', () => document.getElementById('navbar').classList.toggle('open'));
+
+document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    btn.closest('.nav-dropdown').classList.toggle('open');
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-dropdown')) {
+    document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+  }
+});
+
+const quickStrip = document.getElementById('quickStrip');
+quickStrip.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const tgt = document.querySelector(a.getAttribute('href'));
+    if (!tgt) return;
+    if (tgt.classList.contains('collapsed')) {
+      tgt.classList.remove('collapsed');
+      tgt.querySelector('.section-header')?.setAttribute('aria-expanded','true');
+    }
+    const offset = HEADER_H() + document.querySelector('.quick-nav').offsetHeight + 8;
+    window.scrollTo({ top: tgt.offsetTop - offset, behavior: 'smooth' });
+  });
+});
+const allSections = [...document.querySelectorAll('main section[id]')];
+const navAs = [...quickStrip.querySelectorAll('a')];
+function scrollSpy() {
+  const pos = scrollY + HEADER_H() + 120;
+  let cur = null;
+  allSections.forEach(s => { if (pos >= s.offsetTop) cur = s.id; });
+  navAs.forEach(a => {
+    const on = a.getAttribute('href').slice(1) === cur;
+    a.classList.toggle('active', on);
+    if (on) {
+      const left = a.offsetLeft - quickStrip.offsetWidth / 2 + a.offsetWidth / 2;
+      quickStrip.scrollTo({ left, behavior: 'smooth' });
+    }
+  });
+}
+const backTop = document.getElementById('backTop');
+function updateBackTop() { backTop.classList.toggle('show', scrollY > 450); }
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+window.addEventListener('scroll', () => { scrollSpy(); updateBackTop(); }, { passive: true });
+
+const revealObs = new IntersectionObserver((entries, obs) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+document.querySelectorAll('.section-header').forEach(h => {
+  h.addEventListener('click', () => {
+    if (window.innerWidth > 768) return;
+    const sec = h.closest('.menu-section');
+    sec.classList.toggle('collapsed');
+    h.setAttribute('aria-expanded', !sec.classList.contains('collapsed'));
+  });
+  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); } });
+});
+
+const allCards = [...document.querySelectorAll('.item-card')];
+const allSecs  = [...document.querySelectorAll('.menu-section')];
+const counter  = document.getElementById('resultsCount');
+const noRes    = document.getElementById('noResults');
+
+function runFilters() {
+  let vis = 0;
+  const term = searchTerm.toLowerCase().trim();
+  const hasF = term || activeFilters.size > 0;
+  allCards.forEach(card => {
+    const txt = ((card.querySelector('h3')?.textContent || '') + ' ' + (card.querySelector('p')?.textContent || '')).toLowerCase();
+    const tags = (card.dataset.tags || '').split(/\s+/).filter(Boolean);
+    const matchSearch = !term || txt.includes(term);
+    let matchDiet = true;
+    activeFilters.forEach(f => {
+      const pill = document.querySelector(`.fpill[data-filter="${f}"]`);
+      if (pill?.dataset.exclude) { if (tags.includes(pill.dataset.exclude)) matchDiet = false; }
+      else { if (!tags.includes(f)) matchDiet = false; }
+    });
+    const show = matchSearch && matchDiet;
+    card.classList.toggle('hidden-by-search', !matchSearch);
+    card.classList.toggle('hidden-by-diet', matchSearch && !matchDiet);
+    if (show) vis++;
+  });
+  allSecs.forEach(s => {
+    const hasVis = s.querySelectorAll('.item-card:not(.hidden-by-search):not(.hidden-by-diet)').length > 0;
+    s.classList.toggle('hidden-by-filter', !hasVis);
+  });
+  if (hasF) {
+    counter.textContent = `${vis} dish${vis !== 1 ? 'es' : ''} found`;
+    counter.classList.add('active');
+  } else {
+    counter.textContent = `${allCards.length} dishes on our menu`;
+    counter.classList.remove('active');
+  }
+  noRes.style.display = vis === 0 && hasF ? 'block' : 'none';
+}
+const searchInput = document.getElementById('menuSearch');
+const searchClear = document.getElementById('searchClear');
+searchInput.addEventListener('input', () => {
+  searchTerm = searchInput.value;
+  searchClear.classList.toggle('vis', searchTerm.length > 0);
+  runFilters();
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = ''; searchTerm = '';
+  searchClear.classList.remove('vis'); runFilters(); searchInput.focus();
+});
+document.querySelectorAll('.fpill').forEach(p => {
+  p.addEventListener('click', () => {
+    p.classList.toggle('on');
+    const f = p.dataset.filter;
+    if (activeFilters.has(f)) activeFilters.delete(f); else activeFilters.add(f);
+    runFilters();
+  });
+});
+runFilters();
+
+const entreeLabel = document.getElementById('entreeLabel');
+const entreePrices = {
+  chx:{name:'Chicken'}, beef:{name:'Beef'}, shrimp:{name:'Shrimp'},
+  cod:{name:'Crispy Cod'}, seabass:{name:'½ Seabass'}, salmon:{name:'Salmon'},
+  duck:{name:'Crispy Duck'}, ahi:{name:'Ahi Tuna'}, ssc:{name:'Soft-Shell Crab'}
+};
+document.querySelectorAll('.ppill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pid = btn.dataset.pid;
+    selectedProtein = pid;
+    document.querySelectorAll('.ppill').forEach(b => b.classList.toggle('on', b.dataset.pid === pid));
+    if (entreeLabel) entreeLabel.innerHTML = `Showing prices for: <strong>${entreePrices[pid].name}</strong>`;
+    document.querySelectorAll('.item-card.entree').forEach(card => {
+      const prices = JSON.parse(card.dataset.eprices || '{}');
+      const price = prices[pid];
+      const priceEl = card.querySelector('.entree-price');
+      const addBtn = card.querySelector('.add-btn');
+      const dishName = card.querySelector('h3').textContent.replace(/\s*(V|GF|Nuts|Egg|Coconut|Spicy)\s*/g, '').trim();
+      if (price !== null && price !== undefined) {
+        priceEl.textContent = `$${price}`;
+        card.classList.remove('unavail');
+        if (addBtn) { addBtn.disabled = false; addBtn.dataset.price = price; addBtn.dataset.name = `${dishName} w/ ${entreePrices[pid].name}`; }
+      } else {
+        priceEl.textContent = '—';
+        card.classList.add('unavail');
+        if (addBtn) { addBtn.disabled = true; addBtn.dataset.price = '0'; }
+      }
+    });
+  });
+});
+
+const TAX_RATE = 0.0888;
+const orderPanel = document.getElementById('orderPanel');
+const orderCount = document.getElementById('orderCount');
+const orderItems = document.getElementById('orderItems');
+const orderSubtotal = document.getElementById('orderSubtotal');
+const orderTax = document.getElementById('orderTax');
+const orderTotal = document.getElementById('orderTotal');
+const orderPill  = document.getElementById('orderPill');
+
+function renderCart() {
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const tax = subtotal * TAX_RATE;
+  const total = subtotal + tax;
+  orderCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+  if (orderSubtotal) orderSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+  if (orderTax) orderTax.textContent = `$${tax.toFixed(2)}`;
+  orderTotal.textContent = `$${total.toFixed(2)}`;
+  if (cart.length === 0) {
+    orderItems.innerHTML = '<p class="order-empty">Your list is empty.<br>Hit "+ Add" on any dish!</p>';
+    return;
+  }
+  orderItems.innerHTML = cart.map((item, i) => `
+    <div class="order-item">
+      <span class="order-item-name">${item.qty > 1 ? `${item.qty}× ` : ''}${item.name}</span>
+      <span class="order-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+      <button class="order-item-remove" data-idx="${i}" aria-label="Remove"><i class="fas fa-times"></i></button>
+    </div>`).join('');
+  orderItems.querySelectorAll('.order-item-remove').forEach(btn => {
+    btn.addEventListener('click', () => { cart.splice(+btn.dataset.idx, 1); renderCart(); });
+  });
+}
+function addToCart(name, price) {
+  const p = parseFloat(price);
+  if (!p) return;
+  const existing = cart.find(i => i.name === name);
+  if (existing) existing.qty++;
+  else cart.push({ name, price: p, qty: 1 });
+  renderCart();
+  orderPill.style.transform = 'scale(1.08)';
+  setTimeout(() => orderPill.style.transform = '', 180);
+  orderPanel.classList.add('vis');
+}
+orderPill.addEventListener('click', () => orderPanel.classList.toggle('vis'));
+document.getElementById('orderClose').addEventListener('click', () => orderPanel.classList.remove('vis'));
+document.getElementById('orderClear').addEventListener('click', () => { cart = []; renderCart(); });
+document.getElementById('orderCopy').addEventListener('click', () => {
+  if (!cart.length) return;
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const tax = subtotal * TAX_RATE;
+  const total = subtotal + tax;
+  const text = `Rockland Grub Order\n${'─'.repeat(30)}\n` +
+    cart.map(i => `${i.qty > 1 ? i.qty+'× ' : ''}${i.name}  $${(i.price * i.qty).toFixed(2)}`).join('\n') +
+    `\n${'─'.repeat(30)}` +
+    `\nSubtotal: $${subtotal.toFixed(2)}` +
+    `\nEstimated tax: $${tax.toFixed(2)}` +
+    `\nEstimated total: $${total.toFixed(2)}` +
+    `\n\n(Tax is estimated; some items may be exempt. Excludes tip.)` +
+    `\n\nCall to order: 845-535-3580`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('orderCopy');
+    btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+    setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> Copy List', 2000);
+  });
+});
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.add-btn');
+  if (!btn || btn.disabled) return;
+  const name  = btn.dataset.name;
+  const price = btn.dataset.price;
+  if (!name || !parseFloat(price)) return;
+  addToCart(name, price);
+  btn.classList.add('added');
+  btn.textContent = '✓ Added';
+  setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+ Add'; }, 1400);
+});
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.finder-card-add');
+  if (!btn) return;
+  const card = btn.closest('.finder-card');
+  addToCart(card.dataset.name, card.dataset.price);
+  btn.textContent = '✓ Added!';
+  setTimeout(() => btn.textContent = '+ Add to Order', 1400);
+});
+
+const finderToggle = document.getElementById('finderToggle');
+const finderBody   = document.getElementById('finderBody');
+finderToggle.addEventListener('click', () => {
+  finderBody.classList.toggle('vis');
+  finderToggle.classList.toggle('open');
+});
+let fState = { step: 0, mood: null, diet: null, budget: null };
+const finderData = {
+  noodles: [
+    { name:'Chicken Wonton Soup Bowl', desc:'Miso broth, chicken wontons, bok choy & scallions', price:14, tags:[] },
+    { name:'Stewed Beef Soup Bowl', desc:'Braised short ribs in cinnamon–star-anise bone broth', price:19, tags:[] },
+    { name:'Tom Yum – Chicken', desc:'Zesty herb broth with chicken, vegetables & noodles', price:16, tags:['GF'] },
+    { name:'Tom Yum – Shrimp', desc:'Zesty herb broth with grilled shrimp & vegetables', price:17, tags:['GF'] },
+    { name:'Tom Kha – Vegetarian', desc:'Coconut herb broth with egg, mushrooms & vegetables', price:15, tags:['GF','Coconut','V'] },
+    { name:'Tom Kha – Chicken', desc:'Coconut herb broth with chicken & vegetables', price:16, tags:['GF','Coconut'] },
+    { name:'Laksa Mee Kari – Chicken', desc:'Fiery Malaysian curry broth, bok choy, bean sprouts & veggies', price:17, tags:['Coconut'] },
+    { name:'Laksa Mee Kari – Tempura Shrimp', desc:'Malaysian curry broth with tempura-battered shrimp', price:18, tags:['Coconut'] },
+    { name:'Laksa Mee Kari – Stewed Beef', desc:'Malaysian curry broth with slow-braised short ribs', price:19, tags:['Coconut'] },
+    { name:'Laksa Mee Kari – Crispy Duck', desc:'Malaysian curry broth crowned with crispy fried duck', price:21, tags:['Coconut'] },
+    { name:'Pad Thai w/ Chicken', desc:'Rice noodles, tamarind-coconut sauce, fried egg & bean sprouts. Side of peanut optional.', price:20, tags:['Egg','GF','Coconut'] },
+    { name:'Pad Thai w/ Shrimp', desc:'Rice noodles, tamarind-coconut sauce, fried egg & bean sprouts. Side of peanut optional.', price:21, tags:['Egg','GF','Coconut'] },
+    { name:'Drunken Noodles w/ Chicken', desc:'Lo mein stir-fried in smoky sweet-soy sauce with veggies', price:18, tags:[] },
+    { name:'Drunken Noodles w/ Beef', desc:'Lo mein stir-fried in smoky sweet-soy sauce with veggies', price:20, tags:[] },
+    { name:'Drunken Noodles w/ Crispy Cod', desc:'Lo mein stir-fried in smoky sweet-soy sauce with crispy cod', price:22, tags:[] },
+    { name:'Garlic Ramen w/ Shrimp', desc:'Ramen with garlic oil, eggplant, zucchini & choice of sauce', price:21, tags:[] },
+    { name:'Soup Cup – Tom Yum Vegetarian', desc:'Starter-size zesty herb broth with mushrooms & onions', price:6.50, tags:['GF','V'] },
+    { name:'Soup Cup – Tom Kha Chicken', desc:'Starter-size coconut herb broth with chicken', price:7.50, tags:['GF','Coconut'] },
+    { name:'Soup Cup – Chicken Wonton', desc:'Miso broth with a chicken wonton & sliced chicken', price:7.50, tags:[] },
+  ],
+  curries: [
+    { name:'Red Curry w/ Chicken', desc:'House red curry paste, coconut milk, palm sugar & Thai basil', price:19, tags:['Coconut'] },
+    { name:'Red Curry w/ Shrimp', desc:'House red curry paste, coconut milk, palm sugar & Thai basil', price:20, tags:['Coconut'] },
+    { name:'Green Curry w/ Chicken', desc:'Green herb curry paste, coconut milk & Thai basil', price:19, tags:['Coconut'] },
+    { name:'Green Curry w/ Shrimp', desc:'Green herb curry paste, coconut milk & Thai basil', price:20, tags:['Coconut'] },
+    { name:'Panang Curry w/ Beef', desc:'Rich red curry, coconut milk, peanuts & kaffir-lime leaves', price:23, tags:['Nuts','Coconut'] },
+    { name:'Jungle Curry w/ Chicken', desc:'No-coconut red curry in vegetable broth, wild ginger', price:19, tags:['Spicy'] },
+    { name:'Massaman Beef Curry', desc:'Southeast Asian beef & potato curry, jasmine rice', price:20, tags:['Coconut','Nuts'] },
+    { name:'Roti Canai Chicken Curry', desc:'Malaysian chicken & potato curry served with 3 roti pancakes', price:20, tags:[] },
+    { name:'Nasi Goreng w/ Chicken', desc:'Indonesian fried rice, fried egg, Chinese broccoli & carrots', price:18, tags:['Egg'] },
+    { name:'Nasi Goreng w/ Shrimp', desc:'Indonesian fried rice, fried egg, Chinese broccoli & carrots', price:20, tags:['Egg'] },
+    { name:'Tom Yum Fried Rice w/ Chicken', desc:'Jasmine rice wok-fried with Tom Yum herbs & aromatics', price:20, tags:[] },
+    { name:'Coconut-Garlic Rice w/ Chicken', desc:'Coconut garlic rice with Thai Basil, Red or Green Curry sauce', price:20, tags:['Coconut'] },
+    { name:'Pad Grapow w/ Chicken', desc:'Thai basil stir-fry, eggplant & zucchini over rice, fried egg', price:20, tags:['Spicy','Egg'] },
+    { name:'Korean Beef BBQ Plate', desc:'Bulgogi beef, jasmine rice, steamed broccoli & carrots', price:21, tags:[] },
+    { name:'Stir-Fried Mixed Veg w/ Chicken', desc:'Seasonal vegetables in light garlic sauce, jasmine rice', price:18, tags:[] },
+    { name:'Baby Bok Choy w/ Chicken', desc:'Bok choy & king oyster mushrooms in garlic sauce, jasmine rice', price:18, tags:[] },
+    { name:'Cashew Nut Stir-Fry w/ Chicken', desc:'Cashews, dried chilies, onions, scallions & red bell pepper', price:20, tags:['Nuts'] },
+    { name:'Chicken & Coconut-Garlic Rice', desc:'Crispy or grilled chicken, coconut rice & teriyaki sauce', price:19, tags:['Coconut'] },
+    { name:'P.E.I. Mussels', desc:'Mussels in Red Curry, Green Curry or Thai Basil sauce', price:21, tags:[] },
+  ],
+  small: [
+    { name:'Grub Bun – Korean Beef BBQ', desc:'Steamed bao, bulgogi beef & pickled vegetables (2)', price:12, tags:[] },
+    { name:'Grub Bun – Smack Shrimp', desc:'Steamed bao, panko shrimp & smack sauce (2)', price:11, tags:[] },
+    { name:'Grub Bun – Chicken Satay', desc:'Steamed bao, pan-grilled chicken, peanut sauce & peanuts (2)', price:11, tags:['Nuts','Coconut'] },
+    { name:'Grub Bun – Tofu Satay', desc:'Steamed bao, fried tofu, peanut sauce & crushed peanuts (2)', price:10, tags:['V','Nuts','Coconut'] },
+    { name:'Grub Bun – Portobello Bulgogi', desc:'Steamed bao, sautéed portobello, carrots & onions (2)', price:9, tags:['V'] },
+    { name:'Lettuce Wrap – Smack Chicken', desc:'Panko-fried chicken, smack sauce, sesame & scallions (3)', price:10, tags:[] },
+    { name:'Lettuce Wrap – Spicy Thai Tofu', desc:'Fried tofu in spicy Thai sauce, peanuts & cilantro (3)', price:9, tags:['V','Nuts','Spicy'] },
+    { name:'Lettuce Wrap – Chicken Satay', desc:'Pan-grilled chicken, peanut sauce, peanuts & shallots (3)', price:11, tags:['Nuts'] },
+    { name:'Chicken Dumplings', desc:'4 dumplings — steamed or fried', price:9, tags:[] },
+    { name:'Shrimp Dumplings', desc:'4 dumplings — steamed or fried', price:10, tags:[] },
+    { name:'Vegetarian Dumplings', desc:'5 dumplings — sweet potato, taro, scallion & shiitake', price:9, tags:['V'] },
+    { name:'Shrimp Spring Rolls', desc:'4 crispy fried shrimp spring rolls', price:10, tags:[] },
+    { name:'Vegetarian Spring Rolls', desc:'4 crispy rolls — glass noodle, carrot, cabbage & taro', price:9, tags:['V'] },
+    { name:'Tacos – Korean Beef BBQ', desc:'2 tacos, bulgogi, sesame, pickled vegetables & Korean sauce', price:13, tags:[] },
+    { name:'Tacos – Grilled Cod', desc:'2 tacos, grilled cod, pico de gallo & avocado-jalapeño salsa', price:12, tags:[] },
+    { name:'Tacos – Grilled Shrimp', desc:'2 tacos, grilled shrimp, pico de gallo & avocado-jalapeño salsa', price:11, tags:[] },
+    { name:'Tacos – Chipotle Beef BBQ', desc:'2 tacos, chipotle beef, pico de gallo & avocado-jalapeño salsa', price:13, tags:[] },
+    { name:'Tacos – Buffalo Cauliflower', desc:'2 tacos, buffalo fried cauliflower & pico de gallo', price:10, tags:['V'] },
+    { name:'Tacos – Portobello Mushroom', desc:'2 tacos, grilled portobello, pico de gallo & avocado salsa', price:9, tags:['V'] },
+    { name:'Quesadilla – Grilled Chicken', desc:'Flour tortilla, cheddar, grilled chicken, pico de gallo', price:12, tags:[] },
+    { name:'Quesadilla – Grilled Shrimp', desc:'Flour tortilla, cheddar, grilled shrimp, pico de gallo', price:13, tags:[] },
+    { name:'Quesadilla – Chipotle Beef BBQ', desc:'Flour tortilla, cheddar, chipotle beef & pico de gallo', price:14, tags:[] },
+    { name:'Quesadilla – Portobello Mushroom', desc:'Flour tortilla, cheddar, portobello, onions & peppers', price:11, tags:['V'] },
+    { name:'Tostadas – Grilled Shrimp', desc:'2 corn tortillas, grilled shrimp, pico de gallo & avocado salsa', price:13, tags:[] },
+    { name:'Tostadas – Chipotle Beef BBQ', desc:'2 corn tortillas, chipotle beef, pico de gallo & avocado salsa', price:14, tags:[] },
+    { name:'Tostadas – Grilled Chicken', desc:'2 corn tortillas, grilled chicken, pico de gallo & avocado salsa', price:12, tags:[] },
+    { name:'Empanadas – Curried Chicken', desc:'3 empanadas — curried chicken & potatoes with smack sauce', price:14, tags:[] },
+    { name:'Empanadas – Buffalo Chicken', desc:'3 empanadas — pulled chicken & provolone in buffalo sauce', price:14, tags:[] },
+    { name:'Empanadas – Cheesesteak', desc:'3 empanadas — sliced beef, onions & peppers with smack sauce', price:15, tags:[] },
+    { name:'Shrimp Cakes', desc:'6 panko-crusted shrimp patties with sweet-chili sauce', price:11, tags:[] },
+    { name:'Golden Mountain Tofu – Thai Sauce', desc:'Crispy tofu over lettuce with spicy Thai sauce & cilantro', price:10, tags:['V'] },
+    { name:'Golden Mountain Tofu – Peanut', desc:'Crispy tofu over lettuce with peanut sauce, peanuts & cilantro', price:12, tags:['V','Nuts'] },
+    { name:'Thai Beef Jerky', desc:'Thai-style beef jerky with pickled vegetables & sriracha', price:11, tags:[] },
+    { name:'Calamari – Dry Tom Yum', desc:'Crispy calamari tossed with Tom Yum herbs & spices', price:14, tags:[] },
+    { name:'Calamari – Thai Basil', desc:'Pad Graprow-style calamari', price:14, tags:[] },
+    { name:'Wings – Teriyaki-Wasabi', desc:'6 wings, regular, boneless or cauliflower, served with bleu cheese', price:12, tags:[] },
+    { name:'Wings – House Spicy Thai', desc:'6 wings in house spicy Thai sauce', price:12, tags:['Spicy'] },
+    { name:'Wings – Thai Basil', desc:'6 wings in Thai basil sauce', price:12, tags:[] },
+    { name:'Chicken Fingers', desc:'Panko-fried tenders with fries or jasmine rice', price:10, tags:[] },
+    { name:'Classic Poutine', desc:'Fries, hearty gravy & cheese curds', price:14, tags:[] },
+    { name:'Soft Baked Pretzel Sticks', desc:'3 pretzel sticks served with cheese sauce', price:10, tags:[] },
+  ],
+  burgers: [
+    { name:'Angus Beef Sliders', desc:'2 mini patties, cheddar, chipotle BBQ & caramelized onions', price:14, tags:[] },
+    { name:'Chicken Parm Sliders', desc:'2 panko-fried chicken sliders with herb marinara & provolone', price:13, tags:[] },
+    { name:'Dry-Aged Beef Burger', desc:'8 oz patty, cheddar, chipotle BBQ & garlic-truffle aioli + fries', price:16, tags:[] },
+    { name:'Dry-Aged Masala Burger', desc:'8 oz dry-aged patty with house masala blend, cheddar + fries', price:18, tags:[] },
+    { name:'Wagyu Beef Burger', desc:'8 oz wagyu, cheddar, chipotle BBQ & garlic-truffle aioli + fries', price:20, tags:[] },
+    { name:'Soft-Shell Crab Burger', desc:'Whole fried crab, smack sauce & pickled vegetables + fries', price:20, tags:[] },
+    { name:'Buttermilk Fried Chicken Sandwich', desc:'Panko-crusted chicken, provolone, smack sauce & aioli + fries', price:16, tags:[] },
+    { name:'Cheesesteak Sandwich', desc:'Thin-sliced beef, onions, peppers, cheddar & aioli + fries', price:18, tags:[] },
+    { name:'Portobello Sandwich', desc:'Grilled portobello, onions, smack sauce & garlic-truffle aioli + fries', price:14, tags:['V'] },
+    { name:'Burger Bundle', desc:'Dry-aged burger + 4 jumbo wings (any sauce) + fries', price:24, tags:[] },
+    { name:'Buffalo Chicken Poutine', desc:'Buffalo chicken over fries with poutine gravy & cheese curds', price:20, tags:[] },
+    { name:'Cheesesteak Poutine', desc:'Cheesesteak — beef, onions, peppers & cheddar over poutine fries', price:22, tags:[] },
+  ],
+  light: [
+    { name:'Smack Kani Salad', desc:'Iceberg, imitation crab, sesame seeds & crispy wontons in smack sauce', price:9, tags:[] },
+    { name:'Green Papaya Salad', desc:'Shredded papaya, cherry tomato, lime dressing & peanuts', price:9, tags:['Nuts'] },
+    { name:'Baby Kale Caesar', desc:'Baby kale, house croutons & shaved parmesan', price:12, tags:[] },
+    { name:'Arugula, Pear & Goat Cheese', desc:'Pear, toasted almonds, tomatoes & balsamic vinaigrette', price:15, tags:['V','Nuts'] },
+    { name:'Ahi Tuna Salad', desc:'Seared Ahi tuna, mixed greens, ginger dressing & crispy wontons', price:21, tags:[] },
+    { name:'Soup Cup – Tom Yum Vegetarian', desc:'Starter-size zesty herb broth with mushrooms & onions', price:6.50, tags:['GF','V'] },
+    { name:'Soup Cup – Tom Kha Vegetarian', desc:'Starter-size coconut herb broth with mushrooms & onions', price:6.50, tags:['GF','V','Coconut'] },
+    { name:'Soup Cup – Tom Yum Chicken', desc:'Starter-size zesty herb broth with chicken', price:7.50, tags:['GF'] },
+    { name:'Soup Cup – Tom Kha Shrimp', desc:'Starter-size coconut herb broth with shrimp', price:8.50, tags:['GF','Coconut'] },
+    { name:'Soup Cup – Chicken Wonton', desc:'Miso broth with a chicken wonton & sliced chicken', price:7.50, tags:[] },
+    { name:'Crispy Green Beans', desc:'Lightly fried green beans served with smack sauce', price:9, tags:['V'] },
+    { name:'Vegetarian Dumplings', desc:'5 dumplings — sweet potato, taro, scallion & shiitake', price:9, tags:['V'] },
+    { name:'Vegetarian Spring Rolls', desc:'4 crispy rolls — glass noodle, carrot, cabbage & taro', price:9, tags:['V'] },
+    { name:'Thai Omelette over Rice', desc:'Fluffy wok-fried eggs over jasmine rice', price:11, tags:['GF','Egg'] },
+    { name:'Mango Cheesecake', desc:'NY-style slice with fresh mango & purée', price:7.50, tags:[] },
+    { name:'Crème Brûlée Cheesecake', desc:'Custard-infused cheesecake torched to perfection', price:7.50, tags:[] },
+    { name:'Mango Sticky Rice', desc:'Champagne mango, sweet sticky rice & coconut milk (seasonal)', price:10, tags:['GF','Coconut'] },
+    { name:'Banana Fritters (Turon)', desc:'Filipino turon with jackfruit & vanilla ice cream', price:10, tags:[] },
+    { name:'Affogato – Vanilla', desc:'Espresso over vanilla ice cream, served with biscotti', price:6.50, tags:[] },
+    { name:'Affogato – Chocolate Hazelnut', desc:'Espresso over rich chocolate hazelnut gelato, biscotti', price:8.50, tags:[] },
+    { name:'Thai Iced Tea', desc:'Classic Thai iced tea', price:4.50, tags:[] },
+    { name:'Thai Iced Coffee', desc:'Classic Thai iced coffee', price:4.50, tags:[] },
+    { name:'Thai Lychee Iced Tea', desc:'Thai iced tea with lychee', price:4, tags:[] },
+    { name:'Fresh Coconut', desc:'Whole fresh coconut', price:6.50, tags:[] },
+    { name:'White Rice (side)', desc:'Steamed jasmine rice — great with any sauce', price:2.50, tags:['V','GF'] },
+    { name:'Roti Pancake (side)', desc:'Flaky roti — ideal for dipping in curries', price:2.50, tags:[] },
+  ],
+  any: [
+    { name:'Laksa Mee Kari – Soft-Shell Crab', desc:'Malaysian curry broth crowned with whole fried soft-shell crab', price:22, tags:['Coconut'] },
+    { name:'Whole Crispy Sea Bass', desc:'Bone-in or boneless — choice of 5 sauces, jasmine rice', price:38, tags:[] },
+    { name:'Wagyu Beef Burger', desc:'8 oz wagyu, cheddar, chipotle BBQ & garlic-truffle aioli + fries', price:20, tags:[] },
+    { name:'Pad Thai w/ Ahi Tuna', desc:'Rice noodles, tamarind-coconut sauce & seared Ahi tuna. Side of peanut optional.', price:24, tags:['Egg','GF','Coconut'] },
+    { name:'Korean Beef BBQ Plate', desc:'Bulgogi, jasmine rice, steamed broccoli & carrots', price:21, tags:[] },
+    { name:'Grub Bun – Soft Shell Crab', desc:'Steamed bao, whole fried crab, smack sauce & pickled veg (2)', price:15, tags:[] },
+    { name:'Tostadas – Grilled Shrimp', desc:'2 corn tortillas, grilled shrimp, pico de gallo & avocado salsa', price:13, tags:[] },
+    { name:'Empanadas – Cheesesteak', desc:'3 empanadas — sliced beef, onions & peppers with smack sauce', price:15, tags:[] },
+    { name:'Ginger Sea Bass', desc:'Crispy half seabass, fermented black beans, jasmine rice', price:24, tags:[] },
+    { name:'Ahi Tuna Salad', desc:'Seared Ahi tuna, mixed greens, ginger dressing & crispy wontons', price:21, tags:[] },
+    { name:'Calamari – Dry Tom Yum', desc:'Crispy calamari tossed with Tom Yum herbs & spices', price:14, tags:[] },
+    { name:'Panang Curry w/ Beef', desc:'Rich red curry, coconut milk, peanuts & kaffir-lime leaves', price:23, tags:['Nuts','Coconut'] },
+    { name:'Thai Iced Tea', desc:'Classic Thai iced tea', price:4.50, tags:[] },
+    { name:'Banana Fritters (Turon)', desc:'Filipino turon with jackfruit & vanilla ice cream', price:10, tags:[] },
+    { name:'Affogato – Chocolate Hazelnut', desc:'Espresso over rich chocolate hazelnut gelato, biscotti', price:8.50, tags:[] },
+  ],
+};
+function dietOK(tags, diet) {
+  if (!diet || diet === 'none') return true;
+  if (diet === 'V') return tags.includes('V') || tags.length === 0;
+  if (diet === 'GF') return tags.includes('GF') || !tags.includes('ramen');
+  if (diet === 'no-nuts') return !tags.includes('Nuts');
+  if (diet === 'no-coconut') return !tags.includes('Coconut');
+  return true;
+}
+function budgetOK(price, budget) {
+  if (!budget || budget === 'any') return true;
+  if (budget === 'low') return price <= 15;
+  if (budget === 'mid') return price > 15 && price <= 20;
+  if (budget === 'high') return price > 20;
+  return true;
+}
+function stepOpts(stepId) { return document.querySelectorAll(`#${stepId} .finder-opt`); }
+function advanceStep(from, to) {
+  document.getElementById(`fstep${from}`)?.classList.remove('active');
+  document.getElementById(`fstep${to}`)?.classList.add('active');
+  fState.step = to;
+  document.querySelectorAll('.finder-progress-dot').forEach((d, i) => {
+    d.classList.toggle('done', i < to);
+    d.classList.toggle('active', i === to);
+  });
+  document.getElementById('finderProgress').style.display = 'flex';
+  document.getElementById('finderResults').classList.remove('vis');
+}
+function showResults() {
+  document.querySelectorAll('.finder-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('finderProgress').style.display = 'none';
+  const pool = finderData[fState.mood] || finderData.any;
+  let filtered = pool.filter(d => dietOK(d.tags, fState.diet) && budgetOK(d.price, fState.budget));
+  if (filtered.length < 3) filtered = pool.slice();
+  for (let i = filtered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+  }
+  const picks = filtered.slice(0, 4);
+  const cards = document.getElementById('finderCards');
+  cards.innerHTML = picks.map(d => `
+    <div class="finder-card" data-name="${d.name}" data-price="${d.price}">
+      <div class="finder-card-name">${d.name}</div>
+      <div class="finder-card-desc">${d.desc}${d.tags.length ? ' · <em style="color:var(--accent-deep);font-style:normal">' + d.tags.join(', ') + '</em>' : ''}</div>
+      <div class="finder-card-footer">
+        <span class="finder-card-price">$${d.price}</span>
+        <button class="finder-card-add">+ Add to Order</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('finderResults').classList.add('vis');
+}
+stepOpts('fstep0').forEach(o => {
+  o.addEventListener('click', () => {
+    stepOpts('fstep0').forEach(x => x.classList.remove('selected'));
+    o.classList.add('selected');
+    fState.mood = o.dataset.mood;
+    document.getElementById('fnext0').disabled = false;
+  });
+});
+stepOpts('fstep1').forEach(o => {
+  o.addEventListener('click', () => {
+    stepOpts('fstep1').forEach(x => x.classList.remove('selected'));
+    o.classList.add('selected');
+    fState.diet = o.dataset.diet;
+    document.getElementById('fnext1').disabled = false;
+  });
+});
+stepOpts('fstep2').forEach(o => {
+  o.addEventListener('click', () => {
+    stepOpts('fstep2').forEach(x => x.classList.remove('selected'));
+    o.classList.add('selected');
+    fState.budget = o.dataset.budget;
+    document.getElementById('fnext2').disabled = false;
+  });
+});
+document.getElementById('fnext0').addEventListener('click', () => advanceStep(0, 1));
+document.getElementById('fnext1').addEventListener('click', () => advanceStep(1, 2));
+document.getElementById('fnext2').addEventListener('click', () => showResults());
+document.getElementById('fback1').addEventListener('click', () => advanceStep(1, 0));
+document.getElementById('fback2').addEventListener('click', () => advanceStep(2, 1));
+document.getElementById('finderRestart').addEventListener('click', () => {
+  fState = { step: 0, mood: null, diet: null, budget: null };
+  document.getElementById('finderResults').classList.remove('vis');
+  document.querySelectorAll('.finder-opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.finder-btn-next').forEach(b => b.disabled = true);
+  document.getElementById('finderProgress').style.display = 'flex';
+  document.querySelectorAll('.finder-progress-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === 0);
+    d.classList.remove('done');
+  });
+  document.getElementById('fstep0').classList.add('active');
+});
+document.addEventListener('click', e => {
+  if (!orderPanel.contains(e.target) && !orderPill.contains(e.target)) {
+    orderPanel.classList.remove('vis');
+  }
+});
+</script>
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Staff Admin – Rockland Grub | Reservations &amp; Inquiries</title>
+<meta name="description" content="Staff dashboard for Rockland Grub. Review and update reservations and catering inquiries. Authentication required.">
+<link rel="canonical" href="https://rocklandgrubs.com/admin">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c39b6a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grub Admin">
+<link rel="apple-touch-icon" href="public/images/GrubLogo.jpg">
+
+<meta property="og:title"       content="Staff Admin – Rockland Grub">
+<meta property="og:description" content="Internal staff dashboard. Authentication required.">
+<meta property="og:url"         content="https://rocklandgrubs.com/admin">
+<meta property="og:type"        content="website">
+
+<link rel="icon" type="image/jpeg" href="public/images/GrubLogo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Rockland Grub Staff Admin","description":"Internal staff dashboard for managing reservations and catering inquiries.","url":"https://rocklandgrubs.com/admin","isPartOf":{"@type":"WebSite","name":"Rockland Grub","url":"https://rocklandgrubs.com/"}}
+</script>
+
+<style>
+:root{
+  --bg:#FDF8F0;--bg-alt:#F5EDE0;--card-bg:#FFFFFF;--surface:#FAF6EE;
+  --text:#2C2C2C;--text-secondary:#5A5A5A;--text-light:#8A8A8A;
+  --accent:#c39b6a;--accent-hover:#a8834f;--accent-light:#e4be8a;--accent-deep:#8B6914;
+  --accent-bg:rgba(195,155,106,.08);--accent-border:rgba(195,155,106,.25);
+  --header-bg:#FFFDF9;--header-border:rgba(195,155,106,.3);
+  --footer-bg:#2C2C2C;--footer-text:#F5EDE0;
+  --border:rgba(0,0,0,.08);--border-soft:rgba(0,0,0,.06);
+  --shadow:0 2px 12px rgba(0,0,0,.06);
+  --radius:10px;
+  --status-confirmed:#1c7c4d;
+  --status-seated:#5a4a8a;
+  --status-cancelled:#8a3a3a;
+  --status-noshow:#7d5400;
+  --status-new:#1c7c4d;
+  --status-contacted:#5a4a8a;
+  --status-completed:#4a4a4a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background-color:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:'Lato',sans-serif}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif;color:var(--text)}
+
+/* SIMPLE HEADER (no public nav) */
+header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg);border-bottom:1px solid var(--header-border);padding:0 1.5rem}
+.admin-nav{max-width:1320px;margin:auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.admin-brand{display:flex;align-items:center;gap:.7rem;color:var(--text)}
+.admin-brand img{height:42px}
+.admin-brand strong{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--accent-deep)}
+.admin-user{display:flex;align-items:center;gap:.85rem;font-size:.88rem;color:var(--text-secondary)}
+.admin-user .who{font-weight:600;color:var(--text)}
+.admin-user .logout-btn{padding:.4rem .8rem;border-radius:6px;border:1px solid var(--border);background-color:var(--card-bg);color:var(--text-secondary);font-size:.82rem;font-weight:600;transition:border-color .2s,color .2s}
+.admin-user .logout-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.bell-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background-color:var(--card-bg);color:var(--accent-deep);font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s,background-color .2s}
+.bell-btn:hover{border-color:var(--accent);background-color:var(--accent-bg);color:var(--accent-hover)}
+.bell-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* First-login PWA prompt */
+.pwa-note{display:none;background-color:var(--accent-bg);border:1px solid var(--accent-border);border-radius:var(--radius);padding:.85rem 1rem;margin-bottom:1rem;color:var(--text);font-size:.92rem;line-height:1.55;display:flex;align-items:flex-start;gap:.75rem}
+.pwa-note.show{display:flex}
+.pwa-note i.fa-circle-info{color:var(--accent);font-size:1rem;flex-shrink:0;margin-top:.15rem}
+.pwa-note p{flex:1;margin:0}
+.pwa-note strong{color:var(--accent-deep)}
+.pwa-note .pwa-dismiss{background:none;border:none;color:var(--text-secondary);font-size:1rem;padding:.2rem .4rem;border-radius:4px;flex-shrink:0;transition:color .2s,background-color .2s}
+.pwa-note .pwa-dismiss:hover{color:var(--text);background-color:var(--card-bg)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.3rem;border-radius:8px;font-weight:700;font-size:.88rem;letter-spacing:.3px;transition:transform .2s,background-color .2s,color .2s,border-color .2s,box-shadow .2s;border:1.5px solid;font-family:'Lato',sans-serif}
+.btn-gold{background-color:var(--accent);border-color:var(--accent);color:#fff}
+.btn-gold:hover{background-color:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px);box-shadow:0 6px 16px rgba(195,155,106,.3)}
+.btn-outline{background-color:transparent;color:var(--accent-deep);border-color:var(--accent-border)}
+.btn-outline:hover{border-color:var(--accent);background-color:var(--accent-bg)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* LOGIN */
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 64px);padding:2rem 1rem}
+.login-card{background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:2.25rem 2rem;max-width:420px;width:100%;text-align:center}
+.login-card h2{font-size:1.6rem;color:var(--text);margin-bottom:.4rem;font-family:'Playfair Display',serif}
+.login-card .sub{color:var(--text-secondary);font-size:.92rem;margin-bottom:1.5rem}
+.login-card form{display:flex;flex-direction:column;gap:.9rem;text-align:left}
+.login-card label{display:block;font-weight:700;font-size:.82rem;color:var(--text);margin-bottom:.3rem}
+.login-card input{width:100%;padding:.7rem .85rem;border:1px solid var(--border);border-radius:6px;background-color:var(--surface);color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.login-card input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);background-color:#fff}
+.login-card button{margin-top:.5rem}
+.login-error{font-size:.88rem;color:#c44;min-height:1.1em;margin-top:.2rem}
+
+/* DASHBOARD */
+.dash{display:none;max-width:1320px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.dash.show{display:block}
+.dash-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:1rem}
+
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+.tab-btn{padding:.7rem 1.25rem;border:none;background-color:transparent;color:var(--text-secondary);font-family:'Lato',sans-serif;font-weight:700;font-size:.93rem;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;display:inline-flex;align-items:center;gap:.55rem}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.on{color:var(--accent-deep);border-bottom-color:var(--accent)}
+.tab-badge{display:none;min-width:22px;height:22px;padding:0 .4rem;border-radius:11px;background-color:var(--accent);color:#fff;font-size:.72rem;font-weight:800;line-height:1;align-items:center;justify-content:center;letter-spacing:.2px}
+.tab-badge.show{display:inline-flex;animation:badge-pop .35s ease}
+@keyframes badge-pop{from{transform:scale(.6);opacity:.4}to{transform:scale(1);opacity:1}}
+
+/* Live arrival pulse — applied to the row/card matching a newly inserted record. */
+@keyframes pulse-new{
+  0%   {background-color:var(--accent);box-shadow:0 0 0 3px rgba(195,155,106,.5)}
+  20%  {background-color:var(--accent-light)}
+  100% {background-color:transparent;box-shadow:none}
+}
+.data-table tbody tr.pulse-new{animation:pulse-new 5s ease-out}
+.m-card.pulse-new{animation:pulse-new 5s ease-out}
+
+/* Connection status dot */
+.live-status{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--text-secondary);margin-left:.5rem;font-weight:600;letter-spacing:.2px}
+.live-status .live-dot{width:8px;height:8px;border-radius:50%;background-color:var(--text-light);transition:background-color .25s,box-shadow .25s}
+.live-status.on .live-dot{background-color:#2e8b57;box-shadow:0 0 0 3px rgba(46,139,87,.22)}
+.live-status.on{color:var(--status-confirmed)}
+
+.tab-panel{display:none}
+.tab-panel.on{display:block}
+
+/* Toolbar — responsive 1col / 2col / 3col */
+.toolbar{display:grid;grid-template-columns:1fr;gap:.75rem 1.25rem;align-items:end;background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+@media(min-width:681px){.toolbar{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.toolbar{grid-template-columns:repeat(3,1fr)}}
+.toolbar label{display:block;font-weight:700;font-size:.82rem;color:var(--text);margin-bottom:.3rem}
+.toolbar input,.toolbar select{width:100%;padding:.55rem .75rem;border:1px solid var(--border);border-radius:6px;background-color:var(--surface);color:var(--text);font-family:inherit;font-size:.92rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);background-color:#fff}
+
+/* Summary stats — 1/2/3/4 col responsive (reservations tab now has 4 stats) */
+.stats{display:grid;grid-template-columns:1fr;gap:.85rem;margin-bottom:1.5rem}
+@media(min-width:681px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stats.stats-4 .stat{grid-column:auto}
+@media(min-width:1240px){.stats.stats-4{grid-template-columns:repeat(4,1fr)}}
+.stat{background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;box-shadow:var(--shadow)}
+.stat-label{font-size:.78rem;color:var(--text-secondary);letter-spacing:.4px;font-weight:700;margin-bottom:.25rem;text-transform:uppercase}
+.stat-value{font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--accent-deep);font-weight:700;line-height:1.1}
+.stat-meta{font-size:.85rem;color:var(--text-secondary);margin-top:.15rem}
+
+/* TABLE (desktop) */
+.table-card{background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;min-width:880px}
+.data-table th,.data-table td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--border-soft);font-size:.9rem;vertical-align:top}
+.data-table th{background-color:var(--surface);color:var(--accent-deep);font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;letter-spacing:.2px;position:sticky;top:0}
+.data-table tbody tr{transition:background-color .15s}
+.data-table tbody tr:hover{background-color:var(--accent-bg)}
+.data-table td.dim{color:var(--text-secondary)}
+.data-table .notes{max-width:280px;color:var(--text-secondary);font-size:.85rem}
+.status-cell{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.status-cell select{padding:.35rem .55rem;border-radius:5px;border:1px solid var(--border);background-color:var(--surface);color:var(--text);font-family:inherit;font-size:.82rem;font-weight:600;outline:none}
+.status-cell select:focus{border-color:var(--accent);background-color:#fff}
+.delete-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:5px;border:1px solid var(--border);background-color:var(--card-bg);color:var(--text-light);font-size:.85rem;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s;padding:0;font-family:inherit}
+.delete-btn:hover{border-color:#c44;color:#c44;background-color:rgba(196,68,68,.06)}
+.delete-btn:focus-visible{outline:2px solid #c44;outline-offset:2px}
+.status-pill{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .55rem;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.status-pill::before{content:'';width:6px;height:6px;border-radius:50%;background-color:currentColor}
+.status-confirmed{color:var(--status-confirmed);background-color:rgba(28,124,77,.1)}
+.status-seated{color:var(--status-seated);background-color:rgba(90,74,138,.1)}
+.status-cancelled{color:var(--status-cancelled);background-color:rgba(138,58,58,.1)}
+.status-noshow{color:var(--status-noshow);background-color:rgba(125,84,0,.1)}
+.status-new{color:var(--status-new);background-color:rgba(28,124,77,.1)}
+.status-contacted{color:var(--status-contacted);background-color:rgba(90,74,138,.1)}
+.status-completed{color:var(--status-completed);background-color:rgba(74,74,74,.1)}
+
+/* Empty state */
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--text-secondary)}
+.empty-state i{font-size:2rem;color:var(--accent);display:block;margin-bottom:.7rem}
+
+/* Skeleton loading rows / cards */
+.skel-bar{display:block;height:.85rem;border-radius:4px;background-color:var(--bg-alt);position:relative;overflow:hidden}
+.skel-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.data-table tr.skel-row td{padding:.85rem 1rem}
+.m-card.skel-card{display:flex;flex-direction:column;gap:.45rem}
+.m-card.skel-card .skel-bar:first-child{height:1rem;width:60%}
+.m-card.skel-card .skel-bar:nth-child(2){width:40%}
+.m-card.skel-card .skel-bar:nth-child(3){width:80%}
+
+/* Mobile cards (when narrow) */
+.mobile-cards{display:none}
+@media(max-width:680px){
+  .table-wrap{display:none}
+  .mobile-cards{display:grid;grid-template-columns:1fr;gap:.85rem}
+  .m-card{background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow);font-size:.9rem}
+  .m-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap}
+  .m-card-head strong{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--text)}
+  .m-card dl{display:grid;grid-template-columns:max-content 1fr;column-gap:.65rem;row-gap:.3rem;font-size:.87rem}
+  .m-card dt{color:var(--text-secondary);font-weight:600}
+  .m-card dd{color:var(--text)}
+  .m-card .notes{margin-top:.5rem;color:var(--text-secondary);font-size:.85rem;font-style:italic;border-top:1px dashed var(--border-soft);padding-top:.5rem}
+  .m-card .status-cell{margin-top:.65rem}
+}
+
+.config-warning{background-color:var(--accent-bg);border:1px solid var(--accent-border);color:var(--text);font-size:.88rem;padding:.85rem 1rem;border-radius:var(--radius);margin-bottom:1rem}
+.config-warning strong{color:var(--accent-deep)}
+</style>
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="admin-nav">
+    <a class="admin-brand" href="/">
+      <img src="public/images/GrubLogo_nobg.png" alt="Rockland Grub logo">
+      <strong>Staff Admin</strong>
+    </a>
+    <div class="admin-user" id="adminUser" style="display:none">
+      <span class="live-status" id="liveStatus" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span class="live-label">Connecting…</span></span>
+      <button class="bell-btn" id="bellBtn" type="button" title="Test notification" aria-label="Test notification"><i class="fas fa-bell" aria-hidden="true"></i></button>
+      <span class="who" id="userEmail"></span>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<main class="login-wrap" id="loginView">
+  <div class="login-card">
+    <h2>Staff Login</h2>
+    <p class="sub">Sign in with your staff account to manage reservations and private event inquiries.</p>
+    <form id="loginForm" autocomplete="on">
+      <div>
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" required autocomplete="username">
+      </div>
+      <div>
+        <label for="login-pwd">Password</label>
+        <input id="login-pwd" name="password" type="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-gold" id="loginBtn"><i class="fas fa-right-to-bracket"></i> Sign in</button>
+      <p class="login-error" id="loginError" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+
+<!-- DASHBOARD -->
+<main class="dash" id="dashView">
+  <div class="config-warning" id="configWarning" style="display:none">
+    <strong>Heads up:</strong> Supabase isn't configured yet. Set <code>SUPABASE_URL</code> + <code>SUPABASE_ANON_KEY</code> at the top of this page's &lt;script&gt; to enable login and live data.
+  </div>
+
+  <div class="pwa-note" id="pwaNote" role="status">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Tip:</strong> Allow notifications when prompted so new bookings reach you in real-time. For the most reliable alerts, add this page to your phone's home screen (Share → Add to Home Screen on iOS, or the install icon in Chrome's address bar).</p>
+    <button type="button" class="pwa-dismiss" id="pwaDismiss" aria-label="Dismiss tip"><i class="fas fa-times" aria-hidden="true"></i></button>
+  </div>
+
+  <h1 class="dash-title">Today at a glance</h1>
+
+  <nav class="tabs" role="tablist" aria-label="Admin sections">
+    <button class="tab-btn on" data-tab="reservations" role="tab" aria-selected="true">Reservations <span class="tab-badge" id="badgeRes" aria-label="New reservations">0</span></button>
+    <button class="tab-btn" data-tab="catering" role="tab" aria-selected="false">Private Event Inquiries <span class="tab-badge" id="badgeInq" aria-label="New inquiries">0</span></button>
+  </nav>
+
+  <!-- RESERVATIONS TAB -->
+  <section class="tab-panel on" id="tab-reservations" role="tabpanel">
+    <div class="toolbar">
+      <div>
+        <label for="resDate">Date</label>
+        <input type="date" id="resDate">
+      </div>
+      <div>
+        <label for="resStatusFilter">Status filter</label>
+        <select id="resStatusFilter">
+          <option value="">All non-cancelled</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="seated">Seated</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="no-show">No-show</option>
+          <option value="__all__">Show everything</option>
+        </select>
+      </div>
+      <div>
+        <label for="resRefresh">&nbsp;</label>
+        <button id="resRefresh" class="btn btn-outline" type="button"><i class="fas fa-arrows-rotate"></i> Refresh</button>
+      </div>
+    </div>
+
+    <div class="stats stats-4">
+      <div class="stat"><div class="stat-label">Seats available</div><div class="stat-value" id="statSeatsAvail">30/30</div><div class="stat-meta" id="statSeatsBreakdown">0 reserved · 0 private events</div></div>
+      <div class="stat"><div class="stat-label">Reservations</div><div class="stat-value" id="statResCount">0</div><div class="stat-meta">non-cancelled</div></div>
+      <div class="stat"><div class="stat-label">Total covers</div><div class="stat-value" id="statResCovers">0</div><div class="stat-meta">sum of party sizes</div></div>
+      <div class="stat"><div class="stat-label">Largest party</div><div class="stat-value" id="statResMax">—</div><div class="stat-meta">today's biggest table</div></div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="data-table" id="resTable">
+          <thead>
+            <tr><th>Time</th><th>Party</th><th>Name</th><th>Phone</th><th>Email</th><th>Notes</th><th>Status</th></tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+      <div class="mobile-cards" id="resCards"></div>
+      <div class="empty-state" id="resEmpty" style="display:none"><i class="fas fa-calendar-xmark"></i>No reservations for this filter.</div>
+    </div>
+  </section>
+
+  <!-- CATERING TAB -->
+  <section class="tab-panel" id="tab-catering" role="tabpanel">
+    <div class="toolbar">
+      <div>
+        <label for="cateringStatusFilter">Status filter</label>
+        <select id="cateringStatusFilter">
+          <option value="">All inquiries</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div>
+        <label for="cateringSearch">Search (name / email)</label>
+        <input type="text" id="cateringSearch" placeholder="Type to filter…">
+      </div>
+      <div>
+        <label for="cateringRefresh">&nbsp;</label>
+        <button id="cateringRefresh" class="btn btn-outline" type="button"><i class="fas fa-arrows-rotate"></i> Refresh</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-label">Open inquiries</div><div class="stat-value" id="statInqOpen">0</div><div class="stat-meta">new + contacted</div></div>
+      <div class="stat"><div class="stat-label">Total inquiries</div><div class="stat-value" id="statInqTotal">0</div><div class="stat-meta">all time</div></div>
+      <div class="stat"><div class="stat-label">Confirmed events</div><div class="stat-value" id="statInqConfirmed">0</div><div class="stat-meta">booked so far</div></div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="data-table" id="cateringTable">
+          <thead>
+            <tr><th>Submitted</th><th>Name</th><th>Email</th><th>Phone</th><th>Event Date</th><th>Guests</th><th>Tier</th><th>Message</th><th>Status</th></tr>
+          </thead>
+          <tbody id="cateringBody"></tbody>
+        </table>
+      </div>
+      <div class="mobile-cards" id="cateringCards"></div>
+      <div class="empty-state" id="cateringEmpty" style="display:none"><i class="fas fa-inbox"></i>No inquiries match this filter.</div>
+    </div>
+  </section>
+</main>
+
+<!-- Supabase client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+/* ───────────────────────────────────────────────
+   TODO for Jordan — set these after creating the
+   Supabase project and running supabase-setup.sql.
+   Disable public signups in Supabase Auth → Email,
+   then create staff users from the Auth dashboard.
+─────────────────────────────────────────────── */
+const SUPABASE_URL      = 'https://lkslkwyphvntsfkuurar.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_dm4FTS8JJpwa6JoVjZ03Aw_e5ekLDNx';
+
+const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT'))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+const loginView = document.getElementById('loginView');
+const dashView  = document.getElementById('dashView');
+const userBox   = document.getElementById('adminUser');
+const userEmail = document.getElementById('userEmail');
+const cfgWarn   = document.getElementById('configWarning');
+const liveStatus = document.getElementById('liveStatus');
+const liveLabel  = liveStatus.querySelector('.live-label');
+const badgeRes   = document.getElementById('badgeRes');
+const badgeInq   = document.getElementById('badgeInq');
+
+const DEFAULT_TITLE = 'Staff Admin – Rockland Grub | Reservations & Inquiries';
+
+let activeTab    = 'reservations';
+let unviewedRes  = 0;
+let unviewedInq  = 0;
+const justArrived = new Set();      // row IDs to highlight with .pulse-new
+let resChannel   = null;
+let inqChannel   = null;
+let realtimeBound = false;
+let notifyAsked  = false;
+
+function showLogin(){ loginView.style.display = 'flex'; dashView.classList.remove('show'); userBox.style.display = 'none'; }
+function showDash(email){ loginView.style.display = 'none'; dashView.classList.add('show'); userBox.style.display = 'flex'; userEmail.textContent = email || ''; }
+
+/* ── Boot ── */
+if (!sb){
+  cfgWarn.style.display = 'block';
+  // Without Supabase, we can still demo the UI: skip auth, show dashboard with empty tables.
+  showDash('demo (no Supabase configured)');
+  setLiveStatus(false, 'Offline');
+} else {
+  sb.auth.getSession().then(({ data }) => {
+    if (data?.session?.user){
+      showDash(data.session.user.email);
+      onAuthed();
+    } else {
+      showLogin();
+    }
+  });
+  sb.auth.onAuthStateChange((_evt, session) => {
+    if (session?.user){
+      showDash(session.user.email);
+      onAuthed();
+    } else {
+      teardownRealtime();
+      showLogin();
+    }
+  });
+}
+
+function onAuthed(){
+  loadCapacity();
+  loadReservations();
+  setupRealtime();
+  ensureNotifyPermission();
+  maybeShowPwaNote();
+}
+
+/* ── Login ── */
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in…';
+
+  if (!sb){
+    errEl.textContent = 'Supabase is not configured. Set SUPABASE_URL + key first.';
+    btn.disabled = false; btn.innerHTML = orig;
+    return;
+  }
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-pwd').value;
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error){
+    errEl.textContent = error.message || 'Login failed.';
+    btn.disabled = false; btn.innerHTML = orig;
+  }
+});
+
+/* ── Logout ── */
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  if (sb) await sb.auth.signOut();
+  showLogin();
+});
+
+/* ── Tabs ── */
+document.querySelectorAll('.tab-btn').forEach(t => {
+  t.addEventListener('click', () => {
+    const id = t.dataset.tab;
+    activeTab = id;
+    document.querySelectorAll('.tab-btn').forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('on', p.id === 'tab-' + id));
+    // Viewing the tab clears its "unviewed" count.
+    if (id === 'catering') { unviewedInq = 0; loadCatering(); }
+    else                    { unviewedRes = 0; loadReservations(); }
+    refreshBadges();
+  });
+});
+
+/* ── Window focus clears all badges (user is back) ── */
+window.addEventListener('focus', () => {
+  if (activeTab === 'reservations') unviewedRes = 0;
+  if (activeTab === 'catering')     unviewedInq = 0;
+  refreshBadges();
+});
+
+/* ── Date filter default = today ── */
+const resDate = document.getElementById('resDate');
+function pad(n){ return String(n).padStart(2,'0'); }
+function todayISO(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+resDate.value = todayISO();
+
+['change','input'].forEach(ev => {
+  resDate.addEventListener(ev, () => loadReservations());
+  document.getElementById('resStatusFilter').addEventListener(ev, () => loadReservations());
+  document.getElementById('cateringStatusFilter').addEventListener(ev, () => loadCatering());
+  document.getElementById('cateringSearch').addEventListener(ev, () => loadCatering());
+});
+document.getElementById('resRefresh').addEventListener('click', loadReservations);
+document.getElementById('cateringRefresh').addEventListener('click', loadCatering);
+
+/* ── Helpers ── */
+function escapeHTML(s){
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtTime(t){
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  const period = h >= 12 ? 'PM' : 'AM';
+  const h12 = ((h + 11) % 12) + 1;
+  return `${h12}:${pad(m)} ${period}`;
+}
+function fmtDateTime(iso){
+  if (!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
+}
+function fmtDate(iso){
+  if (!iso) return '';
+  const d = new Date(iso + 'T12:00');
+  return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+}
+const TIER_LABEL = { basic:'Basic ($50/pp)', mid:'Mid ($65/pp)', star:'Star ($75/pp)', not_sure:'Not sure' };
+const RES_STATUS = ['confirmed','seated','cancelled','no-show'];
+const INQ_STATUS = ['new','contacted','confirmed','completed'];
+
+function statusClass(s){
+  return ({
+    'confirmed':'status-confirmed','seated':'status-seated','cancelled':'status-cancelled','no-show':'status-noshow',
+    'new':'status-new','contacted':'status-contacted','completed':'status-completed'
+  })[s] || 'status-completed';
+}
+
+function buildStatusSelect(value, options, onChange){
+  const sel = document.createElement('select');
+  options.forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt; o.textContent = opt.replace(/\b\w/g, c => c.toUpperCase());
+    if (opt === value) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', () => onChange(sel.value));
+  return sel;
+}
+
+/* Trash icon button — fires onConfirm() only if `window.confirm(msg)` passes. */
+function buildDeleteBtn(confirmMsg, onConfirm){
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'delete-btn';
+  btn.title = 'Delete';
+  btn.setAttribute('aria-label', 'Delete row');
+  btn.innerHTML = '<i class="fas fa-trash" aria-hidden="true"></i>';
+  btn.addEventListener('click', () => {
+    if (window.confirm(confirmMsg)) onConfirm();
+  });
+  return btn;
+}
+
+/* ── Skeleton loaders ── */
+function renderSkeleton(tbody, cards, cols, rows){
+  rows = rows || 4;
+  if (tbody){
+    const cells = '<td><div class="skel-bar"></div></td>'.repeat(cols);
+    tbody.innerHTML = `<tr class="skel-row">${cells}</tr>`.repeat(rows);
+  }
+  if (cards){
+    cards.innerHTML = '<div class="m-card skel-card"><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div></div>'.repeat(rows);
+  }
+}
+
+/* Total restaurant capacity — loaded from restaurant_config when available, falls back to 30. */
+let TOTAL_CAPACITY = 30;
+async function loadCapacity(){
+  if (!sb) return;
+  try {
+    const { data } = await sb.from('restaurant_config').select('value').eq('key','total_capacity').single();
+    if (data?.value) TOTAL_CAPACITY = parseInt(data.value, 10) || 30;
+  } catch {}
+}
+
+/* Sum of seats_blocked for confirmed catering events on a given date. */
+async function loadCateringBlockedFor(date){
+  if (!sb || !date) return 0;
+  try {
+    const { data, error } = await sb
+      .from('catering_inquiries')
+      .select('seats_blocked, guest_count')
+      .eq('event_date', date)
+      .eq('status', 'confirmed');
+    if (error) throw error;
+    return (data || []).reduce((s, r) => s + (r.seats_blocked || r.guest_count || 0), 0);
+  } catch (e) {
+    console.error('Could not load catering for', date, e);
+    return 0;
+  }
+}
+
+/* ── Reservations ── */
+async function loadReservations(){
+  renderSkeleton(document.getElementById('resBody'), document.getElementById('resCards'), 7, 3);
+  document.getElementById('resEmpty').style.display = 'none';
+  if (!sb) { renderReservations([], 0); return; }
+  const date = resDate.value;
+  const filter = document.getElementById('resStatusFilter').value;
+  let q = sb.from('reservations').select('*').eq('date', date).order('time_slot', { ascending:true });
+  if (filter === ''){
+    q = q.neq('status','cancelled');
+  } else if (filter !== '__all__'){
+    q = q.eq('status', filter);
+  }
+  const [{ data, error }, catBlocked] = await Promise.all([
+    q,
+    loadCateringBlockedFor(date)
+  ]);
+  if (error){ console.error(error); renderReservations([], catBlocked); return; }
+  renderReservations(data || [], catBlocked);
+}
+
+function renderReservations(rows, cateringBlocked){
+  const tbody = document.getElementById('resBody');
+  const cards = document.getElementById('resCards');
+  const empty = document.getElementById('resEmpty');
+  tbody.innerHTML = ''; cards.innerHTML = '';
+
+  // Stats
+  const nonCancelled = rows.filter(r => r.status !== 'cancelled');
+  const reserved = nonCancelled.reduce((s,r) => s + (r.party_size || 0), 0);
+  const catering = cateringBlocked || 0;
+  const available = Math.max(0, TOTAL_CAPACITY - reserved - catering);
+  document.getElementById('statSeatsAvail').textContent = `${available}/${TOTAL_CAPACITY}`;
+  document.getElementById('statSeatsBreakdown').textContent = `${reserved} reserved · ${catering} private events`;
+  document.getElementById('statResCount').textContent = nonCancelled.length;
+  document.getElementById('statResCovers').textContent = reserved;
+  document.getElementById('statResMax').textContent = nonCancelled.length ? Math.max(...nonCancelled.map(r => r.party_size || 0)) : '—';
+
+  if (rows.length === 0){ empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  rows.forEach(r => {
+    const dateLabel = fmtDate(r.date) || r.date || '';
+    const confirmMsg = `Delete this reservation for ${r.name} on ${dateLabel}?\n\nThis cannot be undone.`;
+
+    // Desktop row
+    const tr = document.createElement('tr');
+    tr.dataset.rowId = r.id;
+    tr.innerHTML = `
+      <td><strong>${escapeHTML(fmtTime((r.time_slot || '').slice(0,5)))}</strong></td>
+      <td>${escapeHTML(r.party_size)}</td>
+      <td>${escapeHTML(r.name)}</td>
+      <td class="dim">${escapeHTML(r.phone)}</td>
+      <td class="dim">${escapeHTML(r.email || '')}</td>
+      <td class="notes">${escapeHTML(r.special_requests || '')}</td>
+      <td class="status-cell"></td>`;
+    const sel = buildStatusSelect(r.status, RES_STATUS, val => updateReservation(r.id, val));
+    const del = buildDeleteBtn(confirmMsg, () => deleteReservation(r.id));
+    tr.querySelector('.status-cell').append(sel, del);
+    tbody.appendChild(tr);
+
+    // Mobile card
+    const card = document.createElement('div');
+    card.className = 'm-card';
+    card.dataset.rowId = r.id;
+    card.innerHTML = `
+      <div class="m-card-head">
+        <strong>${escapeHTML(fmtTime((r.time_slot || '').slice(0,5)))} · ${escapeHTML(r.name)}</strong>
+        <span class="status-pill ${statusClass(r.status)}">${escapeHTML(r.status)}</span>
+      </div>
+      <dl>
+        <dt>Party</dt><dd>${escapeHTML(r.party_size)}</dd>
+        <dt>Phone</dt><dd>${escapeHTML(r.phone)}</dd>
+        <dt>Email</dt><dd>${escapeHTML(r.email || '—')}</dd>
+      </dl>
+      ${r.special_requests ? `<div class="notes">${escapeHTML(r.special_requests)}</div>` : ''}
+      <div class="status-cell"></div>`;
+    const mSel = buildStatusSelect(r.status, RES_STATUS, val => updateReservation(r.id, val));
+    const mDel = buildDeleteBtn(confirmMsg, () => deleteReservation(r.id));
+    card.querySelector('.status-cell').append(mSel, mDel);
+    cards.appendChild(card);
+  });
+  applyPulse(tbody); applyPulse(cards);
+}
+
+async function updateReservation(id, status){
+  if (!sb) return;
+  const { error } = await sb.from('reservations').update({ status }).eq('id', id);
+  if (error){ alert('Update failed: ' + error.message); return; }
+  // Soft refresh stats
+  loadReservations();
+}
+
+async function deleteReservation(id){
+  if (!sb) return;
+  const { error } = await sb.from('reservations').delete().eq('id', id);
+  if (error){
+    console.error('[admin] reservation delete failed:', error);
+    alert('Delete failed: ' + error.message);
+    return;
+  }
+  // Optimistic UI: drop the matching row/card immediately, then reload for stats.
+  document.querySelectorAll(`[data-row-id="${id}"]`).forEach(el => el.remove());
+  loadReservations();
+}
+
+/* ── Catering ── */
+async function loadCatering(){
+  renderSkeleton(document.getElementById('cateringBody'), document.getElementById('cateringCards'), 9, 3);
+  document.getElementById('cateringEmpty').style.display = 'none';
+  if (!sb) { renderCatering([]); return; }
+  const filter = document.getElementById('cateringStatusFilter').value;
+  let q = sb.from('catering_inquiries').select('*').order('created_at', { ascending:false });
+  if (filter) q = q.eq('status', filter);
+  const { data, error } = await q;
+  if (error){ console.error(error); renderCatering([]); return; }
+  let rows = data || [];
+  const term = document.getElementById('cateringSearch').value.trim().toLowerCase();
+  if (term){
+    rows = rows.filter(r =>
+      (r.name||'').toLowerCase().includes(term) ||
+      (r.email||'').toLowerCase().includes(term)
+    );
+  }
+  renderCatering(rows);
+}
+
+function renderCatering(rows){
+  const tbody = document.getElementById('cateringBody');
+  const cards = document.getElementById('cateringCards');
+  const empty = document.getElementById('cateringEmpty');
+  tbody.innerHTML = ''; cards.innerHTML = '';
+
+  document.getElementById('statInqTotal').textContent = rows.length;
+  document.getElementById('statInqOpen').textContent = rows.filter(r => r.status === 'new' || r.status === 'contacted').length;
+  document.getElementById('statInqConfirmed').textContent = rows.filter(r => r.status === 'confirmed').length;
+
+  if (rows.length === 0){ empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  rows.forEach(r => {
+    const tier = TIER_LABEL[r.package_tier] || (r.package_tier || '—');
+    const evDateLabel = fmtDate(r.event_date) || 'date TBD';
+    const confirmMsg = `Delete this private event inquiry from ${r.name} (${evDateLabel})?\n\nThis cannot be undone.`;
+
+    const tr = document.createElement('tr');
+    tr.dataset.rowId = r.id;
+    tr.innerHTML = `
+      <td class="dim">${escapeHTML(fmtDateTime(r.created_at))}</td>
+      <td><strong>${escapeHTML(r.name)}</strong></td>
+      <td class="dim">${escapeHTML(r.email || '')}</td>
+      <td class="dim">${escapeHTML(r.phone || '')}</td>
+      <td>${escapeHTML(fmtDate(r.event_date))}</td>
+      <td>${escapeHTML(r.guest_count || '—')}</td>
+      <td>${escapeHTML(tier)}</td>
+      <td class="notes">${escapeHTML(r.message || '')}</td>
+      <td class="status-cell"></td>`;
+    const sel = buildStatusSelect(r.status, INQ_STATUS, val => updateInquiry(r, val));
+    const del = buildDeleteBtn(confirmMsg, () => deleteInquiry(r.id));
+    tr.querySelector('.status-cell').append(sel, del);
+    tbody.appendChild(tr);
+
+    const card = document.createElement('div');
+    card.className = 'm-card';
+    card.dataset.rowId = r.id;
+    card.innerHTML = `
+      <div class="m-card-head">
+        <strong>${escapeHTML(r.name)}</strong>
+        <span class="status-pill ${statusClass(r.status)}">${escapeHTML(r.status)}</span>
+      </div>
+      <dl>
+        <dt>Submitted</dt><dd>${escapeHTML(fmtDateTime(r.created_at))}</dd>
+        <dt>Email</dt><dd>${escapeHTML(r.email || '—')}</dd>
+        <dt>Phone</dt><dd>${escapeHTML(r.phone || '—')}</dd>
+        <dt>Event</dt><dd>${escapeHTML(fmtDate(r.event_date) || '—')} · ${escapeHTML(r.guest_count || '—')} guests</dd>
+        <dt>Tier</dt><dd>${escapeHTML(tier)}</dd>
+      </dl>
+      ${r.message ? `<div class="notes">${escapeHTML(r.message)}</div>` : ''}
+      <div class="status-cell"></div>`;
+    const mSel = buildStatusSelect(r.status, INQ_STATUS, val => updateInquiry(r, val));
+    const mDel = buildDeleteBtn(confirmMsg, () => deleteInquiry(r.id));
+    card.querySelector('.status-cell').append(mSel, mDel);
+    cards.appendChild(card);
+  });
+  applyPulse(tbody); applyPulse(cards);
+}
+
+async function updateInquiry(row, status){
+  if (!sb) return;
+  const update = { status };
+
+  // When moving to 'confirmed', make sure we have event_date + guest_count so the
+  // reservation system can correctly subtract seats from that date's capacity.
+  if (status === 'confirmed'){
+    let evDate = row.event_date;
+    let guests = row.guest_count;
+    if (!evDate){
+      const ans = window.prompt(
+        `Confirming "${row.name}" — what's the event date? (YYYY-MM-DD)`,
+        ''
+      );
+      if (ans === null) { loadCatering(); return; } // staff cancelled — revert select
+      const trimmed = (ans || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+        alert('Need a date in YYYY-MM-DD format. Status not changed.');
+        loadCatering();
+        return;
+      }
+      evDate = trimmed;
+      update.event_date = evDate;
+    }
+    if (!guests){
+      const ans = window.prompt(
+        `Guest count for "${row.name}" on ${evDate}?`,
+        ''
+      );
+      if (ans === null) { loadCatering(); return; }
+      const n = parseInt(ans, 10);
+      if (!(n >= 1 && n <= 200)) {
+        alert('Need a guest count between 1 and 200. Status not changed.');
+        loadCatering();
+        return;
+      }
+      guests = n;
+      update.guest_count = guests;
+    }
+    // Explicit seats_blocked write — covers schemas where the trigger isn't deployed yet.
+    update.seats_blocked = guests;
+  }
+
+  const { error } = await sb.from('catering_inquiries').update(update).eq('id', row.id);
+  if (error){ alert('Update failed: ' + error.message); return; }
+  loadCatering();
+  // If the inquiry's date matches the reservations view's date, refresh the seats card too.
+  if (update.event_date === resDate.value || row.event_date === resDate.value){
+    loadReservations();
+  }
+}
+
+async function deleteInquiry(id){
+  if (!sb) return;
+  const { error } = await sb.from('catering_inquiries').delete().eq('id', id);
+  if (error){
+    console.error('[admin] catering delete failed:', error);
+    alert('Delete failed: ' + error.message);
+    return;
+  }
+  document.querySelectorAll(`[data-row-id="${id}"]`).forEach(el => el.remove());
+  loadCatering();
+  // A deleted confirmed event frees up that date's capacity in the reservations view.
+  loadReservations();
+}
+
+/* ════════════════════════════════════════════════
+   REALTIME · CHIME · BROWSER NOTIFICATIONS · BADGES
+════════════════════════════════════════════════ */
+
+/* Build a tiny two-tone chime as an inline base64 WAV (8kHz, 8-bit, mono ≈0.22s).
+   Keeping it inline means staff never see a network 404 for a missing audio file. */
+function makeChimeDataURL(){
+  const sampleRate = 8000;
+  const duration   = 0.22;
+  const samples    = Math.floor(sampleRate * duration);
+  const buf  = new ArrayBuffer(44 + samples);
+  const view = new DataView(buf);
+  const w = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+  w(0, 'RIFF');
+  view.setUint32(4, 36 + samples, true);
+  w(8, 'WAVE'); w(12, 'fmt ');
+  view.setUint32(16, 16, true);     // fmt chunk size
+  view.setUint16(20, 1, true);      // PCM
+  view.setUint16(22, 1, true);      // mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate, true);
+  view.setUint16(32, 1, true);      // block align
+  view.setUint16(34, 8, true);      // bits per sample
+  w(36, 'data');
+  view.setUint32(40, samples, true);
+  for (let i = 0; i < samples; i++){
+    const t   = i / sampleRate;
+    const f   = i < samples * 0.45 ? 880 : 1175; // A5 → D6
+    const env = Math.exp(-3.5 * t);
+    const s8  = 128 + Math.round(72 * env * Math.sin(2 * Math.PI * f * t));
+    view.setUint8(44 + i, Math.max(0, Math.min(255, s8)));
+  }
+  let str = '';
+  const bytes = new Uint8Array(buf);
+  for (let i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+  return 'data:audio/wav;base64,' + btoa(str);
+}
+const CHIME_URL = makeChimeDataURL();
+const chimeEl = new Audio(CHIME_URL);
+chimeEl.volume = 0.55;
+chimeEl.preload = 'auto';
+function playChime(){
+  try { chimeEl.currentTime = 0; chimeEl.play().catch(() => {}); } catch {}
+}
+
+/* Browser notification permission — asked once per session after login. */
+async function ensureNotifyPermission(){
+  if (notifyAsked) return;
+  notifyAsked = true;
+  if (!('Notification' in window)) return;
+  if (Notification.permission === 'default'){
+    try { await Notification.requestPermission(); } catch {}
+  }
+}
+function pushNotify(title, body){
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  // Only fire when the admin tab is not in focus.
+  if (document.visibilityState === 'visible' && document.hasFocus()) return;
+  try {
+    const n = new Notification(title, {
+      body,
+      icon: 'public/images/GrubLogo.jpg',
+      badge: 'public/images/GrubLogo.jpg',
+      tag: 'rg-admin',
+      renotify: true
+    });
+    n.onclick = () => { window.focus(); n.close(); };
+  } catch {}
+}
+
+/* Document title reflects total unviewed across both tabs. */
+function refreshTitle(){
+  const total = unviewedRes + unviewedInq;
+  document.title = total > 0
+    ? `🔔 (${total}) Rockland Grub Admin`
+    : DEFAULT_TITLE;
+}
+function refreshBadges(){
+  badgeRes.textContent = unviewedRes;
+  badgeRes.classList.toggle('show', unviewedRes > 0);
+  badgeInq.textContent = unviewedInq;
+  badgeInq.classList.toggle('show', unviewedInq > 0);
+  refreshTitle();
+}
+
+function setLiveStatus(on, label){
+  liveStatus.classList.toggle('on', !!on);
+  liveLabel.textContent = label;
+}
+
+/* Format helpers used in notification bodies */
+function notifyDate(iso){
+  if (!iso) return '';
+  const d = new Date(iso + 'T12:00');
+  return d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+}
+
+/* Apply the pulse-new highlight to rows whose IDs are in justArrived.
+   Called after every re-render of either table. */
+function applyPulse(container){
+  if (!container || justArrived.size === 0) return;
+  container.querySelectorAll('[data-row-id]').forEach(el => {
+    if (justArrived.has(el.dataset.rowId)){
+      // restart animation each render so a re-render mid-pulse doesn't kill it
+      el.classList.remove('pulse-new');
+      void el.offsetWidth;
+      el.classList.add('pulse-new');
+    }
+  });
+}
+
+/* Realtime subscriptions */
+function setupRealtime(){
+  if (!sb || realtimeBound) return;
+  realtimeBound = true;
+  setLiveStatus(false, 'Connecting…');
+
+  resChannel = sb.channel('admin-reservations')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'reservations' }, payload => {
+      handleNewReservation(payload.new);
+    })
+    .subscribe(status => {
+      if (status === 'SUBSCRIBED') setLiveStatus(true, 'Live');
+    });
+
+  inqChannel = sb.channel('admin-catering')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'catering_inquiries' }, payload => {
+      handleNewInquiry(payload.new);
+    })
+    .subscribe();
+}
+function teardownRealtime(){
+  if (!sb) return;
+  if (resChannel){ sb.removeChannel(resChannel); resChannel = null; }
+  if (inqChannel){ sb.removeChannel(inqChannel); inqChannel = null; }
+  realtimeBound = false;
+  setLiveStatus(false, 'Offline');
+  unviewedRes = unviewedInq = 0;
+  refreshBadges();
+}
+
+/* INSERT handlers — increment badges, pulse the row, chime, optionally push. */
+function handleNewReservation(row){
+  if (!row || !row.id) return;
+  justArrived.add(row.id);
+  setTimeout(() => justArrived.delete(row.id), 6000);
+
+  // Only count toward "unviewed" if the user isn't actively looking at this tab.
+  const looking = activeTab === 'reservations' && document.visibilityState === 'visible' && document.hasFocus();
+  if (!looking) unviewedRes += 1;
+
+  playChime();
+  refreshBadges();
+
+  const time = fmtTime((row.time_slot || '').slice(0,5));
+  const dateLabel = notifyDate(row.date);
+  pushNotify(
+    `New reservation · ${row.party_size} guest${row.party_size === 1 ? '' : 's'}`,
+    `${row.name} · ${time} on ${dateLabel}`
+  );
+
+  // Refresh the reservations view if the new row is for the displayed date.
+  if (row.date === resDate.value) loadReservations();
+}
+
+function handleNewInquiry(row){
+  if (!row || !row.id) return;
+  justArrived.add(row.id);
+  setTimeout(() => justArrived.delete(row.id), 6000);
+
+  const looking = activeTab === 'catering' && document.visibilityState === 'visible' && document.hasFocus();
+  if (!looking) unviewedInq += 1;
+
+  playChime();
+  refreshBadges();
+
+  const evDate = row.event_date ? notifyDate(row.event_date) : 'date TBD';
+  const guests = row.guest_count ? `${row.guest_count} guests` : 'guest count TBD';
+  pushNotify(
+    `New private event inquiry · ${row.name}`,
+    `${evDate} · ${guests}`
+  );
+
+  if (activeTab === 'catering') loadCatering();
+}
+
+/* Initialise badge state */
+refreshBadges();
+
+/* ════════════════════════════════════════════════
+   BELL TEST · PWA FIRST-LOGIN NOTE · CAPACITY BOOT
+════════════════════════════════════════════════ */
+
+document.getElementById('bellBtn').addEventListener('click', async () => {
+  await ensureNotifyPermission();
+  playChime();
+  if (!('Notification' in window)){
+    alert('Browser notifications aren’t supported in this environment.');
+    return;
+  }
+  if (Notification.permission === 'denied'){
+    alert('Notifications are blocked. Re-enable them in your browser site settings, then try again.');
+    return;
+  }
+  if (Notification.permission !== 'granted'){
+    alert('Tap "Allow" on the notification prompt, then click the bell again to test.');
+    return;
+  }
+  try {
+    const n = new Notification('🔔 Test notification', {
+      body: 'You\'re all set — new bookings will alert here.',
+      icon: 'public/images/GrubLogo.jpg',
+      badge: 'public/images/GrubLogo.jpg',
+      tag: 'rg-admin-test'
+    });
+    n.onclick = () => { window.focus(); n.close(); };
+  } catch (e) { console.error('Test notification failed', e); }
+});
+
+/* First-login PWA note — show once per browser via localStorage. */
+const PWA_NOTE_KEY = 'rg_admin_pwa_note_dismissed';
+function maybeShowPwaNote(){
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(PWA_NOTE_KEY) === '1'; } catch {}
+  if (!dismissed) document.getElementById('pwaNote').classList.add('show');
+}
+document.getElementById('pwaDismiss').addEventListener('click', () => {
+  try { localStorage.setItem(PWA_NOTE_KEY, '1'); } catch {}
+  document.getElementById('pwaNote').classList.remove('show');
+});
+
+// Demo mode (no Supabase) — still show the note so Jordan sees it during local preview.
+if (!sb) maybeShowPwaNote();
+</script>
+</body>
+</html>

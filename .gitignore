@@ -1,0 +1,60 @@
+
+# AI development tools and local configurations
+.agents/
+.claude/
+skills-lock.json
+
+# Backups and superseded files
+*.bak*
+*.backup
+*.old
+*.tmp
+/menu_updatedpool.html
+
+# Original reference materials
+/reference/
+/public/images/jazzedmenu.txt
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+
+# Database exports
+*.dump
+*.sqlite
+*.sqlite3
+
+# Dependencies and generated files
+node_modules/
+dist/
+build/
+.cache/
+.next/
+.vercel/
+.supabase/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Compressed archives
+*.zip
+*.rar
+*.7z

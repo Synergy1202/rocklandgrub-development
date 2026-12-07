@@ -1,0 +1,46 @@
+# Rockland Grub — Apache config for Hostinger shared hosting.
+# Clean URLs: /menu  →  serves menu.html  (URL stays /menu)
+# Old links:  /menu.html  →  301 redirects to /menu  (one canonical URL per page)
+# Friendly aliases: /dinein, /reserve, /events, etc. invisibly map to the real page.
+
+RewriteEngine On
+RewriteBase /
+
+# ─── 1. Trailing-slash strip (except for real directories) ───
+# /menu/  →  /menu     (301, so search engines update)
+# / and any existing directory are left alone.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# ─── 2. Strip .html — consolidate SEO to the clean URL ───
+# /menu.html  →  /menu                            (301)
+# /menu.html?utm=foo  →  /menu?utm=foo            (query string preserved)
+# Uses THE_REQUEST so this fires on real browser requests, not internal rewrites
+# (otherwise rule 5 below would loop).
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html(\?[^\s]*)?\s
+RewriteRule ^ /%1 [R=301,L]
+
+# ─── 3. Friendly aliases (invisible internal rewrites) ───
+# These don't 301 — the URL in the address bar stays as-typed.
+# Only the patterns that DON'T match a real .html filename are listed here;
+# the catch-all in rule 5 handles /menu, /catering, /reservations, etc.
+RewriteRule ^(dinein|dine-in)/?$       menu.html         [L]
+RewriteRule ^(take-home|trays)/?$      takehome.html     [L]
+RewriteRule ^events/?$                 catering.html     [L]
+RewriteRule ^(reserve|book)/?$         reservations.html [L]
+RewriteRule ^photos/?$                 gallery.html      [L]
+
+# ─── 4. Block direct .html access for static assets (none currently, but defensive) ───
+# (No rule needed — assets live under public/, never get .html appended.)
+
+# ─── 5. Clean URL → .html (catch-all internal rewrite) ───
+# /menu  →  serves menu.html  (URL bar still shows /menu)
+# Conditions ensure we DON'T rewrite if the URL is already a real file or directory,
+# so static assets (images, PDFs, CSS) are untouched.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# ─── 6. On-brand 404 ───
+ErrorDocument 404 /404.html
