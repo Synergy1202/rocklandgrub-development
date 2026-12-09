@@ -101,20 +101,29 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 .btn-outline{background:transparent;color:var(--accent)}
 .btn-outline:hover{background:var(--accent);color:#fff}
 
-/* ===== CHEF INTRO (split layout) ===== */
-.chef-intro{background-color:#2C2C2C;color:#fff;padding:3rem 1.5rem;display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;justify-items:center}
-@media(min-width:769px){.chef-intro{grid-template-columns:1fr 1fr;gap:3.5rem;padding:4rem 2rem;justify-items:stretch;max-width:1200px;margin:0 auto}}
-.chef-intro-img-wrap{display:flex;justify-content:center;align-items:center}
-.chef-intro-img{width:100%;max-width:480px;height:auto;display:block;border-radius:var(--radius);box-shadow:0 8px 30px rgba(0,0,0,.45)}
-.chef-intro-text{display:flex;flex-direction:column;gap:1.1rem;max-width:560px}
-@media(min-width:769px){.chef-intro-text{justify-self:start}}
-.chef-intro-text h1{color:#fff;font-family:'Playfair Display',serif;font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:1px;text-transform:uppercase;margin:0}
-.chef-intro-tagline{color:#fff;opacity:.9;font-style:italic;font-size:1.02rem;letter-spacing:.3px;margin:0}
-.chef-intro-socials{display:inline-flex;gap:.85rem}
-.chef-intro-socials a{width:46px;height:46px;border-radius:50%;background-color:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;color:#fff;transition:background-color .25s,transform .25s}
-.chef-intro-socials a:hover{background-color:var(--accent);transform:translateY(-3px)}
-.chef-intro-quote{background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:1.2rem 1.4rem;font-style:italic;color:#fff;line-height:1.7;font-size:1rem;margin:.25rem 0 0}
-.chef-intro-quote i.fa-quote-left{color:var(--accent-light);margin-right:.5rem;font-size:1rem;opacity:.9}
+/* ===== CHEF INTRO — editorial split hero ===== */
+.chef-intro{background:var(--bg-alt);padding:clamp(2.5rem,6vw,5.5rem) 1.25rem;border-bottom:1px solid var(--accent-border)}
+.chef-intro-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.chef-intro-img-wrap{position:relative;max-width:510px;width:100%;justify-self:center}
+.chef-intro-img-wrap::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);border-radius:var(--radius);z-index:0;pointer-events:none}
+.chef-intro-img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;display:block;border-radius:var(--radius);box-shadow:0 12px 32px rgba(44,44,44,.16)}
+.chef-intro-text{display:flex;flex-direction:column;align-items:flex-start;gap:1.15rem;max-width:560px}
+.chef-intro-kicker,.section-kicker{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep)}
+.chef-intro-text h1{color:var(--text);font-family:'Playfair Display',serif;font-size:clamp(2.7rem,5.5vw,5rem);line-height:1.02;letter-spacing:-.035em;margin:0}
+.chef-intro-text h1 span{display:block;color:var(--accent-deep);font-style:italic;font-weight:400}
+.chef-intro-tagline{color:var(--text-secondary);font-size:1.08rem;letter-spacing:.01em;margin:0}
+.chef-intro-socials{display:inline-flex;gap:.65rem}
+.chef-intro-socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--accent-border);background:var(--card-bg);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;color:var(--accent-deep);transition:background-color .25s,transform .25s,color .25s}
+.chef-intro-socials a:hover{background:var(--accent-deep);color:#fff;transform:translateY(-3px)}
+.chef-intro-quote{max-width:510px;border-left:3px solid var(--accent);padding:.8rem 0 .8rem 1.1rem;font-family:'Playfair Display',serif;font-style:italic;color:var(--text);line-height:1.65;font-size:1.12rem;margin:.25rem 0 0}
+.chef-intro-quote i.fa-quote-left{color:var(--accent-deep);margin-right:.5rem;font-size:.9rem}
+@media(max-width:768px){
+  .chef-intro-inner{grid-template-columns:1fr;gap:2.25rem}
+  .chef-intro-img-wrap{max-width:420px}
+  .chef-intro-img-wrap::after{inset:10px -9px -10px 9px}
+  .chef-intro-text{max-width:620px;margin:0 auto}
+  .chef-intro-text h1{font-size:clamp(2.65rem,12vw,4rem)}
+}
 
 /* ===== SECTIONS ===== */
 .section{padding:4.5rem 1.25rem}
@@ -237,26 +246,30 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   </div>
 </header>
 
-<section class="chef-intro" aria-label="Chef Waree introduction">
-  <div class="chef-intro-img-wrap">
-    <img class="chef-intro-img" src="public/images/Chef_Waree.jpg" alt="Chef Waree, owner of Rockland Grub, in the kitchen">
-  </div>
-  <div class="chef-intro-text">
-    <h1>Chef Waree</h1>
-    <p class="chef-intro-tagline">Follow Waree's kitchen adventures</p>
-    <div class="chef-intro-socials">
-      <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-      <a href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+<section class="chef-intro" aria-label="Meet Chef Waree">
+  <div class="chef-intro-inner">
+    <div class="chef-intro-img-wrap">
+      <img class="chef-intro-img" src="public/images/Chef_Waree.jpg" alt="Chef Waree, owner of Rockland Grub, in the kitchen">
     </div>
-    <blockquote class="chef-intro-quote">
-      <i class="fas fa-quote-left" aria-hidden="true"></i>
-      My dream of owning a restaurant ignited at age 8, elbow-deep in my parents' kitchen… Please come and Get Your&nbsp;Grub&nbsp;On!
-    </blockquote>
+    <div class="chef-intro-text">
+      <p class="chef-intro-kicker">The heart behind the flavour · Southern Thai roots</p>
+      <h1>Meet <span>Chef Waree.</span></h1>
+      <p class="chef-intro-tagline">One family kitchen. One big dream. A whole lot of Grub.</p>
+      <div class="chef-intro-socials">
+        <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+      </div>
+      <blockquote class="chef-intro-quote">
+        <i class="fas fa-quote-left" aria-hidden="true"></i>
+        My dream of owning a restaurant ignited at age 8, elbow-deep in my parents' kitchen… Please come and Get Your&nbsp;Grub&nbsp;On!
+      </blockquote>
+    </div>
   </div>
 </section>
 
 <section class="section reveal">
   <div class="section-inner">
+    <p class="section-kicker" style="text-align:center">The journey</p>
     <h2>A Dream Cooked to Life</h2>
     <p class="lead">From a tiny café in Southern Thailand to a chef's line in West Nyack — Waree's path to her own kitchen.</p>
 
