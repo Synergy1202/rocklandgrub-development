@@ -191,6 +191,37 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 .footer-credit{margin-top:.55rem !important;font-size:.8rem;font-weight:500;opacity:1}
 .ali-credit{color:#ff4fa3;text-shadow:0 0 8px rgba(255,79,163,.5),0 0 16px rgba(255,79,163,.25);text-decoration:none;letter-spacing:.3px;transition:text-shadow .25s ease}
 .ali-credit:hover{text-shadow:0 0 16px rgba(255,79,163,.6),0 0 32px rgba(255,79,163,.3);text-decoration:underline}
+
+/* ===== EDITORIAL GALLERY REFRESH ===== */
+.hero{height:clamp(390px,54vw,570px);min-height:390px;background-image:url('public/images/gallery_pics/IMG_0030.jpg');background-position:center 48%}
+.hero::after{background:linear-gradient(90deg,rgba(25,20,14,.78),rgba(25,20,14,.22) 75%),linear-gradient(0deg,rgba(25,20,14,.35),transparent 55%)}
+.hero-content{max-width:1200px;text-align:left;width:100%;padding:3rem 2rem}
+.hero-kicker{display:inline-flex;align-items:center;gap:.65rem;color:#F5EDE0;text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;font-weight:700;margin-bottom:1.2rem}
+.hero-kicker::before{content:'';width:34px;height:1px;background:#e4be8a}
+.hero h1{text-transform:none;letter-spacing:-.035em;font-size:clamp(3.2rem,8vw,6.4rem);line-height:.98;max-width:760px}
+.hero p{font-size:1.1rem;max-width:520px;line-height:1.7;margin-top:1.2rem}
+.gallery-wrap{max-width:1320px;margin:0 auto;padding:5rem 1.5rem 6rem}
+.gallery-intro{display:grid;grid-template-columns:1fr minmax(240px,440px);gap:2rem;align-items:end;margin-bottom:2rem}
+.gallery-kicker{color:#8B6914;font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.65rem}
+.gallery-heading{text-align:left;font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;margin:0}
+.gallery-subhead{text-align:left;margin:0;color:var(--text-secondary);font-size:1rem;line-height:1.8;max-width:420px}
+.gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0 1.4rem;padding-bottom:1.1rem;border-bottom:1px solid var(--accent-border)}
+.gallery-filters{display:flex;gap:.55rem;flex-wrap:wrap}
+.gallery-filter{border:1px solid var(--accent-border);background:transparent;color:var(--text-secondary);padding:.58rem 1rem;border-radius:99px;font:700 .82rem 'Lato',sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.gallery-filter:hover,.gallery-filter[aria-pressed="true"]{background:#2c2c2c;color:#fff;border-color:#2c2c2c}
+.gallery-count{color:var(--text-secondary);font-size:.82rem}
+.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.gallery figure{border:0;border-radius:8px;box-shadow:none;background:transparent;aspect-ratio:4/3;min-width:0}
+.gallery figure:nth-child(8n+2),.gallery figure:nth-child(8n+7){grid-row:span 2;aspect-ratio:auto}
+.gallery img{height:100%;min-height:220px;object-fit:cover;filter:saturate(.92);transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s}
+.gallery figure:hover img{transform:scale(1.055);filter:saturate(1.08)}
+.gallery figcaption{opacity:1;padding:2.4rem 1rem .9rem;font-size:.86rem;letter-spacing:.02em;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);pointer-events:none}
+.gallery figure[hidden]{display:none}
+#lightbox{padding:4rem 1rem}
+#lightbox img{max-width:min(1100px,92vw);max-height:84vh;object-fit:contain}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery figure:nth-child(8n+2),.gallery figure:nth-child(8n+7){grid-row:auto;aspect-ratio:4/3}}
+@media(max-width:640px){.hero{height:430px;min-height:430px}.hero-content{padding:2rem 1.25rem}.hero h1{font-size:clamp(3rem,15vw,4.5rem)}.gallery-wrap{padding:3.5rem 1rem 4rem}.gallery-intro{grid-template-columns:1fr;gap:.8rem}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.gallery img{min-height:145px}.gallery figure{aspect-ratio:1/1}.gallery-tools{align-items:flex-start}.gallery-count{width:100%}}
+
 </style>
 </head>
 <body>
@@ -225,14 +256,25 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 <section class="hero">
   <div class="hero-content">
-    <h1>Gallery</h1>
-    <p>A glimpse inside Chef Waree's kitchen — dishes, ambiance, and everything in between.</p>
+    <span class="hero-kicker">A little taste of Rockland Grub</span>
+    <h1>Good food.<br>Good people.<br>Good times.</h1>
+    <p>Step inside Chef Waree's world — from the dishes coming out of the wok to the spaces where memories are made.</p>
   </div>
 </section>
 
 <main class="gallery-wrap">
-  <h2 class="gallery-heading">From the Kitchen</h2>
-  <p class="gallery-subhead">Tap any photo to enlarge.</p>
+  <div class="gallery-intro">
+    <div><p class="gallery-kicker">The Grub collection · In pictures</p><h2 class="gallery-heading">A closer look at the good stuff.</h2></div>
+    <p class="gallery-subhead">A few snapshots of what makes this place feel like Grub. Pick a collection, then open any photo for the full view.</p>
+  </div>
+  <div class="gallery-tools">
+    <div class="gallery-filters" role="group" aria-label="Filter gallery photos">
+      <button class="gallery-filter" type="button" data-filter="all" aria-pressed="true">Everything</button>
+      <button class="gallery-filter" type="button" data-filter="food" aria-pressed="false">From the kitchen</button>
+      <button class="gallery-filter" type="button" data-filter="space" aria-pressed="false">The spaces</button>
+    </div>
+    <span class="gallery-count" id="galleryCount" aria-live="polite">All photos</span>
+  </div>
   <div class="gallery" id="gallery"></div>
 </main>
 
@@ -325,19 +367,34 @@ const pics = [
 }));
 
 const gallery = document.getElementById('gallery');
-[...featured, ...pics].forEach(item => {
+[...featured.map(item => ({...item, category:'space'})), ...pics.map(item => ({...item, category:'food'}))].forEach(item => {
   const fig = document.createElement('figure');
   const img = document.createElement('img');
   img.src = item.src;
   img.alt = item.alt;
   img.loading = 'lazy';
   fig.appendChild(img);
+  fig.dataset.category = item.category;
   const cap = document.createElement('figcaption');
   cap.textContent = item.caption;
   fig.appendChild(cap);
   fig.addEventListener('click', () => openLightbox(img.src, img.alt));
   gallery.appendChild(fig);
 });
+
+const filterButtons = document.querySelectorAll('.gallery-filter');
+const galleryCount = document.getElementById('galleryCount');
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  const filter = button.dataset.filter;
+  let visible = 0;
+  gallery.querySelectorAll('figure').forEach(figure => {
+    const show = filter === 'all' || figure.dataset.category === filter;
+    figure.hidden = !show;
+    if (show) visible++;
+  });
+  filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  galleryCount.textContent = filter === 'all' ? visible + ' photos' : visible + (filter === 'food' ? ' food photos' : ' space photos');
+}));
 
 const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
 function openLightbox(src, alt){ lbImg.src=src; lbImg.alt=alt; lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); }
