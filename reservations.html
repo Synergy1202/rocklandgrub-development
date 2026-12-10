@@ -464,8 +464,9 @@ document.addEventListener('click', e => {
 let selectedDate = null;
 let selectedSlot = null;
 let selectedParty = null;
-let bookedToday = []; // [{time_slot, party_size}, ...] for selectedDate
-let cateringBlocked = 0; // sum(seats_blocked) for confirmed catering on selectedDate
+let bookedToday = []; // demo-only individual rows
+let liveSlotOccupancy = new Map(); // live RPC returns aggregate occupancy per slot
+let cateringBlocked = 0; // confirmed catering seats for selectedDate
 let availabilityMap = new Map(); // ISO date → { reserved, catering, status: 'open'|'limited'|'full'|'closed' }
 const FULL_DATE_THRESHOLD = 55;   // catering ≥ this on a date → block entire date
 const LIMITED_REMAINING = 20;     // dot indicator when remaining < this
@@ -527,23 +528,21 @@ async function loadAvailabilityMap(){
   const start = todayISO(0);
   const end   = todayISO(35); // include trailing days of week 5 for alignment safety
   try {
-    const [resReq, catReq] = await Promise.all([
-      sb.from('reservations').select('date, party_size').gte('date', start).lte('date', end).neq('status','cancelled'),
-      sb.from('public_catering_blocks').select('event_date, seats_blocked').gte('event_date', start).lte('event_date', end)
-    ]);
-    const acc = new Map();
-    (resReq.data || []).forEach(r => {
-      const e = acc.get(r.date) || { reserved:0, catering:0 };
-      e.reserved += r.party_size || 0;
-      acc.set(r.date, e);
+    const { data, error } = await sb.rpc('get_public_reservation_day_summary', {
+      p_start: start, p_end: end
     });
-    (catReq.data || []).forEach(r => {
-      const e = acc.get(r.event_date) || { reserved:0, catering:0 };
-      e.catering += r.seats_blocked || 0;
-      acc.set(r.event_date, e);
+    if (error) throw error;
+    const acc = new Map();
+    (data || []).forEach(r => {
+      acc.set(r.booking_date, {
+        reserved: Number(r.reserved_seats) || 0,
+        catering: Number(r.catering_seats) || 0
+      });
     });
     availabilityMap = acc;
-  } catch (e) { console.error('Could not load availability map', e); }
+  } catch (e) {
+    console.error('Could not load public availability summary', e);
+  }
 }
 
 // Public calendar shows only TWO states: 'open' (clickable) or 'unavailable' (closed,
@@ -692,10 +691,11 @@ dateInput.addEventListener('change', async () => {
 
 async function loadBookedForDate(iso){
   bookedToday = [];
+  liveSlotOccupancy = new Map();
   cateringBlocked = 0;
   if (DEMO_MODE){
     bookedToday = readDemoRows(DEMO_RESERVATIONS_KEY)
-      .filter(r => r.date === iso && r.status !== 'cancelled')
+      .filter(r => r.date === iso && !['cancelled','no-show'].includes(r.status))
       .map(r => ({ time_slot:r.time_slot, party_size:Number(r.party_size) || 0 }));
     cateringBlocked = readDemoRows(DEMO_CATERING_KEY)
       .filter(r => r.event_date === iso && r.status === 'confirmed')
@@ -704,19 +704,19 @@ async function loadBookedForDate(iso){
   }
   if (!sb) return;
   try {
-    const [resReq, catReq] = await Promise.all([
-      sb.from('reservations').select('time_slot, party_size').eq('date', iso).neq('status','cancelled'),
-      sb.from('public_catering_blocks').select('seats_blocked').eq('event_date', iso)
-    ]);
-    if (resReq.error) throw resReq.error;
-    bookedToday = resReq.data || [];
-    if (!catReq.error){
-      cateringBlocked = (catReq.data || [])
-        .reduce((s, r) => s + (r.seats_blocked || 0), 0);
-    }
+    const { data, error } = await sb.rpc('get_public_reservation_slot_availability', {
+      p_date: iso
+    });
+    if (error) throw error;
+    (data || []).forEach(r => {
+      const slot = String(r.slot_time).slice(0,5);
+      liveSlotOccupancy.set(slot, Number(r.occupied_seats) || 0);
+    });
+    const day = availabilityMap.get(iso);
+    cateringBlocked = day ? Number(day.catering) || 0 : 0;
   } catch (e) {
-    // Without Supabase wired, treat all slots as fully open.
-    console.error('Could not load reservations for', iso, e);
+    console.error('Could not load safe slot availability for', iso, e);
+    throw e;
   }
 }
 
@@ -732,14 +732,14 @@ function allSlots(){
   return out;
 }
 function occupiedAt(slot){
-  const window = cfg.dining_duration_minutes - cfg.slot_interval_minutes; // 60min for default 90
+  if (!DEMO_MODE && sb) return liveSlotOccupancy.get(slot) || 0;
+  const window = cfg.dining_duration_minutes - cfg.slot_interval_minutes;
   const tgt = timeToMinutes(slot);
   let occ = 0;
   bookedToday.forEach(r => {
     const s = timeToMinutes(typeof r.time_slot === 'string' ? r.time_slot.slice(0,5) : r.time_slot);
     if (tgt >= s && tgt <= s + window) occ += r.party_size;
   });
-  // Confirmed catering events block their guest_count from every slot on that date.
   return occ + cateringBlocked;
 }
 
@@ -885,22 +885,28 @@ async function attemptInsert(payload){
   lastPayload = payload;
 
   if (sb){
-    await loadBookedForDate(selectedDate);
-    const remaining = cfg.total_capacity - occupiedAt(selectedSlot);
-    if (remaining < selectedParty){
-      showError('Someone just booked the last seats at that time — please pick another slot.', false);
+    try {
+      const { error } = await sb.rpc('create_public_reservation', {
+        p_date: payload.date,
+        p_time_slot: payload.time_slot,
+        p_party_size: payload.party_size,
+        p_name: payload.name,
+        p_phone: payload.phone,
+        p_email: payload.email,
+        p_special_requests: payload.special_requests
+      });
+      if (error) throw error;
+    } catch (error) {
+      console.error('[reservations] secure booking RPC failed:', error.code || '', error.message || error);
+      const msg = /filled up|capacity|closed|valid|booking window|party size/i.test(error.message || '')
+        ? (error.message || 'That time is unavailable. Please choose another slot.')
+        : "Sorry — we couldn't save your reservation. Please try again or call us.";
+      showError(msg, true);
       submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
       submitBtn.disabled = false;
+      await loadBookedForDate(selectedDate).catch(() => {});
       renderSlots();
       updateSubmitState();
-      return;
-    }
-    const { error } = await sb.from('reservations').insert(payload);
-    if (error){
-      console.error('[reservations] insert FAILED:', error.code || '', error.message, error);
-      showError("Sorry — we couldn't save your reservation.", true);
-      submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
-      submitBtn.disabled = false;
       return;
     }
   } else if (DEMO_MODE){
