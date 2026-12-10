@@ -28,6 +28,13 @@ Key rules enforced by the detector:
 
 ## File Status Tracker
 
+### CC-27: Location page editorial refresh
+- [x] **location.html** — replaced the generic location hero and repeated photo-card layout with a bold editorial visit hero, quick-reference address/hours/parking strip, asymmetric dining-room photo composition, dark private-event showcase, and a directions/map finish.
+- [x] **Content and navigation** — retained the existing business address, phone, opening hours, map asset, event-space photos, private-events route, shared navigation/footer, mobile call bar, and structured Restaurant data. Updated page title and social descriptions for visit intent.
+- [x] **Responsive styling** — added dedicated tablet/mobile layouts; preserved the cream/gold palette, Playfair/Lato typography, dark section contrast, and reduced-motion support.
+- [ ] **Quality gate / browser smoke test** — run `npx impeccable detect location.html` and check desktop/mobile rendering, image loading, map directions, call links, and navigation in the preview. Do not merge or deploy to production before review.
+
+
 ### CC-26: "Catering" → "Private Events" display-text rename (site-wide)
 Brand rename of the customer-facing label only. **The `/catering` route, the `catering_inquiries` table, the `cateringForm` id, `form_source=catering`, all JS identifiers, storage keys, console prefixes, and asset filenames are byte-identical** — verified by KEEP-count baseline match + per-file backup diff (every changed line is display text only; zero identifier renames).
 - [x] **Backups** — `*.html.bak-rename` for all 12 edited files (not a git repo). **Do NOT upload `.bak-rename` to production** — local rollback only.
