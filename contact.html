@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Get in Touch – Rockland Grub | Contact, Reserve, Private Events</title>
-<meta name="description" content="Reach Rockland Grub in West Nyack — reserve a table, request a private event, call (845) 535-3580 or visit us at 719 West Nyack Rd. We respond fast on phone and Instagram.">
+<title>Contact Rockland Grub | Phone, Hours & Visit Information</title>
+<meta name="description" content="Contact Rockland Grub in West Nyack, NY. Online inquiry forms are temporarily paused while we update our systems. Find our phone number, hours and location.">
 <link rel="canonical" href="https://rocklandgrubs.com/contact">
 
 <meta property="og:title"       content="Get in Touch – Rockland Grub">
-<meta property="og:description" content="Reserve a table, request a private event, call, or visit us in West Nyack's Village Square.">
+<meta property="og:description" content="Online inquiries are temporarily paused while we update our systems. Find our phone number, opening hours and directions.">
 <meta property="og:image"       content="https://rocklandgrubs.com/public/images/outside_view.jpeg">
 <meta property="og:url"         content="https://rocklandgrubs.com/contact">
 <meta property="og:type"        content="website">
@@ -172,6 +172,19 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .55s,transform .55s}
 .reveal.active{opacity:1;transform:none}
+
+/* CONTACT — EDITORIAL UPDATE + PAUSED ONLINE INQUIRIES */
+.contact-intro{background:var(--bg);padding:clamp(3.5rem,7vw,6.5rem) max(5vw,1.25rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.contact-intro-copy{max-width:650px}.contact-kicker{display:inline-flex;align-items:center;gap:.7rem;color:var(--accent-deep);font-size:.72rem;letter-spacing:.18em;font-weight:700;text-transform:uppercase;margin-bottom:1.2rem}.contact-kicker:before{content:"";width:30px;height:1px;background:var(--accent)}
+.contact-intro h1{font-size:clamp(3rem,6.4vw,5.8rem);line-height:.98;letter-spacing:-.05em;margin-bottom:1.2rem}.contact-intro h1 em{display:block;color:var(--accent-deep);font-weight:400}.contact-intro-copy>p{max-width:530px;color:var(--text-secondary);font-size:1.08rem;line-height:1.8}
+.contact-intro-image{position:relative;padding:0 1.2rem 1.2rem 0}.contact-intro-image:after{content:"";position:absolute;z-index:0;inset:1.2rem 0 0 1.2rem;background:var(--bg-alt)}.contact-intro-image img{position:relative;z-index:1;width:100%;aspect-ratio:1.12/1;object-fit:cover}.contact-photo-note{position:absolute;z-index:2;left:-.8rem;bottom:0;background:var(--text);color:#fff;padding:.75rem 1rem;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase}
+.inquiry-pause{background:#302e2a;color:#fff;padding:1.6rem max(5vw,1.25rem);display:flex;align-items:center;gap:1.25rem}.inquiry-pause-icon{flex:0 0 48px;width:48px;height:48px;border:1px solid rgba(228,190,138,.45);border-radius:50%;display:grid;place-items:center;color:var(--accent-light);font-size:1.2rem}.inquiry-pause-copy{max-width:1000px}.inquiry-pause-copy strong{display:block;color:var(--accent-light);font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.2rem}.inquiry-pause-copy p{color:#f5ede0;line-height:1.65;font-size:.95rem}
+.contact-options{padding:clamp(3.5rem,6vw,5.5rem) 1.25rem}.contact-options-inner,.contact-info-inner{max-width:1160px;margin:0 auto}.contact-section-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}.contact-section-heading h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.035em;margin-top:.5rem}.contact-section-heading p{max-width:400px;color:var(--text-secondary);line-height:1.75}
+.contact-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}.contact-option{background:#fff;border:1px solid var(--border);padding:1.8rem;min-height:245px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow)}.contact-option-icon{width:48px;height:48px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-deep);display:grid;place-items:center;font-size:1.15rem;margin-bottom:1rem}.contact-option h3{font-size:1.4rem;margin-bottom:.45rem}.contact-option p{color:var(--text-secondary);line-height:1.7;font-size:.95rem;max-width:480px}.contact-option a{color:var(--accent-deep);font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:auto;padding-top:1rem}.contact-option .paused-label{margin-top:auto;padding-top:1rem;color:var(--text-secondary);font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.contact-option .paused-label i{color:var(--accent-deep);margin-right:.4rem}.contact-options-note{margin-top:1.2rem;color:var(--text-secondary);font-size:.88rem;line-height:1.65}
+.contact-info-section{background:var(--bg-alt);padding:clamp(3rem,5vw,4.5rem) 1.25rem}.contact-info-section .info-card{height:100%}.contact-info-section .info-grid{align-items:stretch}
+@media(max-width:820px){.contact-intro{grid-template-columns:1fr;gap:2.5rem}.contact-intro-copy{max-width:720px}.contact-intro-image{max-width:680px;margin-left:auto}.contact-section-heading{display:block}.contact-section-heading p{margin-top:1rem}}
+@media(max-width:600px){.contact-intro{padding-top:3rem;padding-bottom:3rem}.contact-intro h1{font-size:clamp(2.9rem,13vw,4.4rem)}.contact-intro-image{padding:0 .8rem .8rem 0}.contact-photo-note{left:0;font-size:.58rem}.inquiry-pause{align-items:flex-start;gap:.85rem;padding-top:1.25rem;padding-bottom:1.25rem}.inquiry-pause-icon{flex-basis:40px;width:40px;height:40px;font-size:1rem}.inquiry-pause-copy strong{font-size:1.05rem}.contact-options-grid{grid-template-columns:1fr}.contact-option{min-height:210px;padding:1.4rem}}
+
 </style>
 </head>
 <body>
@@ -200,104 +213,32 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   </div>
 </header>
 
-<section class="hero" aria-label="Contact hero">
-  <div class="hero-bg" role="img" aria-label="Rockland Grub's storefront in West Nyack's Village Square"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <h1>Get in Touch</h1>
-    <p class="hero-sub">The fastest way to reach us is by phone — but you've got options.</p>
-  </div>
+
+<section class="contact-intro">
+ <div class="contact-intro-copy"><span class="contact-kicker">LET'S KEEP IN TOUCH · WEST NYACK</span><h1>Good conversations <em>start here.</em></h1><p>Whether you're planning a visit, checking opening hours or simply want to say hello, here's how to reach the Rockland Grub team.</p></div>
+ <div class="contact-intro-image"><img src="public/images/contact_hero.jpg" alt="Inside Rockland Grub in West Nyack" fetchpriority="high"><span class="contact-photo-note">A little Grub goes a long way</span></div>
 </section>
-
-<section class="page-section reveal" id="actions">
-  <div class="section-inner">
-    <h2 class="section-h2">How can we help?</h2>
-    <p class="section-lead">Pick the option that fits — reserve a table for tonight, plan a private event, give us a ring, or come find us in West Nyack's Village Square.</p>
-
-    <div class="action-grid">
-      <a class="action-card" href="/reservations">
-        <span class="action-icon" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
-        <h3>Reserve a Table</h3>
-        <p>Book a table online for dinner, lunch, or a midweek catch-up. We hold each table for 15 minutes after the booked time.</p>
-        <span class="action-cta">Book now <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-      </a>
-
-      <a class="action-card" href="/catering">
-        <span class="action-icon" aria-hidden="true"><i class="fas fa-utensils"></i></span>
-        <h3>Private Events</h3>
-        <p>Three event packages from $50–$75 per person. Build a quick quote in the package planner and send us your event details.</p>
-        <span class="action-cta">Plan an event <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-      </a>
-
-      <a class="action-card" href="tel:+18455353580">
-        <span class="action-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
-        <h3>Call Us</h3>
-        <p>Best for last-minute changes, large parties, dietary questions, or anything time-sensitive. We answer between 12 PM and 9 PM, Tue–Sat.</p>
-        <span class="action-detail">(845) 535-3580</span>
-        <span class="action-cta">Tap to dial <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-      </a>
-
-      <a class="action-card" href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" target="_blank" rel="noopener noreferrer">
-        <span class="action-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-        <h3>Visit Us</h3>
-        <p>We're tucked into West Nyack's Village Square. Free parking out front and on the side — easy in, easy out.</p>
-        <span class="action-detail address">719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</span>
-        <span class="action-cta">Open in Maps <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-      </a>
-    </div>
-
-    <p class="fast-note">
-      <i class="fas fa-bolt" aria-hidden="true"></i>
-      <span><strong>For general questions</strong> — call us or DM us on <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener noreferrer">Instagram</a>, we respond fast!</span>
-    </p>
-  </div>
-</section>
-
-<section class="page-section reveal" id="hours-social" style="padding-top:1rem">
-  <div class="info-grid">
-    <article class="info-card">
-      <h2><i class="fas fa-clock" aria-hidden="true"></i> Hours</h2>
-      <ul class="hours-list">
-        <li><span class="hours-day">Tuesday</span><span class="hours-time">12 PM – 9 PM</span></li>
-        <li><span class="hours-day">Wednesday</span><span class="hours-time">12 PM – 9 PM</span></li>
-        <li><span class="hours-day">Thursday</span><span class="hours-time">12 PM – 9 PM</span></li>
-        <li><span class="hours-day">Friday</span><span class="hours-time">12 PM – 9 PM</span></li>
-        <li><span class="hours-day">Saturday</span><span class="hours-time">12 PM – 9 PM</span></li>
-        <li><span class="hours-day">Sunday</span><span class="hours-time closed">Closed</span></li>
-        <li><span class="hours-day">Monday</span><span class="hours-time closed">Closed</span></li>
-      </ul>
-      <p class="hours-footnote">Kitchen closes at 9 PM; last seating 7:30 PM.</p>
-    </article>
-
-    <article class="info-card">
-      <h2><i class="fas fa-share-nodes" aria-hidden="true"></i> Stay Connected</h2>
-      <div class="social-bar">
-        <a class="social-tile" href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on Instagram">
-          <i class="fab fa-instagram" aria-hidden="true"></i>
-          <span class="net-name">Instagram</span>
-          <span class="net-handle">@grubbywaree</span>
-        </a>
-        <a class="social-tile" href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on Facebook">
-          <i class="fab fa-facebook" aria-hidden="true"></i>
-          <span class="net-name">Facebook</span>
-          <span class="net-handle">/Grubbywaree</span>
-        </a>
-        <a class="social-tile" href="https://www.yelp.com/biz/grub-west-nyack-2" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on Yelp">
-          <i class="fab fa-yelp" aria-hidden="true"></i>
-          <span class="net-name">Yelp</span>
-          <span class="net-handle">Reviews</span>
-        </a>
-        <a class="social-tile" href="https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on TripAdvisor">
-          <i class="fab fa-tripadvisor" aria-hidden="true"></i>
-          <span class="net-name">TripAdvisor</span>
-          <span class="net-handle">#3 in W. Nyack</span>
-        </a>
-      </div>
-      <p class="social-blurb">Tag your photos <strong>#RocklandGrub</strong> — Chef Waree shares the best ones every week.</p>
-    </article>
-  </div>
-</section>
-
+<section class="inquiry-pause" aria-labelledby="inquiry-pause-title"><div class="inquiry-pause-icon" aria-hidden="true"><i class="fas fa-info"></i></div><div class="inquiry-pause-copy"><strong id="inquiry-pause-title">Online inquiries are temporarily paused.</strong><p>We're updating our inquiry and booking systems. Contact forms and online event requests are unavailable for now. Thanks for bearing with us while we make things better.</p></div></section>
+<section class="contact-options"><div class="contact-options-inner">
+ <div class="contact-section-heading"><div><span class="contact-kicker">THE BEST WAY TO REACH US</span><h2>Choose your next step.</h2></div><p>Our online inquiry tools are taking a short break. You can still find our details, explore the restaurant and connect with us on social.</p></div>
+ <div class="contact-options-grid">
+  <article class="contact-option"><span class="contact-option-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span><h3>Give us a call</h3><p>For time-sensitive questions, speak with the restaurant team during opening hours.</p><a href="tel:+18455353580">(845) 535-3580 <i class="fas fa-arrow-right" aria-hidden="true"></i></a></article>
+  <article class="contact-option"><span class="contact-option-icon"><i class="fas fa-calendar-xmark" aria-hidden="true"></i></span><h3>Online reservations</h3><p>Our online reservation and inquiry tools are being updated. Please check back soon for updates.</p><span class="paused-label"><i class="fas fa-pause-circle" aria-hidden="true"></i> Temporarily unavailable</span></article>
+  <article class="contact-option"><span class="contact-option-icon"><i class="fas fa-utensils" aria-hidden="true"></i></span><h3>Private events &amp; catering</h3><p>We're refreshing the online event inquiry experience. Online catering and event requests are paused for now.</p><span class="paused-label"><i class="fas fa-pause-circle" aria-hidden="true"></i> Online inquiries paused</span></article>
+  <article class="contact-option"><span class="contact-option-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span><h3>Come see us</h3><p>Find us in Village Square, West Nyack. There's free parking out front and along the side of the building.</p><a href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" target="_blank" rel="noopener noreferrer">Get directions <i class="fas fa-arrow-right" aria-hidden="true"></i></a></article>
+ </div><p class="contact-options-note">Need a quick update? You can also follow Chef Waree and the team on Instagram or Facebook for the latest news.</p>
+</div></section>
+<section class="contact-info-section" id="hours-social"><div class="contact-info-inner"><div class="info-grid">
+ <article class="info-card"><h2><i class="fas fa-clock" aria-hidden="true"></i> Opening Hours</h2><ul class="hours-list">
+  <li><span class="hours-day">Tuesday</span><span class="hours-time">12 PM – 9 PM</span></li><li><span class="hours-day">Wednesday</span><span class="hours-time">12 PM – 9 PM</span></li><li><span class="hours-day">Thursday</span><span class="hours-time">12 PM – 9 PM</span></li><li><span class="hours-day">Friday</span><span class="hours-time">12 PM – 9 PM</span></li><li><span class="hours-day">Saturday</span><span class="hours-time">12 PM – 9 PM</span></li><li><span class="hours-day">Sunday</span><span class="hours-time closed">Closed</span></li><li><span class="hours-day">Monday</span><span class="hours-time closed">Closed</span></li>
+ </ul><p class="hours-footnote">Kitchen closes at 9 PM; last seating 7:30 PM.</p></article>
+ <article class="info-card"><h2><i class="fas fa-share-nodes" aria-hidden="true"></i> Stay Connected</h2><div class="social-bar">
+  <a class="social-tile" href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on Instagram"><i class="fab fa-instagram"></i><span class="net-name">Instagram</span><span class="net-handle">@grubbywaree</span></a>
+  <a class="social-tile" href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on Facebook"><i class="fab fa-facebook"></i><span class="net-name">Facebook</span><span class="net-handle">/Grubbywaree</span></a>
+  <a class="social-tile" href="https://www.yelp.com/biz/grub-west-nyack-2" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on Yelp"><i class="fab fa-yelp"></i><span class="net-name">Yelp</span><span class="net-handle">Reviews</span></a>
+  <a class="social-tile" href="https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html" target="_blank" rel="noopener noreferrer" aria-label="Rockland Grub on TripAdvisor"><i class="fab fa-tripadvisor"></i><span class="net-name">TripAdvisor</span><span class="net-handle">#3 in W. Nyack</span></a>
+ </div><p class="social-blurb">Follow along for food, events and updates from Chef Waree's kitchen.</p></article>
+</div></div></section>
 <footer>
   <div class="footer-container">
     <div class="footer-col">
