@@ -1,0 +1,68 @@
+{
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/menu",
+      "destination": "/menu.html"
+    },
+    {
+      "source": "/takehome",
+      "destination": "/takehome.html"
+    },
+    {
+      "source": "/take-home",
+      "destination": "/takehome.html"
+    },
+    {
+      "source": "/trays",
+      "destination": "/takehome.html"
+    },
+    {
+      "source": "/catering",
+      "destination": "/catering.html"
+    },
+    {
+      "source": "/events",
+      "destination": "/catering.html"
+    },
+    {
+      "source": "/reservations",
+      "destination": "/reservations.html"
+    },
+    {
+      "source": "/reserve",
+      "destination": "/reservations.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/reservations.html"
+    },
+    {
+      "source": "/location",
+      "destination": "/location.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/gallery.html"
+    },
+    {
+      "source": "/photos",
+      "destination": "/gallery.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/thank-you.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ]
+}
