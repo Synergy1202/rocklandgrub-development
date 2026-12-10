@@ -416,8 +416,8 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
   <div class="confirm-card" id="confirmCard">
     <div class="confirm-icon"><i class="fas fa-check"></i></div>
-    <h2>Preview booking saved</h2>
-    <p>This test booking is stored only in this browser. It has not been sent to Rockland Grub and does not reserve a real table.</p>
+    <h2 id="confirmTitle">Reservation request received</h2>
+    <p id="confirmMessage">Thank you for choosing Rockland Grub. We look forward to welcoming you.</p>
     <div class="confirm-details" id="confirmDetails"></div>
     <div class="confirm-actions">
       <a href="/menu" class="btn btn-gold"><i class="fas fa-book-open"></i> Browse Menu</a>
@@ -476,8 +476,11 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 const SUPABASE_URL      = 'https://zofyfidlacosputpbjms.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_KXifGhENieQFVRYFHoSD2Q_nCLcnnE2';
 
-// Development-only mode: keep all test bookings in this browser, never in production Supabase.
-const DEMO_MODE = false;
+// Preview and local-development bookings stay in this browser.
+// The live restaurant domain uses Supabase for real reservation requests.
+const DEMO_MODE = location.hostname === 'localhost' ||
+  location.hostname === '127.0.0.1' ||
+  location.hostname.endsWith('.vercel.app');
 const DEMO_RESERVATIONS_KEY = 'rockland_grub_demo_reservations';
 const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
 function readDemoRows(key){
@@ -935,6 +938,14 @@ async function attemptInsert(payload){
   submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking…';
   lastPayload = payload;
 
+  // Fail closed on the live site: never show success if Supabase is unavailable.
+  if (!DEMO_MODE && !sb){
+    showError("Online reservations are temporarily unavailable. Please call (845) 535-3580 and we'll be happy to help.", false);
+    submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
+    submitBtn.disabled = false;
+    return;
+  }
+
   if (sb){
     try {
       const { error } = await sb.rpc('create_public_reservation', {
@@ -978,6 +989,10 @@ async function attemptInsert(payload){
 
   document.getElementById('reserveForm').style.display = 'none';
   const card = document.getElementById('confirmCard');
+  document.getElementById('confirmTitle').textContent = DEMO_MODE ? 'Preview booking saved' : 'Reservation request received';
+  document.getElementById('confirmMessage').textContent = DEMO_MODE
+    ? 'This test booking is stored only in this browser. It has not been sent to Rockland Grub or reserved as a real table.'
+    : 'Thank you for choosing Rockland Grub. We look forward to welcoming you.';
   const dateLabel = new Date(selectedDate + 'T12:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
   document.getElementById('confirmDetails').innerHTML =
     `<p><strong>Date:</strong> ${dateLabel}</p>` +
