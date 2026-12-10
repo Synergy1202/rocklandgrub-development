@@ -246,6 +246,21 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
  .reserve-hero-call{width:min(100%,340px);margin-top:1.2rem;padding:.85rem 1rem;font-size:.84rem}
 }
 
+
+/* RESERVATION DETAILS STRIP — replaces the development-only notice */
+.reservation-details-strip{max-width:1080px;margin:1.5rem auto 0;padding:1.25rem 1.4rem;display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:1rem;align-items:center;background:linear-gradient(115deg,#fffaf1,#f4ead9);border:1px solid rgba(195,155,106,.28);border-radius:14px;box-shadow:0 8px 28px rgba(50,35,20,.06)}
+.reservation-details-intro{padding-right:.6rem}
+.reservation-details-kicker{display:block;margin-bottom:.3rem;color:#8b6914;font-size:.66rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.reservation-details-intro h2{font-size:1.12rem;line-height:1.25;color:#30271e;margin-bottom:.25rem}
+.reservation-details-intro p{font-size:.82rem;line-height:1.45;color:#655849}
+.reservation-detail{display:flex;align-items:center;gap:.65rem;min-width:0}
+.reservation-detail-icon{flex:0 0 38px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#ead9bd;color:#76551f;font-size:.95rem}
+.reservation-detail strong,.reservation-detail small{display:block}
+.reservation-detail strong{font-size:.82rem;line-height:1.35;color:#30271e}
+.reservation-detail small{margin-top:.12rem;font-size:.7rem;line-height:1.35;color:#756858}
+@media(max-width:850px){.reservation-details-strip{grid-template-columns:1fr 1fr}.reservation-details-intro{grid-column:1/-1;padding-bottom:.35rem;border-bottom:1px solid rgba(139,105,20,.16)}}
+@media(max-width:480px){.reservation-details-strip{margin:1rem 1rem 0;padding:1rem;gap:.9rem}.reservation-detail{gap:.5rem}.reservation-detail-icon{flex-basis:34px;width:34px;height:34px;font-size:.85rem}.reservation-detail strong{font-size:.76rem}.reservation-detail small{font-size:.66rem}}
+
 </style>
 </head>
 <body>
@@ -285,9 +300,24 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   </div>
 </section>
 
-<section class="booking-preview-note" role="note" aria-label="Preview booking notice">
-  <i class="fas fa-flask" aria-hidden="true"></i>
-  <div><strong>Website preview — test bookings only</strong><p>Bookings made in this preview are saved in this browser only. They are not sent to the restaurant or used to reserve a real table.</p></div>
+<section class="reservation-details-strip" aria-label="Reservation information">
+  <div class="reservation-details-intro">
+    <span class="reservation-details-kicker">Make room for a good time</span>
+    <h2>Good food tastes better together.</h2>
+    <p>Pick your date, choose a time, and let us get the table ready.</p>
+  </div>
+  <div class="reservation-detail">
+    <span class="reservation-detail-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
+    <span><strong>Tuesday – Saturday</strong><small>We're ready when you are</small></span>
+  </div>
+  <div class="reservation-detail">
+    <span class="reservation-detail-icon"><i class="fas fa-clock" aria-hidden="true"></i></span>
+    <span><strong>12 PM – 9 PM</strong><small>Choose a time that works</small></span>
+  </div>
+  <div class="reservation-detail">
+    <span class="reservation-detail-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+    <span><strong>Up to 10 guests</strong><small>Planning for a bigger group? Call us</small></span>
+  </div>
 </section>
 
 <section class="reservation-story" aria-label="The Rockland Grub dining experience">
