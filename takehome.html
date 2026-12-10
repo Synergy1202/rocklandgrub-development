@@ -384,6 +384,22 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
  a{color:inherit;text-decoration:none}
 }
 
+
+/* PRINT FIX — reveal animations must never hide menu content in print preview */
+@media print{
+ html,body{height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .reveal,.reveal:not(.active){opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+ .menu-wrapper,.menu-section,.section-body,.items-grid,.item-card{visibility:visible!important;opacity:1!important;transform:none!important}
+ .menu-section,.menu-section.hidden-by-filter,.menu-section.collapsed{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ .menu-section.collapsed .section-body,.section-body{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ .item-card,.item-card.hidden-by-search,.item-card.hidden-by-diet{display:flex!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .items-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+ .menu-section{break-inside:auto!important;page-break-inside:auto!important}
+ .section-header{break-after:avoid!important;page-break-after:avoid!important}
+ .hero,.menu-wrapper{visibility:visible!important;opacity:1!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
