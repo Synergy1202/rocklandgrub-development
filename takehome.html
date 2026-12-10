@@ -282,6 +282,76 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 .noscript-banner strong{color:var(--accent-deep);font-family:'Playfair Display',serif}
 .noscript-banner a{color:var(--accent-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .noscript-banner a:hover{color:var(--accent-hover)}
+
+/* TAKE-HOME EXPERIENCE REFRESH — warm editorial menu, clearer value hierarchy */
+.hero{height:clamp(390px,54vh,610px);min-height:390px;background:#241f19;padding:2rem 1.25rem}
+.hero-bg{background-image:url('public/images/catering_hero.jpg');background-position:center 48%;transform:scale(1.015)}
+.hero-overlay{background:linear-gradient(90deg,rgba(24,20,16,.78),rgba(24,20,16,.38) 58%,rgba(24,20,16,.52))}
+.hero-content{max-width:850px;padding:2.2rem 1.5rem}
+.hero-sub{display:inline-flex;align-items:center;gap:.55rem;margin:0 auto 1rem;padding:.42rem .8rem;border:1px solid rgba(228,190,138,.6);border-radius:99px;color:#f3d9b5;opacity:1;font-size:.76rem;font-style:normal;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.hero h1{font-size:clamp(2.7rem,7vw,5.2rem);line-height:1.02;letter-spacing:.2px;text-transform:none;margin-bottom:1rem;text-shadow:0 3px 24px rgba(0,0,0,.28)}
+.hero-content:after{content:"Generous trays. Big flavour. Made to bring everyone to the table.";display:block;max-width:570px;margin:.2rem auto 1.65rem;color:rgba(255,255,255,.88);font-size:1.02rem;line-height:1.65}
+.hero-ctas{gap:.8rem}
+.hero .btn{min-height:48px;padding:.8rem 1.35rem;border-radius:7px}
+.sale-banner{max-width:1120px;margin:1.35rem auto 0;padding:1rem 1.35rem;border:1px solid rgba(139,105,20,.25);border-radius:8px;background:linear-gradient(105deg,#f7ecd9,#fffaf1);color:#4d3920;box-shadow:0 8px 28px rgba(74,52,24,.055);gap:.5rem 1rem}
+.sale-banner strong{font-size:1.08rem;color:#76551f}
+.sale-banner span{color:#5a5144}
+.notices{max-width:1120px;margin:1.5rem auto 0;gap:1rem}
+.notice{border:1px solid rgba(139,105,20,.16);border-radius:8px;box-shadow:0 5px 22px rgba(48,37,20,.045);padding:1.15rem 1.25rem}
+.notice i{border-radius:8px;background:#f5ead7;color:#80602b}
+.call-banner{max-width:1120px}
+.call-banner-inner{background:linear-gradient(110deg,#30271e,#51402d);border:1px solid rgba(228,190,138,.22);border-radius:8px;box-shadow:0 12px 30px rgba(38,29,19,.12);padding:1.35rem 1.6rem}
+.tray-photo-story{max-width:1320px;margin:3rem auto 1.5rem;gap:1rem}
+.tray-photo-copy{padding:1.5rem 1rem 1.5rem 0}
+.tray-photo-copy .eyebrow{letter-spacing:2px;color:#8b6914}
+.tray-photo-copy h2{font-size:clamp(1.8rem,3vw,2.65rem);line-height:1.12}
+.tray-photo{min-height:230px;border-radius:8px;box-shadow:0 8px 24px rgba(35,27,18,.1)}
+.tray-photo img{min-height:230px}
+.quick-nav{top:80px;background:rgba(250,246,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,105,20,.16);box-shadow:0 5px 18px rgba(42,32,20,.035)}
+.quick-strip{display:flex;width:max-content;min-width:100%;justify-content:center;gap:.5rem;padding:.7rem 1rem}
+.quick-strip a{border-radius:6px;padding:.5rem .9rem;background:#fff;border-color:rgba(139,105,20,.13)}
+.quick-strip a.active{background:#30271e;border-color:#30271e;color:#f4dfbf}
+.menu-toolbar{background:#f4ecdf;border-top:1px solid rgba(139,105,20,.1);padding:1.1rem 1rem;gap:.85rem}
+.search-input{border-radius:7px;min-height:44px}
+.fpill{border-radius:6px;padding:.42rem .85rem}
+.fpill.on{background:#30271e;border-color:#30271e}
+.menu-wrapper{max-width:1320px;padding:2.5rem 1.25rem 5rem}
+.menu-section{margin-bottom:4rem;scroll-margin-top:150px}
+.section-header{gap:1rem;margin-bottom:1.4rem}
+.section-header:before,.section-header:after{background:linear-gradient(90deg,transparent,rgba(139,105,20,.28),transparent)}
+.section-header h2{font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.3px}
+.section-icon{color:#8b6914}
+.sub-header{font-size:1.22rem;color:#755725;border-bottom-color:rgba(139,105,20,.2)}
+.items-grid{gap:1rem}
+.item-card{border:1px solid rgba(92,70,38,.12);border-radius:8px;padding:1.2rem 1.25rem 1.05rem;box-shadow:0 5px 18px rgba(48,37,20,.045);transition:transform .22s,border-color .22s,box-shadow .22s}
+.item-card:before{height:3px;background:linear-gradient(90deg,#c39b6a,#8b6914)}
+.item-card:hover{transform:translateY(-4px);border-color:rgba(139,105,20,.32);box-shadow:0 12px 28px rgba(48,37,20,.09)}
+.item-card h3{font-size:1.08rem;line-height:1.32}
+.item-card p{font-size:.88rem;line-height:1.6;color:#625b51}
+.card-footer{align-items:flex-end;border-top:1px solid rgba(92,70,38,.1);padding-top:.8rem}
+.price-sale{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:.12rem .5rem}
+.price-current{grid-column:1;grid-row:1;color:#30271e;font-size:1.28rem;line-height:1.15}
+.price-old{grid-column:2;grid-row:1;color:#8a8175;font-size:.8rem}
+.price-discount{grid-column:1/-1;grid-row:2;justify-self:start;background:#f3eadb;color:#76551f;border:1px solid rgba(139,105,20,.16);border-radius:4px;font-size:.64rem;letter-spacing:.5px}
+.add-btn{border-radius:6px;padding:.48rem .9rem;background:#30271e;border-color:#30271e;color:#fff;font-size:.78rem}
+.add-btn:hover{background:#8b6914;border-color:#8b6914;color:#fff}
+.add-btn.added{background:#426b4f;border-color:#426b4f}
+.info-section{max-width:1120px;margin:1rem auto 3rem;padding:2rem 1.5rem;background:#f4ecdf;border:1px solid rgba(139,105,20,.16);border-radius:8px}
+.info-section h2{font-size:1.8rem;margin-bottom:.75rem}
+@media(max-width:768px){
+ .hero{height:auto;min-height:420px;padding:2.5rem 1rem}
+ .hero-content{padding:1.25rem .25rem}
+ .hero-content:after{font-size:.94rem}
+ .quick-nav{top:80px}
+ .quick-strip{justify-content:flex-start}
+ .menu-wrapper{padding:1.7rem .9rem 4rem}
+ .menu-section{margin-bottom:3rem;scroll-margin-top:135px}
+ .item-card{padding:1.05rem}
+ .card-footer{align-items:center}
+ .tray-photo-story{margin:2rem auto 1rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-bg,.item-card,.tray-photo img{transition:none}}
+
 </style>
 </head>
 <body>
