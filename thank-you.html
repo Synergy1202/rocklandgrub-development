@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-<title>Thank You – Rockland Grub</title>
+<title>Thanks for Stopping By | Rockland Grub</title>
 <meta name="description"
-      content="Thanks for contacting Rockland Grub. We've received your message and will respond shortly. In the meantime, explore our menu or order online.">
+      content="Thanks for connecting with Rockland Grub. Online inquiry forms are temporarily paused while we update our systems. Call the restaurant for time-sensitive questions.">
 <link rel="canonical" href="https://rocklandgrubs.com/thank-you">
 
-<meta property="og:title"       content="Thank You – Rockland Grub">
+<meta property="og:title"       content="Thanks for Stopping By | Rockland Grub">
 <meta property="og:description" content="Your message reached us — we'll respond shortly. In the meantime, browse the menu or order online.">
 <meta property="og:image"       content="https://rocklandgrubs.com/public/images/GrubLogo.jpg">
 <meta property="og:url"         content="https://rocklandgrubs.com/thank-you">
@@ -162,6 +162,19 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease}
 .reveal.active{opacity:1;transform:none}
+
+.thanks-hero{min-height:340px;background:var(--text);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);align-items:center;gap:2rem;padding:clamp(3.5rem,7vw,6rem) max(6vw,1.25rem);overflow:hidden;position:relative}
+.thanks-hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(228,190,138,.2);border-radius:50%;right:18%;top:-55%;pointer-events:none}
+.thanks-copy{max-width:700px;position:relative;z-index:1}.thanks-kicker{display:inline-flex;align-items:center;gap:.65rem;color:var(--accent-light);font-size:.72rem;letter-spacing:.19em;font-weight:700;text-transform:uppercase;margin-bottom:1.15rem}.thanks-kicker:before{content:"";width:28px;height:1px;background:var(--accent-light)}
+.thanks-hero h1{font-size:clamp(3.2rem,7vw,6.2rem);line-height:.96;letter-spacing:-.05em;color:#fff;margin-bottom:1.2rem}.thanks-hero h1 em{display:block;color:var(--accent-light);font-weight:400}.thanks-copy>p{max-width:540px;color:#f5ede0;font-size:1.08rem;line-height:1.8}
+.thanks-photo{position:relative;z-index:1;max-width:430px;justify-self:end;width:100%;padding:0 1rem 1rem 0}.thanks-photo:after{content:"";position:absolute;z-index:-1;inset:1rem 0 0 1rem;border:1px solid rgba(228,190,138,.5)}.thanks-photo img{display:block;width:100%;aspect-ratio:1/1.05;object-fit:cover}.thanks-photo-label{position:absolute;bottom:0;left:-1rem;background:var(--accent);color:#fff;padding:.65rem .9rem;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase}
+.thanks-main{padding:clamp(3.5rem,6vw,5.5rem) 1.25rem}.thanks-main-inner{max-width:1100px;margin:0 auto}.thanks-notice{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);padding:1.5rem 1.7rem;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:1rem;margin-bottom:2.5rem}.thanks-notice-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent-text)}.thanks-notice strong{display:block;font-family:'Playfair Display',serif;font-size:1.18rem;margin-bottom:.25rem}.thanks-notice p{color:var(--text-secondary);line-height:1.7;font-size:.95rem}
+.thanks-section-heading{text-align:center;margin-bottom:2rem}.thanks-section-heading span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent-text)}.thanks-section-heading h2{font-size:clamp(2rem,4vw,3rem);margin-top:.45rem;letter-spacing:-.03em}
+.thanks-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.thanks-action{background:#fff;border:1px solid var(--border);padding:1.5rem;min-height:190px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}.thanks-action:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}.thanks-action-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent-text);font-size:1.05rem;margin-bottom:1rem}.thanks-action h3{font-size:1.25rem;margin-bottom:.4rem}.thanks-action p{color:var(--text-secondary);font-size:.9rem;line-height:1.65;margin-bottom:1rem}.thanks-action a{margin-top:auto;color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.thanks-bottom-cta{margin-top:2.3rem;background:var(--bg-alt);padding:1.35rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.thanks-bottom-cta p{color:var(--text-secondary);font-size:.95rem}.thanks-bottom-cta a{font-weight:700;color:var(--accent-text);white-space:nowrap}
+@media(max-width:760px){.thanks-hero{grid-template-columns:1fr;gap:2rem}.thanks-photo{justify-self:start;max-width:480px;margin-left:auto}.thanks-actions-grid{grid-template-columns:1fr}.thanks-action{min-height:0}.thanks-notice{padding:1.2rem;gap:.8rem}}
+@media(max-width:480px){.thanks-hero{padding-top:3rem;padding-bottom:3.5rem}.thanks-hero h1{font-size:clamp(3rem,14vw,4.4rem)}.thanks-photo{max-width:100%}.thanks-bottom-cta{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -194,26 +207,23 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <h1>Thank&nbsp;You</h1>
-  </div>
-</section>
 
-<section class="thankyou-section reveal">
-  <div class="thankyou-card">
-    <div class="check-circle"><i class="fas fa-check"></i></div>
-    <h2>We've received your message.</h2>
-    <p>Our team will review it and get back to you as soon as possible.<br>
-       While you wait, feel free to explore our menu or place an order online.</p>
-    <div class="thankyou-actions">
-      <a href="/menu" class="btn btn-outline"><i class="fas fa-book-open"></i> View&nbsp;Menu</a>
-      <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="btn" target="_blank" rel="noopener noreferrer">
-        <i class="fas fa-utensils"></i> Order&nbsp;Online
-      </a>
-    </div>
+<main>
+ <section class="thanks-hero">
+  <div class="thanks-copy"><span class="thanks-kicker">A NOTE FROM ROCKLAND GRUB</span><h1>Thanks for <em>stopping by.</em></h1><p>We’re glad you found us. While our online inquiry and booking forms are taking a short break as we update our systems, the Grub experience is still just around the corner.</p></div>
+  <div class="thanks-photo"><img src="public/images/Chef_Waree.jpg" alt="Chef Waree of Rockland Grub"><span class="thanks-photo-label">Made with heart · Chef Waree</span></div>
+ </section>
+ <section class="thanks-main"><div class="thanks-main-inner">
+  <div class="thanks-notice" role="note"><span class="thanks-notice-icon" aria-hidden="true"><i class="fas fa-info"></i></span><div><strong>Need to reach the team?</strong><p>Online contact, reservation and private event inquiry forms are temporarily unavailable. For time-sensitive questions, please call the restaurant during opening hours.</p></div></div>
+  <div class="thanks-section-heading"><span>WHILE YOU'RE HERE</span><h2>There’s plenty to explore.</h2></div>
+  <div class="thanks-actions-grid">
+   <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><h3>Explore the menu</h3><p>Take a look at the dishes and flavours coming out of Chef Waree’s kitchen.</p><a href="/menu">View the dine-in menu <i class="fas fa-arrow-right" aria-hidden="true"></i></a></article>
+   <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span><h3>Talk to our team</h3><p>Have a quick question? Give the restaurant a call during opening hours.</p><a href="tel:+18455353580">(845) 535-3580 <i class="fas fa-arrow-right" aria-hidden="true"></i></a></article>
+   <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-utensils" aria-hidden="true"></i></span><h3>Order something good</h3><p>Enjoy Rockland Grub at home with online ordering through Toast.</p><a href="https://www.toasttab.com/grub-719-west-nyack-road" target="_blank" rel="noopener noreferrer">Order online <i class="fas fa-arrow-right" aria-hidden="true"></i></a></article>
   </div>
-</section>
+  <div class="thanks-bottom-cta"><p>Rather visit in person? We’re at 719 West Nyack Rd, Suite #1, West Nyack, NY.</p><a href="/location">Get directions <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+ </div></section>
+</main>
 
 <footer>
   <div class="footer-container">
