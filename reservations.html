@@ -9,7 +9,7 @@
 
 <meta property="og:title"       content="Reservations – Rockland Grub">
 <meta property="og:description" content="Book a table online — Asian-fusion dining Tuesday through Saturday in West Nyack, NY.">
-<meta property="og:image"       content="https://rocklandgrubs.com/public/images/reservation_table_example.jpeg">
+<meta property="og:image"       content="https://rocklandgrubs.com/public/images/perfect_for_dates.jpeg">
 <meta property="og:url"         content="https://rocklandgrubs.com/reservations">
 <meta property="og:type"        content="website">
 
@@ -81,12 +81,34 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 
 /* HERO */
 .hero{height:32vh;min-height:240px;background-color:#2C2C2C;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;padding:1.5rem 1rem}
-.hero-bg{position:absolute;inset:0;background:url('public/images/reservation_table_example.jpeg') center/cover no-repeat}
+.hero-bg{position:absolute;inset:0;background:url('public/images/perfect_for_dates.jpeg') center 52%/cover no-repeat}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65))}
 .hero-content{position:relative;z-index:2;text-align:center;max-width:680px}
 .hero h1{color:#fff;font-size:clamp(2rem,5.5vw,3.4rem);letter-spacing:1px;margin-bottom:.5rem;text-transform:uppercase}
 .hero-sub{font-style:italic;color:#fff;opacity:.92;font-size:1rem;letter-spacing:.3px}
 
+/* RESERVATIONS EDITORIAL REFRESH */
+.reserve-eyebrow{font-size:.72rem;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;color:#e6c99f;margin-bottom:.8rem}
+.hero h1{text-transform:none;letter-spacing:.2px;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.02}
+.hero-sub{font-style:normal;font-size:1rem;letter-spacing:.5px}
+.reserve-hero-call{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;color:#fff;text-decoration:none;font-size:.88rem;font-weight:700;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:.25rem}
+.booking-preview-note{max-width:1080px;margin:1.5rem auto 0;padding:1rem 1.25rem;display:flex;gap:.9rem;align-items:flex-start;background:#fff8e9;border:1px solid #e5c994;border-radius:12px;color:#493b2c}
+.booking-preview-note>i{font-size:1.15rem;color:#9b713e;margin-top:.15rem}
+.booking-preview-note strong{display:block;font-size:.9rem;margin-bottom:.2rem}
+.booking-preview-note p{margin:0;color:#665744;font-size:.84rem;line-height:1.55}
+.reservation-story{max-width:1120px;margin:2.4rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:1.1fr 1.2fr .8fr;grid-template-rows:190px 190px;gap:1rem}
+.reservation-story-copy{grid-row:1/3;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.2rem 1.4rem 0}
+.story-kicker{font-size:.7rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--accent-deep);margin-bottom:.7rem}
+.reservation-story-copy h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.12;color:var(--text);margin-bottom:.8rem}
+.reservation-story-copy p{font-size:.94rem;line-height:1.75;color:var(--text-secondary);margin-bottom:1rem}
+.story-menu-link{color:var(--accent-deep);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
+.reservation-story-photo{position:relative;overflow:hidden;border-radius:12px;min-height:0;background:var(--bg-alt);box-shadow:var(--shadow)}
+.reservation-story-main{grid-row:1/3}
+.reservation-story-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.reservation-story-photo:hover img{transform:scale(1.04)}
+.reservation-story-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .8rem;color:#fff;font-size:.8rem;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(max-width:760px){.reservation-story{grid-template-columns:1fr 1fr;grid-template-rows:auto 190px 150px}.reservation-story-copy{grid-column:1/-1;grid-row:auto;padding:.2rem 0 .4rem}.reservation-story-main{grid-column:1/-1;grid-row:auto}.booking-preview-note{margin:1rem 1rem 0}.reserve-wrap{padding-top:2rem}}
+@media(max-width:480px){.reservation-story{grid-template-rows:auto 190px 145px;gap:.7rem}.reservation-story-photo{border-radius:9px}.booking-preview-note{padding:.9rem}.reserve-hero-call{font-size:.78rem}}
 /* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;border-radius:8px;font-weight:700;font-size:.92rem;letter-spacing:.3px;transition:transform .2s,background-color .2s,color .2s,border-color .2s,box-shadow .2s;border:1.5px solid;font-family:'Lato',sans-serif}
 .btn-gold{background-color:var(--accent);border-color:var(--accent);color:#fff}
@@ -237,9 +259,37 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   <div class="hero-bg" role="img" aria-label="A set dining table at Rockland Grub"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1>Book a Table</h1>
-    <p class="hero-sub">Tuesday – Saturday · 12 PM – 9 PM (last seating 7:30 PM)</p>
+    <p class="reserve-eyebrow">A seat at our table is waiting</p>
+    <h1>Make it a Grub night.</h1>
+    <p class="hero-sub">Reserve your table · Tuesday – Saturday · 12 PM – 9 PM</p>
+    <a class="reserve-hero-call" href="tel:+18455353580"><i class="fas fa-phone-alt" aria-hidden="true"></i> Prefer to book by phone? (845) 535-3580</a>
   </div>
+</section>
+
+<section class="booking-preview-note" role="note" aria-label="Preview booking notice">
+  <i class="fas fa-flask" aria-hidden="true"></i>
+  <div><strong>Website preview — test bookings only</strong><p>Bookings made in this preview are saved in this browser only. They are not sent to the restaurant or used to reserve a real table.</p></div>
+</section>
+
+<section class="reservation-story" aria-label="The Rockland Grub dining experience">
+  <div class="reservation-story-copy">
+    <span class="story-kicker">Good food. Good company.</span>
+    <h2>Come hungry. Leave happy.</h2>
+    <p>Settle in for bold Asian-fusion flavours, warm hospitality and a table worth gathering around.</p>
+    <a href="/menu" class="story-menu-link">Explore the menu <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <figure class="reservation-story-photo reservation-story-main">
+    <img src="public/images/dining_area.jpeg" alt="The dining area at Rockland Grub" loading="lazy">
+    <figcaption>Make yourself at home.</figcaption>
+  </figure>
+  <figure class="reservation-story-photo">
+    <img src="public/images/Fine_Dine.jpg" alt="A prepared dish from the Rockland Grub kitchen" loading="lazy">
+    <figcaption>Bold flavours, made with care.</figcaption>
+  </figure>
+  <figure class="reservation-story-photo">
+    <img src="public/images/location_kitchenview.jpg" alt="A view into the Rockland Grub kitchen" loading="lazy">
+    <figcaption>A little look behind the scenes.</figcaption>
+  </figure>
 </section>
 
 <main class="reserve-wrap">
@@ -317,8 +367,8 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
   <div class="confirm-card" id="confirmCard">
     <div class="confirm-icon"><i class="fas fa-check"></i></div>
-    <h2>You're all set!</h2>
-    <p>Here are your reservation details:</p>
+    <h2>Preview booking saved</h2>
+    <p>This test booking is stored only in this browser. It has not been sent to Rockland Grub and does not reserve a real table.</p>
     <div class="confirm-details" id="confirmDetails"></div>
     <div class="confirm-actions">
       <a href="/menu" class="btn btn-gold"><i class="fas fa-book-open"></i> Browse Menu</a>
