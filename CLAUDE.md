@@ -28,6 +28,13 @@ Key rules enforced by the detector:
 
 ## File Status Tracker
 
+### CC-28: Contact page + inquiry pause state
+- [x] **contact.html** — redesigned the page with an editorial cream/gold hero, restaurant photo, clear inquiry-pause notice, phone and directions actions, opening hours, and social links.
+- [x] **Pause messaging** — removed active links to online reservation and catering inquiry forms from this page. Clearly marks online reservation tools and catering/event requests as temporarily unavailable; directs time-sensitive questions to the restaurant phone.
+- [x] **Preserved essentials** — shared header/footer, business address, phone, hours, social profiles, mobile call bar, and Restaurant JSON-LD retained.
+- [ ] **Quality gate / browser smoke test** — check desktop/mobile rendering, image loading, phone/directions/social links, nav dropdown, and confirm no online inquiry form is presented as active. Do not merge or deploy to production before review.
+
+
 ### CC-27: Location page editorial refresh
 - [x] **location.html** — replaced the generic location hero and repeated photo-card layout with a bold editorial visit hero, quick-reference address/hours/parking strip, asymmetric dining-room photo composition, dark private-event showcase, and a directions/map finish.
 - [x] **Content and navigation** — retained the existing business address, phone, opening hours, map asset, event-space photos, private-events route, shared navigation/footer, mobile call bar, and structured Restaurant data. Updated page title and social descriptions for visit intent.
