@@ -227,6 +227,25 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 .footer-credit{margin-top:.55rem !important;font-size:.8rem;font-weight:500;opacity:1}
 .ali-credit{color:#ff4fa3;text-shadow:0 0 8px rgba(255,79,163,.5),0 0 16px rgba(255,79,163,.25);text-decoration:none;letter-spacing:.3px;transition:text-shadow .25s ease}
 .ali-credit:hover{text-shadow:0 0 16px rgba(255,79,163,.6),0 0 32px rgba(255,79,163,.3);text-decoration:underline}
+
+/* RESERVATION HERO — clearer hierarchy and a real tap-to-call action */
+.hero{height:auto;min-height:390px;padding:4.25rem 1.25rem 4rem}
+.hero-content{width:min(100%,860px);padding:1rem .75rem}
+.reserve-eyebrow{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;padding:.55rem 1rem;border:1px solid rgba(230,201,159,.72);border-radius:999px;background:rgba(24,20,16,.34);color:#f4d8b0;font-size:.72rem;line-height:1.3;letter-spacing:2px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero h1{margin:0 auto .85rem;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.06;max-width:780px;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.32)}
+.hero-sub{margin:0 auto;color:#fff;font-size:clamp(.95rem,2vw,1.08rem);line-height:1.6;letter-spacing:.25px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.reserve-hero-call{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;margin:1.45rem auto 0;padding:.9rem 1.35rem;min-height:48px;border:1px solid #e4be8a;border-radius:8px;background:#c39b6a;color:#241f19;font-size:.92rem;font-weight:800;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:background .2s,transform .2s,box-shadow .2s}
+.reserve-hero-call i{font-size:.95rem}
+.reserve-hero-call:hover{background:#e4be8a;color:#241f19;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+@media(max-width:600px){
+ .hero{min-height:360px;padding:3.25rem 1rem}
+ .hero-content{padding:.5rem 0}
+ .reserve-eyebrow{font-size:.64rem;letter-spacing:1.6px;margin-bottom:.9rem}
+ .hero h1{font-size:clamp(2.25rem,10vw,3.25rem);line-height:1.08}
+ .hero-sub{max-width:340px;font-size:.92rem}
+ .reserve-hero-call{width:min(100%,340px);margin-top:1.2rem;padding:.85rem 1rem;font-size:.84rem}
+}
+
 </style>
 </head>
 <body>
