@@ -626,13 +626,13 @@ function renderSkeleton(tbody, cards, cols, rows){
   }
 }
 
-/* Total restaurant capacity — loaded from restaurant_config when available, falls back to owner-confirmed 65. */
-let TOTAL_CAPACITY = 65;
+/* Total restaurant capacity — loaded from restaurant_config when available, falls back to owner-confirmed 35. */
+let TOTAL_CAPACITY = 35;
 async function loadCapacity(){
   if (!sb) return;
   try {
     const { data } = await sb.from('restaurant_config').select('value').eq('key','total_capacity').single();
-    if (data?.value) TOTAL_CAPACITY = parseInt(data.value, 10) || 65;
+    if (data?.value) TOTAL_CAPACITY = parseInt(data.value, 10) || 35;
   } catch {}
 }
 
