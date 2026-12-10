@@ -477,9 +477,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_KXifGhENieQFVRYFHoSD2Q_nCLcnnE2';
 
 // Preview and local-development bookings stay in this browser.
 // The live restaurant domain uses Supabase for real reservation requests.
-const DEMO_MODE = location.hostname === 'localhost' ||
-  location.hostname === '127.0.0.1' ||
-  location.hostname.endsWith('.vercel.app');
+const DEMO_MODE = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || !location.hostname.endsWith('.vercel.app');
 const DEMO_RESERVATIONS_KEY = 'rockland_grub_demo_reservations';
 const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
 function readDemoRows(key){
