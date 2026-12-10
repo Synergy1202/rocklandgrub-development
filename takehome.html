@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Take Home Trays – Rockland Grub | Family-Style Asian Fusion</title>
-<meta name="description" content="Order Rockland Grub's Take Home Trays — family-style half trays of Asian-fusion favorites serving 4–6 people. Dumplings, wings, curries, salads & more.">
+<title>Take Home Trays – Rockland Grub | Family-Style Asian Fusion, West Nyack NY</title>
+<meta name="description" content="Order Rockland Grub family-style half trays in West Nyack, NY. Explore dumplings, wings, entrée trays, salads and sides. Entrée trays serve 4–6; allow 24–48 hours. Call (845) 535-3580.">
 <link rel="canonical" href="https://rocklandgrubs.com/takehome">
 
 <meta property="og:title"       content="Take Home Trays – Rockland Grub">
@@ -116,6 +116,19 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 .call-banner-inner .btn{background:#fff;color:var(--accent-deep);border-color:#fff}
 .call-banner-inner .btn:hover{background:var(--accent-deep);color:#fff;border-color:var(--accent-deep);transform:translateY(-2px)}
 
+/* TAKE-HOME PHOTO STORY */
+.tray-photo-story{max-width:1260px;margin:2.4rem auto 1rem;padding:0 1rem;display:grid;grid-template-columns:1.15fr repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+.tray-photo-copy{display:flex;flex-direction:column;justify-content:center;padding:1.4rem .7rem 1.4rem 0}
+.tray-photo-copy .eyebrow{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin-bottom:.6rem}
+.tray-photo-copy h2{font-size:clamp(1.6rem,2.5vw,2.35rem);line-height:1.15;margin-bottom:.7rem}
+.tray-photo-copy p{color:var(--text-secondary);line-height:1.7;font-size:.92rem;max-width:330px}
+.tray-photo{position:relative;min-height:210px;border-radius:var(--radius);overflow:hidden;background:var(--bg-alt);box-shadow:var(--shadow)}
+.tray-photo img{width:100%;height:100%;min-height:210px;object-fit:cover;transition:transform .5s ease}
+.tray-photo:hover img{transform:scale(1.04)}
+.tray-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .85rem .8rem;color:#fff;font-size:.8rem;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(max-width:900px){.tray-photo-story{grid-template-columns:repeat(3,minmax(0,1fr))}.tray-photo-copy{grid-column:1/-1;padding:.2rem 0 .5rem}.tray-photo-copy p{max-width:600px}}
+@media(max-width:600px){.tray-photo-story{grid-template-columns:1fr 1fr;gap:.7rem}.tray-photo{min-height:170px}.tray-photo img{min-height:170px}.tray-photo-chef{display:none}.tray-photo-copy h2{font-size:1.8rem}}
+ 
 /* QUICK NAV */
 .quick-nav{position:sticky;top:80px;z-index:150;background:var(--surface);border-bottom:1px solid var(--border-soft);margin-top:1.5rem}
 .quick-strip{list-style:none;display:inline-flex;gap:.4rem;padding:.55rem 1rem;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -293,7 +306,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <p class="hero-sub">Family-Style Half Trays · Order 2–3 Hours Ahead</p>
+    <p class="hero-sub">Family-Style Half Trays · Plan 24–48 Hours Ahead</p>
     <h1>Take Home Trays</h1>
     <div class="hero-ctas">
       <a href="tel:+18455353580" class="btn btn-gold"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
@@ -314,7 +327,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     <i class="fas fa-clock" aria-hidden="true"></i>
     <div>
       <strong>24–48 Hour Lead Time</strong>
-      <p>Please allow 3–4 hours for tray orders so we can prep your trays properly.</p>
+      <p>Please allow 24–48 hours for tray orders so our kitchen can prepare everything properly.</p>
     </div>
   </div>
 </div>
@@ -328,6 +341,26 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     <a href="tel:+18455353580" class="btn"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
   </div>
 </div>
+
+<section class="tray-photo-story reveal" aria-label="A look inside Rockland Grub">
+  <div class="tray-photo-copy">
+    <span class="eyebrow">Made for sharing</span>
+    <h2>Bring a little Grub to the table.</h2>
+    <p>From the kitchen to your gathering, Chef Waree's bold Asian-fusion flavours are made to be passed around.</p>
+  </div>
+  <figure class="tray-photo">
+    <img src="public/images/Fine_Dine.jpg" alt="A plated Rockland Grub dining experience" loading="lazy">
+    <figcaption>Big flavour, ready to share.</figcaption>
+  </figure>
+  <figure class="tray-photo">
+    <img src="public/images/Cooking.jpg" alt="Fresh food being prepared in the Rockland Grub kitchen" loading="lazy">
+    <figcaption>Prepared with care in our kitchen.</figcaption>
+  </figure>
+  <figure class="tray-photo tray-photo-chef">
+    <img src="public/images/Chef_Waree.jpg" alt="Chef Waree of Rockland Grub" loading="lazy">
+    <figcaption>Chef Waree's kitchen.</figcaption>
+  </figure>
+</section>
 
 <nav class="quick-nav" id="quickNav" aria-label="Sections">
   <ul class="quick-strip" id="quickStrip">
