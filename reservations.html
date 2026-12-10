@@ -715,8 +715,10 @@ async function loadBookedForDate(iso){
     const day = availabilityMap.get(iso);
     cateringBlocked = day ? Number(day.catering) || 0 : 0;
   } catch (e) {
+    // Fail closed: never display apparently bookable slots when live availability
+    // cannot be verified. The database booking RPC remains the final authority.
     console.error('Could not load safe slot availability for', iso, e);
-    throw e;
+    liveSlotOccupancy = new Map(allSlots().map(slot => [slot, cfg.total_capacity]));
   }
 }
 
