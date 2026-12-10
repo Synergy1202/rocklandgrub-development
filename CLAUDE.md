@@ -28,6 +28,13 @@ Key rules enforced by the detector:
 
 ## File Status Tracker
 
+### CC-29: Thank You page redesign
+- [x] **thank-you.html** — replaced the generic success banner/card with a dark editorial Chef Waree hero, clear temporary inquiry-pause guidance, and three useful next-step cards for menu, phone and Toast ordering.
+- [x] **Messaging accuracy** — removed the claim that an online form submission was received or that the team would respond; page now reflects the current pause on online contact, reservation and private-event inquiries.
+- [x] **Navigation and brand** — retained shared header/footer, mobile call bar, Restaurant JSON-LD and noindex directive; updated title and social descriptions. Uses existing Chef Waree photo.
+- [ ] **Quality gate / browser smoke test** — check desktop/mobile, image loading, menu/phone/Toast/directions links, nav dropdown, and no false submission confirmation. Do not merge or deploy to production before review.
+
+
 ### CC-28: Contact page + inquiry pause state
 - [x] **contact.html** — redesigned the page with an editorial cream/gold hero, restaurant photo, clear inquiry-pause notice, phone and directions actions, opening hours, and social links.
 - [x] **Pause messaging** — removed active links to online reservation and catering inquiry forms from this page. Clearly marks online reservation tools and catering/event requests as temporarily unavailable; directs time-sensitive questions to the restaurant phone.
