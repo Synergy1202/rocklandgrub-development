@@ -206,6 +206,50 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
 
 .config-warning{background-color:var(--accent-bg);border:1px solid var(--accent-border);color:var(--text);font-size:.88rem;padding:.85rem 1rem;border-radius:var(--radius);margin-bottom:1rem}
 .config-warning strong{color:var(--accent-deep)}
+/* TEAM WORKSPACE VISUAL REFRESH */
+:root{--accent:#bd925e;--accent-hover:#9e7548;--accent-deep:#76532d;--accent-bg:rgba(189,146,94,.1);--accent-border:rgba(189,146,94,.28);--shadow:0 8px 28px rgba(47,35,22,.055)}
+.admin-header{box-shadow:0 3px 18px rgba(47,35,22,.035)}
+.admin-nav{height:72px}
+.admin-brand img{height:46px}
+.admin-brand strong{font-size:1.08rem;letter-spacing:.2px}
+.login-wrap{position:relative;min-height:calc(100vh - 72px);padding:3rem 1.5rem;justify-content:flex-end;max-width:1160px;margin:auto}
+.login-wrap::before{content:"A GOOD NIGHT STARTS\A WITH A GREAT TEAM.";white-space:pre;position:absolute;left:0;top:50%;transform:translateY(-50%);width:48%;min-height:470px;display:flex;align-items:flex-end;padding:2rem;border-radius:18px;color:#fff;font:700 clamp(1.8rem,4vw,3.3rem)/1.12 'Playfair Display',serif;letter-spacing:.2px;background:linear-gradient(180deg,rgba(25,20,15,.08) 15%,rgba(25,20,15,.78) 100%),url('public/images/location_hero.jpg') center/cover no-repeat;box-shadow:0 18px 48px rgba(35,25,16,.15)}
+.login-card{position:relative;z-index:1;margin-right:2%;max-width:410px;padding:2.5rem 2.2rem;text-align:left;border:1px solid rgba(189,146,94,.22);border-radius:16px;box-shadow:0 18px 48px rgba(35,25,16,.09)}
+.login-kicker,.dash-kicker{display:block;color:var(--accent-deep);font-size:.68rem;font-weight:800;letter-spacing:2px;margin-bottom:.8rem}
+.login-card h2{font-size:2rem;line-height:1.12}
+.login-card .sub{line-height:1.7;margin-bottom:1.7rem}
+.login-card input{min-height:46px;border-radius:8px}
+.login-card .btn{justify-content:center;min-height:46px;border-radius:8px}
+.dash{max-width:1380px;padding:2.1rem 1.5rem 4rem}
+.dash-heading{padding:1.8rem 2rem 1.65rem;margin-bottom:1.5rem;border:1px solid rgba(189,146,94,.22);border-radius:16px;background:linear-gradient(115deg,#fffdf9 0%,#f6ecdd 100%);position:relative;overflow:hidden}
+.dash-heading::after{content:"";position:absolute;right:-50px;top:-105px;width:270px;height:270px;border:1px solid rgba(189,146,94,.22);border-radius:50%;box-shadow:0 0 0 28px rgba(189,146,94,.045),0 0 0 58px rgba(189,146,94,.035)}
+.dash-kicker{margin-bottom:.45rem}
+.dash-title{font-size:clamp(1.8rem,3.5vw,2.55rem);line-height:1.1;margin-bottom:.45rem}
+.dash-intro{color:var(--text-secondary);font-size:.95rem}
+.tabs{gap:.55rem;border:0;margin-bottom:1.35rem}
+.tab-btn{padding:.8rem 1.15rem;border:1px solid var(--border);border-radius:999px;background:#fff;margin:0}
+.tab-btn.on{background:#2e2923;color:#fff;border-color:#2e2923}
+.tab-btn.on .tab-badge{background:#d2ad7d;color:#2e2923}
+.toolbar{border-radius:12px;padding:1.15rem 1.25rem;box-shadow:0 5px 20px rgba(47,35,22,.035)}
+.toolbar input,.toolbar select{min-height:42px;border-radius:8px}
+.stat{border-radius:12px;padding:1.15rem 1.2rem;box-shadow:0 5px 20px rgba(47,35,22,.035);border-color:rgba(189,146,94,.16)}
+.stat:first-child{background:linear-gradient(135deg,#fffaf1,#f3e6d2)}
+.stat-value{font-size:1.85rem}
+.table-card{border-radius:12px;box-shadow:0 8px 28px rgba(47,35,22,.045)}
+.data-table th{background:#f7efe3}
+.btn{border-radius:8px}
+.config-warning{border-radius:10px;padding:1rem 1.15rem;background:#fff6e8;border-color:#e6c99f}
+@media(max-width:760px){
+ .login-wrap{min-height:calc(100vh - 72px);padding:1.5rem 1rem;justify-content:center}
+ .login-wrap::before{left:1rem;right:1rem;top:1rem;transform:none;width:auto;min-height:210px;height:30vh;max-height:260px;padding:1.1rem;font-size:1.7rem;border-radius:13px}
+ .login-card{margin:calc(min(30vh,260px) + 1.5rem) 0 0;max-width:480px;padding:1.8rem 1.35rem}
+ .dash{padding:1.2rem .85rem 3rem}
+ .dash-heading{padding:1.35rem 1.2rem;border-radius:12px}
+ .dash-heading::after{right:-140px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+ .tab-btn{justify-content:center;padding:.75rem .45rem;font-size:.8rem}
+}
+@media(max-width:420px){.admin-header{padding:0 .85rem}.admin-brand strong{font-size:.95rem}.admin-user{gap:.4rem}.admin-user .who{max-width:100px;overflow:hidden;text-overflow:ellipsis}.tab-btn{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -228,8 +272,9 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
 <!-- LOGIN -->
 <main class="login-wrap" id="loginView">
   <div class="login-card">
-    <h2>Staff Login</h2>
-    <p class="sub">Sign in with your staff account to manage reservations and private event inquiries.</p>
+    <span class="login-kicker">ROCKLAND GRUB · TEAM ACCESS</span>
+    <h2>Welcome back.</h2>
+    <p class="sub">Your service desk for reservations and private events. Sign in with your staff account to continue.</p>
     <form id="loginForm" autocomplete="on">
       <div>
         <label for="login-email">Email</label>
@@ -248,7 +293,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
 <!-- DASHBOARD -->
 <main class="dash" id="dashView">
   <div class="config-warning" id="configWarning" style="display:none">
-    <strong>Heads up:</strong> Supabase isn't configured yet. Set <code>SUPABASE_URL</code> + <code>SUPABASE_ANON_KEY</code> at the top of this page's &lt;script&gt; to enable login and live data.
+    <strong>Preview workspace:</strong> This dashboard is running with local demo data only. It is not connected to the restaurant's live bookings or customer inquiries.
   </div>
 
   <div class="pwa-note" id="pwaNote" role="status">
@@ -257,7 +302,11 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
     <button type="button" class="pwa-dismiss" id="pwaDismiss" aria-label="Dismiss tip"><i class="fas fa-times" aria-hidden="true"></i></button>
   </div>
 
-  <h1 class="dash-title">Today at a glance</h1>
+  <div class="dash-heading">
+    <p class="dash-kicker">ROCKLAND GRUB · TEAM WORKSPACE</p>
+    <h1 class="dash-title">The day, at a glance.</h1>
+    <p class="dash-intro">Keep the floor moving and every private event on track.</p>
+  </div>
 
   <nav class="tabs" role="tablist" aria-label="Admin sections">
     <button class="tab-btn on" data-tab="reservations" role="tab" aria-selected="true">Reservations <span class="tab-badge" id="badgeRes" aria-label="New reservations">0</span></button>
