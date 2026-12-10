@@ -664,7 +664,7 @@ const SUPABASE_URL      = 'https://zofyfidlacosputpbjms.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_KXifGhENieQFVRYFHoSD2Q_nCLcnnE2';
 
 // Development-only mode. Catering test submissions stay in this browser.
-const DEMO_MODE = true;
+const DEMO_MODE = !location.hostname.endsWith('.vercel.app');
 const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
 function readDemoCatering(){
   try { return JSON.parse(localStorage.getItem(DEMO_CATERING_KEY) || '[]'); } catch { return []; }
