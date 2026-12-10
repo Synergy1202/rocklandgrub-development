@@ -475,8 +475,8 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 const SUPABASE_URL      = 'https://zofyfidlacosputpbjms.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_KXifGhENieQFVRYFHoSD2Q_nCLcnnE2';
 
-// Preview and local-development bookings stay in this browser.
-// The live restaurant domain uses Supabase for real reservation requests.
+// Local development stays in this browser. Vercel preview deployments use the separate development Supabase project.
+// The production restaurant domain remains isolated from this development database.
 const DEMO_MODE = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || !location.hostname.endsWith('.vercel.app');
 const DEMO_RESERVATIONS_KEY = 'rockland_grub_demo_reservations';
 const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
@@ -492,7 +492,7 @@ const sb = (!DEMO_MODE && window.supabase && SUPABASE_URL.startsWith('https://')
 
 /* Config defaults (overridden by restaurant_config when available) */
 const cfg = {
-  total_capacity: 30,
+  total_capacity: 65,
   dining_duration_minutes: 90,
   slot_interval_minutes: 30,
   first_slot: '12:00',
