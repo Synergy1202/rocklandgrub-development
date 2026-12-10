@@ -2,8 +2,8 @@
 -- Run AFTER supabase-setup.sql in the DEVELOPMENT Supabase project's SQL Editor.
 -- This migration is designed to remove the unsafe public reservation SELECT policy
 -- and stop treating every authenticated account as restaurant staff.
--- It does NOT change the current restaurant settings (30 seats / 7:30 PM).
--- Those values remain pending owner confirmation against CC-4 (65 seats / 8:30 PM).
+-- It preserves the current 7:30 PM last seating pending owner confirmation.
+-- Total capacity is set to 65 seats per owner confirmation.
 
 begin;
 
