@@ -250,7 +250,7 @@ begin
          coalesce(max(value) filter (where key='last_slot'),'19:30')::time,
          coalesce(max(value) filter (where key='slot_interval_minutes'),'30')::integer,
          coalesce(max(value) filter (where key='dining_duration_minutes'),'90')::integer,
-         coalesce(max(value) filter (where key='total_capacity'),'30')::integer,
+         coalesce(max(value) filter (where key='total_capacity'),'65')::integer,
          string_to_array(coalesce(max(value) filter (where key='open_days'),'2,3,4,5,6'),',')::integer[]
   into v_first,v_last,v_interval,v_duration,v_capacity,v_open_days
   from public.restaurant_config;
