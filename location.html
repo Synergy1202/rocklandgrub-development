@@ -4,13 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 
-<title>Rockland Grub | Our Location</title>
+<title>Visit Rockland Grub | Directions, Dining &amp; Event Space in West Nyack</title>
 <meta name="description"
-      content="Find Rockland Grub in West Nyack's Village Square. View parking tips, patio photos and a map, then reserve a table or get driving directions.">
+      content="Plan your visit to Rockland Grub in West Nyack, NY. Find our address, hours, parking information, dining-room photos and directions.">
 <link rel="canonical" href="https://rocklandgrubs.com/location">
 
-<meta property="og:title"       content="Our Location – Rockland Grub | West Nyack, NY">
-<meta property="og:description" content="Find Rockland Grub in West Nyack's Village Square — parking tips, dining-room photos, event hall, and directions.">
+<meta property="og:title"       content="Visit Rockland Grub – West Nyack, NY">
+<meta property="og:description" content="Find your way to Rockland Grub in West Nyack. Explore the dining room, private event space and directions.">
 <meta property="og:image"       content="https://rocklandgrubs.com/public/images/GrubLogo.jpg">
 <meta property="og:url"         content="https://rocklandgrubs.com/location">
 <meta property="og:type"        content="website">
@@ -187,6 +187,111 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease}
 .reveal.active{opacity:1;transform:none}
+
+/* ===== LOCATION PAGE — EDITORIAL REFRESH ===== */
+.location-hero{background:var(--bg);padding:clamp(3.25rem,7vw,6.5rem) max(5vw,1.25rem) clamp(3.5rem,7vw,6rem);display:grid;grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center;overflow:hidden}
+.location-hero-copy{max-width:590px;margin-left:auto;display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem}
+.location-kicker,.location-section-kicker{font-size:.72rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:var(--accent-deep)}
+.location-kicker{display:flex;align-items:center;gap:.65rem}
+.location-kicker::before{content:"";width:30px;height:1px;background:var(--accent)}
+.location-hero h1{font-size:clamp(3rem,6.5vw,6rem);line-height:.98;letter-spacing:-.055em;font-weight:600;max-width:600px}
+.location-hero h1 span{display:block;color:var(--accent-deep);font-style:italic;font-weight:400}
+.location-hero-copy>p{max-width:480px;color:var(--text-secondary);font-size:1.08rem;line-height:1.85}
+.location-hero-actions{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-top:.35rem}
+.location-hero .btn{background:var(--text);border-color:var(--text);border-radius:2px;padding:1rem 1.4rem}
+.location-hero .btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.location-text-link{font-weight:700;border-bottom:1px solid var(--accent);padding:.45rem 0}
+.location-text-link i{color:var(--accent-deep);margin-left:.3rem}
+.location-hero-visual{position:relative;width:100%;max-width:690px;padding:0 1.8rem 1.8rem 0}
+.location-hero-frame{aspect-ratio:1.18/1;overflow:hidden;background:var(--bg-alt);box-shadow:18px 18px 0 var(--bg-alt)}
+.location-hero-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.location-photo-label{position:absolute;left:-1.2rem;bottom:0;background:var(--text);color:#fff;padding:.75rem 1rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.location-facts{background:var(--text);color:var(--footer-text);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.8rem max(5vw,1.25rem);gap:1.5rem}
+.location-fact{max-width:350px;width:100%;margin:auto;display:flex;align-items:flex-start;gap:.9rem}
+.location-fact i{color:var(--accent-light);font-size:1.15rem;margin-top:.2rem}
+.location-fact strong{display:block;color:#fff;font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:600;margin-bottom:.2rem}
+.location-fact span{display:block;color:var(--footer-text);font-size:.88rem;line-height:1.6;opacity:.88}
+.location-fact a{color:var(--accent-light);text-decoration:underline;text-underline-offset:3px}
+.location-section{padding:clamp(3.5rem,7vw,6rem) 1.25rem}
+.location-inner{max-width:1160px;margin:0 auto}
+.location-section-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.3rem}
+.location-section-heading h2{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.05;letter-spacing:-.035em;margin-top:.55rem}
+.location-section-heading p{max-width:390px;color:var(--text-secondary);line-height:1.75}
+.location-spaces{display:grid;grid-template-columns:1.2fr .8fr;gap:1.25rem}
+.location-space-feature{position:relative;min-height:480px;overflow:hidden;background:var(--text)}
+.location-space-feature img,.location-space-small img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s}
+.location-space-feature:hover img,.location-space-small:hover img{transform:scale(1.035)}
+.location-space-feature::after,.location-space-small::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.location-space-caption{position:absolute;z-index:1;left:1.5rem;right:1.5rem;bottom:1.4rem;color:#fff}
+.location-space-caption span{font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent-light);font-weight:700}
+.location-space-caption h3{color:#fff;font-size:1.8rem;margin:.35rem 0}
+.location-space-caption p{color:#fff;max-width:470px;font-size:.94rem}
+.location-space-stack{display:grid;grid-template-rows:1fr 1fr;gap:1.25rem;min-height:480px}
+.location-space-small{position:relative;min-height:220px;overflow:hidden;background:var(--text)}
+.location-space-small .location-space-caption{left:1.1rem;bottom:1rem}
+.location-space-small .location-space-caption h3{font-size:1.35rem;margin:0}
+.location-note{margin-top:1.35rem;color:var(--text-secondary);font-size:.9rem;line-height:1.7}
+.location-note strong{color:var(--text)}
+.event-space-section{background:var(--text);color:var(--footer-text);padding:clamp(3.5rem,7vw,6rem) 1.25rem}
+.event-space-section .location-section-heading h2{color:#fff}
+.event-space-section .location-section-heading p{color:var(--footer-text);opacity:.82}
+.event-space-section .location-section-kicker{color:var(--accent-light)}
+.event-space-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.event-space-card{background:#383838;border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.event-space-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.event-space-card-copy{padding:1.15rem}
+.event-space-card h3{color:#fff;font-size:1.2rem;margin-bottom:.4rem}
+.event-space-card p{color:var(--footer-text);opacity:.82;font-size:.88rem;line-height:1.65}
+.event-space-cta{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.15)}
+.event-space-cta p{color:var(--footer-text);opacity:.9}
+.event-space-cta .btn{background:var(--accent);border-color:var(--accent);border-radius:2px}
+.event-space-cta .btn:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.location-directions{background:var(--bg-alt);padding:clamp(3.5rem,7vw,6rem) 1.25rem}
+.location-directions-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.location-directions-copy h2{font-size:clamp(2.1rem,4.5vw,3.6rem);line-height:1.05;letter-spacing:-.035em;margin:.55rem 0 1rem}
+.location-directions-copy>p{color:var(--text-secondary);line-height:1.8;max-width:450px}
+.location-address{margin:1.5rem 0;display:flex;gap:.8rem;align-items:flex-start}
+.location-address i{color:var(--accent-deep);margin-top:.3rem}
+.location-address strong{display:block}
+.location-address span{display:block;color:var(--text-secondary);font-size:.94rem}
+.location-map{background:#fff;padding:.7rem;box-shadow:var(--shadow-hover);transform:rotate(1deg)}
+.location-map img{display:block;width:100%;height:auto}
+.location-directions-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.location-directions-actions .btn{border-radius:2px}
+.location-directions-actions .btn-outline{color:var(--text);border-color:var(--accent);background:transparent}
+.location-directions-actions .btn-outline:hover{background:var(--accent);color:#fff}
+@media(max-width:900px){
+  .location-hero{grid-template-columns:1fr;gap:2.5rem}
+  .location-hero-copy{margin:0;max-width:720px}
+  .location-hero-visual{max-width:760px;margin-left:auto}
+  .event-space-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .location-spaces{grid-template-columns:1fr}
+  .location-space-feature{min-height:420px}
+  .location-space-stack{grid-template-columns:1fr 1fr;grid-template-rows:1fr;min-height:260px}
+  .location-space-small{min-height:260px}
+}
+@media(max-width:640px){
+  .location-hero{padding-top:3rem;padding-bottom:3.5rem}
+  .location-hero h1{font-size:clamp(2.9rem,13vw,4.6rem)}
+  .location-hero-visual{padding:0 1rem 1rem 0}
+  .location-hero-frame{aspect-ratio:1/1.05;box-shadow:10px 10px 0 var(--bg-alt)}
+  .location-photo-label{left:0;font-size:.58rem}
+  .location-facts{grid-template-columns:1fr;gap:1.15rem;padding:1.5rem 1.25rem}
+  .location-fact{max-width:420px}
+  .location-section-heading{display:block}
+  .location-section-heading p{margin-top:1rem}
+  .location-space-feature{min-height:360px}
+  .location-space-stack{grid-template-columns:1fr;grid-template-rows:auto;min-height:0}
+  .location-space-small{min-height:230px}
+  .event-space-grid{grid-template-columns:1fr}
+  .event-space-card{display:grid;grid-template-columns:minmax(115px,.8fr) minmax(0,1.2fr)}
+  .event-space-card img{height:100%;min-height:150px;aspect-ratio:auto}
+  .event-space-card-copy{align-self:center;padding:1rem}
+  .location-directions-inner{grid-template-columns:1fr}
+  .location-map{transform:none}
+  .location-hero-actions{gap:1rem}
+}
+
 </style>
 </head>
 <body>
@@ -219,115 +324,98 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <h1>A Place to Gather &amp; Savor</h1>
-    <p>In the heart of <strong>West Nyack's Village Square</strong> — a warm, welcoming room with a full view of the kitchen.</p>
-  </div>
-</section>
-
-<section class="section reveal">
-  <div class="section-inner">
-    <h2>Ambiance for Every Appetite</h2>
-    <p class="lead">Whether you're dropping in for a quick taste of culture or settling in for a family feast, our space blends warm lighting, modern Asian décor, and a fully open kitchen so you can watch the magic happen.</p>
-  </div>
-</section>
-
-<section class="section section-alt reveal">
-  <div class="section-inner">
-    <div class="spot-grid">
-
-      <article class="spot">
-        <img src="public/images/dining_area.jpeg" alt="The main dining area at Rockland Grub" loading="lazy">
-        <div class="spot-text">
-          <h3>The Main Dining Room</h3>
-          <p>Soft Edison bulbs, warm wood tables, and the steady drift of woks from the open kitchen. Perfect for weekday lunches or late-night cravings.</p>
-        </div>
-      </article>
-
-      <article class="spot">
-        <img src="public/images/location_counter.jpg" alt="Sleek checkout counter with calm lighting">
-        <div class="spot-text">
-          <h3>The Calm Counter</h3>
-          <p>An inviting check-out and pick-up nook — smooth, efficient, and always stocked with Thai sweets if you're eyeing dessert.</p>
-        </div>
-      </article>
-
-      <article class="spot">
-        <img src="public/images/location_kitchenview.jpg" alt="Guests watching the chef at work">
-        <div class="spot-text">
-          <h3>Sneak-Peek Chef Line</h3>
-          <p>A slim viewing bar gives you a front-row seat to Chef Waree's flips, flames, and final flourishes. Dinner and a show.</p>
-        </div>
-      </article>
-
-      <article class="spot">
-        <img src="public/images/outside_view.jpeg" alt="Exterior view of Rockland Grub in West Nyack's Village Square" loading="lazy">
-        <div class="spot-text">
-          <h3>The Front Door</h3>
-          <p>Tucked into West Nyack's Village Square — free parking out front and on the side, easy in, easy out.</p>
-        </div>
-      </article>
-
-      <article class="spot">
-        <img src="public/images/location_group.jpg" alt="Large communal table set for group dining">
-        <div class="spot-text">
-          <h3>Room for the Whole Crew</h3>
-          <p>From birthday parties to team dinners — we configure banquet-style tables or intimate nooks to fit up to 40 guests.</p>
-        </div>
-      </article>
-
+<main>
+  <section class="location-hero">
+    <div class="location-hero-copy">
+      <span class="location-kicker">COME FIND US · WEST NYACK, NEW YORK</span>
+      <h1>Good food is <span>closer than you think.</span></h1>
+      <p>Find Rockland Grub in Village Square. Come in for a relaxed meal, watch the kitchen in motion, or gather your people in our private event space.</p>
+      <div class="location-hero-actions">
+        <a href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" target="_blank" rel="noopener" class="btn"><i class="fas fa-location-arrow" aria-hidden="true"></i> Get Directions</a>
+        <a href="tel:+18455353580" class="location-text-link">Call the restaurant <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- CATERING HALL PHOTOS — real images -->
-<section class="section reveal">
-  <div class="section-inner">
-    <h2>Our Event Space</h2>
-    <p class="lead">A separate event space designed for private parties, rehearsal dinners, corporate gatherings, and family celebrations.</p>
-    <div class="spot-grid">
-      <article class="spot">
-        <img src="public/images/catering_hall_image_brighter.jpeg" alt="The Rockland Grub event hall set up for a private event with warm lighting" loading="lazy">
-        <div class="spot-text">
-          <h3>The Main Hall</h3>
-          <p>Our flagship private space — bright, flexible, and easy to configure for sit-down dinners or buffet receptions.</p>
-        </div>
-      </article>
-      <article class="spot">
-        <img src="public/images/outside_catering_view.jpeg" alt="Outdoor event space at Rockland Grub" loading="lazy">
-        <div class="spot-text">
-          <h3>Outdoor Option</h3>
-          <p>Spill onto the patio when the weather plays along — perfect for cocktail hours and warm-evening receptions.</p>
-        </div>
-      </article>
-      <article class="spot">
-        <img src="public/images/can_host_many_hungry_eaters.jpeg" alt="Long banquet table set for a large group at Rockland Grub" loading="lazy">
-        <div class="spot-text">
-          <h3>Room to Gather</h3>
-          <p>Banquet-style seating that scales — from intimate family-style tables to wide spreads for the whole crew.</p>
-        </div>
-      </article>
-      <article class="spot">
-        <img src="public/images/reservation_table_example.jpeg" alt="A set table with plated dishes ready for guests" loading="lazy">
-        <div class="spot-text">
-          <h3>Set &amp; Ready</h3>
-          <p>Every event includes table setup, linens, and our team handling the timing — so you can focus on your guests.</p>
-        </div>
-      </article>
+    <div class="location-hero-visual">
+      <div class="location-hero-frame">
+        <img src="public/images/location_hero.jpg" alt="Rockland Grub's welcoming dining space in West Nyack" fetchpriority="high">
+      </div>
+      <span class="location-photo-label">719 West Nyack Road · Suite #1</span>
     </div>
-    <p style="text-align:center;margin-top:1.75rem;color:var(--text-secondary);font-size:.95rem">Want to walk through the space? <a href="/contact" style="color:var(--accent-deep);font-weight:700">Get in touch</a> or <a href="/catering" style="color:var(--accent-deep);font-weight:700">explore private event packages</a>.</p>
-  </div>
-</section>
+  </section>
 
-<section class="map-cta reveal">
-  <h2>Find Us in West Nyack's Village Square</h2>
-  <img src="public/images/map_image.JPG" alt="Map to Rockland Grub">
-  <div class="cta-actions">
-    <a href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" target="_blank" rel="noopener" class="btn"><i class="fas fa-directions"></i> Get Directions</a>
-    <a href="tel:+18455353580" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call to Reserve</a>
-  </div>
-</section>
+  <section class="location-facts" aria-label="Visit information">
+    <div class="location-fact">
+      <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+      <div><strong>Find the Grub</strong><span>719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</span></div>
+    </div>
+    <div class="location-fact">
+      <i class="far fa-clock" aria-hidden="true"></i>
+      <div><strong>When to Visit</strong><span>Tuesday–Saturday · 12 PM–9 PM<br>Sunday–Monday · Closed</span></div>
+    </div>
+    <div class="location-fact">
+      <i class="fas fa-parking" aria-hidden="true"></i>
+      <div><strong>Parking Made Easy</strong><span>Free parking is available out front and along the side of the building.</span></div>
+    </div>
+  </section>
+
+  <section class="location-section">
+    <div class="location-inner">
+      <div class="location-section-heading">
+        <div><span class="location-section-kicker">A LOOK INSIDE</span><h2>Make yourself<br>at home.</h2></div>
+        <p>Settle in, take in the warm atmosphere, and enjoy a little front-row access to the energy of Chef Waree's kitchen.</p>
+      </div>
+      <div class="location-spaces">
+        <article class="location-space-feature">
+          <img src="public/images/dining_area.jpeg" alt="The main dining room at Rockland Grub" loading="lazy">
+          <div class="location-space-caption"><span>01 · THE DINING ROOM</span><h3>Room to slow down and savour.</h3><p>A welcoming space for lunch dates, family meals and catching up over something delicious.</p></div>
+        </article>
+        <div class="location-space-stack">
+          <article class="location-space-small">
+            <img src="public/images/location_kitchenview.jpg" alt="View into the Rockland Grub kitchen" loading="lazy">
+            <div class="location-space-caption"><span>02 · THE OPEN KITCHEN</span><h3>A little kitchen theatre.</h3></div>
+          </article>
+          <article class="location-space-small">
+            <img src="public/images/location_counter.jpg" alt="The counter at Rockland Grub" loading="lazy">
+            <div class="location-space-caption"><span>03 · THE COUNTER</span><h3>Pick-up, made easy.</h3></div>
+          </article>
+        </div>
+      </div>
+      <p class="location-note"><strong>Coming with a group?</strong> Give us a call and we'll help you plan the best way to enjoy your visit.</p>
+    </div>
+  </section>
+
+  <section class="event-space-section">
+    <div class="location-inner">
+      <div class="location-section-heading">
+        <div><span class="location-section-kicker">BRING EVERYONE TO THE TABLE</span><h2>Room for a little<br>more celebration.</h2></div>
+        <p>Our separate event space is made for private parties, family celebrations, rehearsal dinners and corporate gatherings.</p>
+      </div>
+      <div class="event-space-grid">
+        <article class="event-space-card"><img src="public/images/catering_hall_image_brighter.jpeg" alt="The Rockland Grub event hall set up for a private event" loading="lazy"><div class="event-space-card-copy"><h3>The Main Hall</h3><p>A bright, flexible space for sit-down dinners and buffet-style gatherings.</p></div></article>
+        <article class="event-space-card"><img src="public/images/outside_catering_view.jpeg" alt="Outdoor event space at Rockland Grub" loading="lazy"><div class="event-space-card-copy"><h3>Outdoor Option</h3><p>An open-air option for celebrations when the weather cooperates.</p></div></article>
+        <article class="event-space-card"><img src="public/images/can_host_many_hungry_eaters.jpeg" alt="Banquet table set for a group at Rockland Grub" loading="lazy"><div class="event-space-card-copy"><h3>Room to Gather</h3><p>Space to bring family, friends or colleagues together around the table.</p></div></article>
+        <article class="event-space-card"><img src="public/images/reservation_table_example.jpeg" alt="A table set for guests at Rockland Grub" loading="lazy"><div class="event-space-card-copy"><h3>Set for the Occasion</h3><p>A welcoming setting for the moments worth sharing.</p></div></article>
+      </div>
+      <div class="event-space-cta"><p>Thinking about hosting something here? Explore our private event options.</p><a href="/catering" class="btn">Explore Private Events <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+  </section>
+
+  <section class="location-directions">
+    <div class="location-directions-inner">
+      <div class="location-directions-copy">
+        <span class="location-section-kicker">YOUR TABLE IS WAITING</span>
+        <h2>Find us in<br>West Nyack.</h2>
+        <p>We're in Village Square on West Nyack Road. Use the map to plan your route, then come hungry.</p>
+        <div class="location-address"><i class="fas fa-map-pin" aria-hidden="true"></i><div><strong>Rockland Grub</strong><span>719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</span></div></div>
+        <div class="location-directions-actions">
+          <a href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" target="_blank" rel="noopener" class="btn"><i class="fas fa-directions" aria-hidden="true"></i> Open in Maps</a>
+          <a href="tel:+18455353580" class="btn btn-outline"><i class="fas fa-phone-alt" aria-hidden="true"></i> Call Us</a>
+        </div>
+      </div>
+      <div class="location-map"><img src="public/images/map_image.JPG" alt="Map showing the location of Rockland Grub in West Nyack"></div>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="footer-container">
