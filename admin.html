@@ -471,6 +471,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
   <nav class="tabs" role="tablist" aria-label="Admin sections">
     <button class="tab-btn on" data-tab="reservations" role="tab" aria-selected="true">Reservations <span class="tab-badge" id="badgeRes" aria-label="New reservations">0</span></button>
     <button class="tab-btn" data-tab="catering" role="tab" aria-selected="false">Private Event Inquiries <span class="tab-badge" id="badgeInq" aria-label="New inquiries">0</span></button>
+    <button class="tab-btn" data-tab="staff" role="tab" aria-selected="false" id="staffTab" hidden>Staff Management</button>
   </nav>
 
   <!-- RESERVATIONS TAB -->
@@ -558,6 +559,22 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
       </div>
       <div class="mobile-cards" id="cateringCards"></div>
       <div class="empty-state" id="cateringEmpty" style="display:none"><i class="fas fa-inbox"></i>No inquiries match this filter.</div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-staff" role="tabpanel" aria-labelledby="staffTab">
+    <div class="dash-heading"><p class="dash-kicker">OWNER CONTROLS</p><h2 class="dash-title">Manage your team.</h2><p class="dash-intro">Invite staff members and control access to the reservations workspace.</p></div>
+    <div class="table-card" style="padding:1.25rem;margin-bottom:1.25rem">
+      <h3 style="margin-bottom:.75rem">Invite a staff member</h3>
+      <form id="staffInviteForm" style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:end">
+        <div style="flex:1;min-width:220px"><label for="staffInviteEmail">Staff email address</label><input id="staffInviteEmail" type="email" required autocomplete="email" style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:6px;background:var(--surface)"></div>
+        <button class="btn btn-gold" id="staffInviteBtn" type="submit">Send invitation</button>
+      </form>
+      <p id="staffMessage" role="status" aria-live="polite" style="margin-top:.75rem;color:var(--text-secondary)"></p>
+    </div>
+    <div class="table-card" style="padding:1.25rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem"><h3>Team access</h3><button class="btn btn-outline" id="staffRefresh" type="button">Refresh list</button></div>
+      <div id="staffList" aria-live="polite">Loading team access…</div>
     </div>
   </section>
 </main>
@@ -1362,6 +1379,75 @@ document.getElementById('pwaDismiss').addEventListener('click', () => {
 
 // Demo mode (no Supabase) — still show the note so Jordan sees it during local preview.
 if (!sb) maybeShowPwaNote();
+
+
+/* ── Owner-only staff management (server enforces owner role) ── */
+async function staffRequest(method='GET', payload=null){
+  const { data, error } = await sb.auth.getSession();
+  if (error || !data?.session?.access_token) throw new Error('Please sign in again.');
+  const response = await fetch('/api/admin/staff', {
+    method,
+    headers: { 'Content-Type':'application/json', Authorization:`Bearer ${data.session.access_token}` },
+    body: payload ? JSON.stringify(payload) : undefined
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || 'Staff management is unavailable.');
+  return result;
+}
+
+async function loadStaffManagement(){
+  const tab = document.getElementById('staffTab');
+  if (!sb || !tab) return;
+  try {
+    const result = await staffRequest('GET');
+    tab.hidden = false;
+    const list = document.getElementById('staffList');
+    if (!result.staff?.length){ list.textContent = 'No staff accounts have been added yet.'; return; }
+    list.innerHTML = '';
+    result.staff.forEach(person => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--border-soft);flex-wrap:wrap';
+      const details = document.createElement('div');
+      const title = document.createElement('strong'); title.textContent = person.email;
+      const meta = document.createElement('div'); meta.style.cssText='font-size:.82rem;color:var(--text-secondary)';
+      meta.textContent = `${person.role === 'owner' ? 'Owner' : 'Staff'} · ${person.active ? 'Active' : 'Deactivated'}${person.last_sign_in_at ? ' · Last sign-in ' + new Date(person.last_sign_in_at).toLocaleDateString() : ' · Never signed in'}`;
+      details.append(title,meta); row.append(details);
+      if (person.role === 'staff'){
+        const action = document.createElement('button'); action.type='button'; action.className='btn btn-outline';
+        action.textContent = person.active ? 'Deactivate access' : 'Restore access';
+        action.addEventListener('click', async () => {
+          action.disabled=true;
+          try { await staffRequest('POST',{action:person.active?'deactivate':'reactivate',user_id:person.user_id}); await loadStaffManagement(); }
+          catch(e){ document.getElementById('staffMessage').textContent=e.message; action.disabled=false; }
+        });
+        row.append(action);
+      }
+      list.append(row);
+    });
+  } catch (error){
+    // Non-owner staff and unprovisioned owners do not see the management tab.
+    tab.hidden = true;
+    if (/only the restaurant owner/i.test(error.message)) return;
+    document.getElementById('staffList').textContent = error.message;
+  }
+}
+
+document.getElementById('staffInviteForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const email = document.getElementById('staffInviteEmail').value.trim();
+  const button = document.getElementById('staffInviteBtn');
+  const message = document.getElementById('staffMessage');
+  button.disabled = true; message.textContent = 'Sending invitation…';
+  try {
+    const result = await staffRequest('POST',{action:'invite',email,role:'staff'});
+    message.textContent = result.message + ' The staff member can set their password from the email link.';
+    event.target.reset();
+    await loadStaffManagement();
+  } catch(error){ message.textContent = error.message; }
+  finally { button.disabled = false; }
+});
+document.getElementById('staffRefresh').addEventListener('click',loadStaffManagement);
+
 </script>
 </body>
 </html>
