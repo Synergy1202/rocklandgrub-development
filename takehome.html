@@ -802,25 +802,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 </footer>
 
 
-<script>
-/* Reveal content as it enters view. Keep the menu visible if observers are unavailable. */
-(function initRevealContent(){
-  const elements = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    elements.forEach(el => el.classList.add('active'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.06, rootMargin: '0px 0px 80px 0px' });
-  elements.forEach(el => observer.observe(el));
-})();
-</script>
+<script src="/public/js/takehome.js" defer></script>
 
 <!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
 <a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
