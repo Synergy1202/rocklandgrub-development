@@ -843,7 +843,16 @@ async function loadReservations(){
     q,
     loadCateringBlockedFor(date)
   ]);
-  if (error){ console.error(error); renderReservations([], catBlocked); return; }
+  if (error){
+    console.error('[admin] reservations load failed:', error);
+    const message = /permission|policy|row.level.security|not allowed/i.test(error.message || '')
+      ? 'Your account does not currently have permission to view reservations. Ask the owner to verify your staff access.'
+      : 'Reservations could not be loaded. Please refresh and try again.';
+    document.getElementById('resEmpty').textContent = message;
+    renderReservations([], catBlocked);
+    return;
+  }
+  document.getElementById('resEmpty').textContent = 'No reservations for this date.';
   renderReservations(data || [], catBlocked);
 }
 
@@ -961,7 +970,16 @@ async function loadCatering(){
   let q = sb.from('catering_inquiries').select('*').order('created_at', { ascending:false });
   if (filter) q = q.eq('status', filter);
   const { data, error } = await q;
-  if (error){ console.error(error); renderCatering([]); return; }
+  if (error){
+    console.error('[admin] catering inquiries load failed:', error);
+    const message = /permission|policy|row.level.security|not allowed/i.test(error.message || '')
+      ? 'Your account does not currently have permission to view private event inquiries. Ask the owner to verify your staff access.'
+      : 'Private event inquiries could not be loaded. Please refresh and try again.';
+    document.getElementById('cateringEmpty').textContent = message;
+    renderCatering([]);
+    return;
+  }
+  document.getElementById('cateringEmpty').textContent = 'No inquiries match this filter.';
   let rows = data || [];
   const term = document.getElementById('cateringSearch').value.trim().toLowerCase();
   if (term){
