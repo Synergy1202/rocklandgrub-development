@@ -803,216 +803,988 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 
 <script>
-'use strict';
+'use strict'; const header=document.getElementById('navbar'),burger=document.getElementById('burger'); const headerHeight=()=>header?header.offsetHeight:0; document.getElementById('year').textContent=new Date().getFullYear(); burger?.addEventListener('click',()=>{const open=header.classList.toggle('open');burger.setAttribute('aria-expanded',String(open));}); document.querySelectorAll('.nav-dropdown-trigger').forEach(btn=>btn.addEventListener('click',event=>{event.preventDefault();const open=btn.closest('.nav-dropdown').classList.toggle('open');btn.setAttribute('aria-expanded',String(open));})); document.addEventListener('click',event=>{if(!event.target.closest('.nav-dropdown'))document.querySelectorAll('.nav-dropdown').forEach(menu=>menu.classList.remove('open'));if(header&&!event.target.closest('#navbar')&&!event.target.closest('#burger')){header.classList.remove('open');burger?.setAttribute('aria-expanded','false');}}); const quickStrip=document.getElementById('quickStrip'),quickNav=document.querySelector('.quick-nav'); quickStrip?.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const target=document.querySelector(link.getAttribute('href'));if(!target)return;target.classList.remove('collapsed');target.querySelector('.section-header')?.setAttribute('aria-expanded','true');const offset=headerHeight()+(quickNav?.offsetHeight||0)+8;window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-offset,behavior:'smooth'});})); document.querySelectorAll('.section-header').forEach(heading=>{const toggle=()=>{if(window.innerWidth>768)return;const section=heading.closest('.menu-section');if(section){const collapsed=section.classList.toggle('collapsed');heading.setAttribute('aria-expanded',String(!collapsed));}};heading.addEventListener('click',toggle);heading.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle();}});}); const reveal=document.querySelectorAll('.reveal'); if('IntersectionObserver'in window){const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('active');obs.unobserve(entry.target);}}),{threshold:.06,rootMargin:'0px 0px 80px 0px'});reveal.forEach(element=>observer.observe(element));}else reveal.forEach(element=>element.classList.add('active')); const cards=[...document.querySelectorAll('.item-card')],sections=[...document.querySelectorAll('.menu-section')],search=document.getElementById('menuSearch'),clearSearch=document.getElementById('searchClear'),filters=[...document.querySelectorAll('.fpill')],count=document.getElementById('resultsCount'),noResults=document.getElementById('noResults'),active=new Set();let term=''; function runFilters(){let shown=0;cards.forEach(card=>{const text=((card.querySelector('h3')?.textContent||'')+' '+(card.querySelector('p')?.textContent||'')).toLowerCase(),tags=(card.dataset.tags||'').split(/\s+/).filter(Boolean),matchesText=!term||text.includes(term.toLowerCase().trim());let matchesTags=true;active.forEach(key=>{const filter=filters.find(button=>button.dataset.filter===key);if(filter?.dataset.exclude?tags.includes(filter.dataset.exclude):!tags.includes(key))matchesTags=false;});card.classList.toggle('hidden-by-search',!matchesText);card.classList.toggle('hidden-by-diet',matchesText&&!matchesTags);if(matchesText&&matchesTags)shown++;});sections.forEach(section=>section.classList.toggle('hidden-by-filter',!section.querySelector('.item-card:not(.hidden-by-search):not(.hidden-by-diet)')));if(count){const filtered=Boolean(term.trim())||active.size>0;count.textContent=filtered?shown+' tray'+(shown===1?'':'s')+' found':cards.length+' tray options';count.classList.toggle('active',filtered);}if(noResults)noResults.style.display=shown===0&&(term.trim()||active.size)?'block':'none';} search?.addEventListener('input',()=>{term=search.value;clearSearch?.classList.toggle('vis',!!term);runFilters();}); clearSearch?.addEventListener('click',()=>{if(search){search.value='';term='';clearSearch.classList.remove('vis');runFilters();search.focus();}}); filters.forEach(button=>{button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{const key=button.dataset.filter;if(active.has(key)){active.delete(key);button.classList.remove('on');}else{active.add(key);button.classList.add('on');}button.setAttribute('aria-pressed',String(active.has(key)));runFilters();});});runFilters(); let cart=[];const panel=document.getElementById('orderPanel'),pill=document.getElementById('orderPill'),items=document.getElementById('orderItems'),itemCount=document.getElementById('orderCount'),totalLabel=document.getElementById('orderTotal'),copyButton=document.getElementById('orderCopy'); function safeText(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));} function renderCart(){const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);if(itemCount)itemCount.textContent=cart.reduce((sum,item)=>sum+item.qty,0);if(totalLabel)totalLabel.textContent='<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2);
+  if (!orderItems) return;
 
-const header = document.getElementById('navbar');
-const burger = document.getElementById('burger');
-const headerHeight = () => header ? header.offsetHeight : 0;
+  if (!cart.length) {
+    orderItems.innerHTML = '<p class="order-empty">Your list is empty.<br>Hit "+ Add" on any tray!</p>';
+    return;
+  }
 
-document.getElementById('year').textContent = new Date().getFullYear();
+  orderItems.innerHTML = cart.map((item, index) =>
+    '<div class="order-item"><span class="order-item-name">' +
+    (item.quantity > 1 ? item.quantity + '× ' : '') + escapeText(item.name) +
+    '</span><span class="order-item-price">
 
-if (burger && header) {
-  burger.setAttribute('aria-expanded', 'false');
-  burger.addEventListener('click', () => {
-    const open = header.classList.toggle('open');
-    burger.setAttribute('aria-expanded', String(open));
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2) +
+    '</span><button type="button" class="order-item-remove" data-index="' + index +
+    '" aria-label="Remove ' + escapeText(item.name) + '"><i class="fas fa-times"></i></button></div>'
+  ).join('');
+
+  orderItems.querySelectorAll('.order-item-remove').forEach(button => {
+    button.addEventListener('click', () => {
+      cart.splice(Number(button.dataset.index), 1);
+      renderCart();
+    });
   });
 }
-document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
-  btn.addEventListener('click', event => {
-    event.preventDefault();
-    const menu = btn.closest('.nav-dropdown');
-    const open = menu.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(open));
-  });
-});
+
+function addToCart(name, price) {
+  const amount = Number.parseFloat(price);
+  if (!name || !Number.isFinite(amount) || amount <= 0) return;
+  const existing = cart.find(item => item.name === name);
+  if (existing) existing.quantity++;
+  else cart.push({ name, price: amount, quantity: 1 });
+  renderCart();
+  orderPanel?.classList.add('vis');
+  if (orderPill) {
+    orderPill.style.transform = 'scale(1.06)';
+    window.setTimeout(() => { orderPill.style.transform = ''; }, 180);
+  }
+}
+
 document.addEventListener('click', event => {
-  if (!event.target.closest('.nav-dropdown')) {
-    document.querySelectorAll('.nav-dropdown').forEach(menu => {
-      menu.classList.remove('open');
-      menu.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
-    });
-  }
-  if (header && !event.target.closest('#navbar') && !event.target.closest('#burger')) {
-    header.classList.remove('open');
-    burger?.setAttribute('aria-expanded', 'false');
-  }
+  const button = event.target.closest('.add-btn');
+  if (!button || button.disabled) return;
+  addToCart(button.dataset.name, button.dataset.price);
+  button.classList.add('added');
+  button.textContent = '✓ Added';
+  window.setTimeout(() => {
+    button.classList.remove('added');
+    button.textContent = '+ Add';
+  }, 1400);
 });
 
-const quickStrip = document.getElementById('quickStrip');
-const quickNav = document.querySelector('.quick-nav');
-const sectionLinks = quickStrip ? [...quickStrip.querySelectorAll('a')] : [];
-const sections = [...document.querySelectorAll('main section[id]')];
-
-sectionLinks.forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    const target = document.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    if (target.classList.contains('collapsed')) {
-      target.classList.remove('collapsed');
-      target.querySelector('.section-header')?.setAttribute('aria-expanded', 'true');
-    }
-    const offset = headerHeight() + (quickNav ? quickNav.offsetHeight : 0) + 8;
-    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
-  });
+orderPill?.addEventListener('click', () => orderPanel?.classList.toggle('vis'));
+orderClose?.addEventListener('click', () => orderPanel?.classList.remove('vis'));
+orderClear?.addEventListener('click', () => {
+  cart = [];
+  renderCart();
 });
 
-function updateQuickNav() {
-  if (!quickStrip) return;
-  const position = window.scrollY + headerHeight() + (quickNav ? quickNav.offsetHeight : 0) + 80;
-  let current = null;
-  sections.forEach(section => {
-    if (position >= section.offsetTop) current = section.id;
-  });
-  sectionLinks.forEach(link => {
-    const active = link.getAttribute('href') === '#' + current;
-    link.classList.toggle('active', active);
-    if (active) {
-      const left = link.offsetLeft - quickStrip.clientWidth / 2 + link.offsetWidth / 2;
-      quickStrip.scrollTo({ left, behavior: 'smooth' });
-    }
-  });
-}
-
-document.querySelectorAll('.section-header').forEach(heading => {
-  const toggle = () => {
-    if (window.innerWidth > 768) return;
-    const section = heading.closest('.menu-section');
-    if (!section) return;
-    const collapsed = section.classList.toggle('collapsed');
-    heading.setAttribute('aria-expanded', String(!collapsed));
-  };
-  heading.addEventListener('click', toggle);
-  heading.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      toggle();
-    }
-  });
-});
-
-const revealElements = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.06, rootMargin: '0px 0px 80px 0px' });
-  revealElements.forEach(element => revealObserver.observe(element));
-} else {
-  revealElements.forEach(element => element.classList.add('active'));
-}
-
-const cards = [...document.querySelectorAll('.item-card')];
-const menuSections = [...document.querySelectorAll('.menu-section')];
-const searchInput = document.getElementById('menuSearch');
-const searchClear = document.getElementById('searchClear');
-const filterButtons = [...document.querySelectorAll('.fpill')];
-const resultsCount = document.getElementById('resultsCount');
-const noResults = document.getElementById('noResults');
-const activeFilters = new Set();
-let searchTerm = '';
-
-function runFilters() {
-  const term = searchTerm.trim().toLowerCase();
-  const hasFilters = Boolean(term) || activeFilters.size > 0;
-  let visibleCount = 0;
-
-  cards.forEach(card => {
-    const text = ((card.querySelector('h3')?.textContent || '') + ' ' +
-      (card.querySelector('p')?.textContent || '')).toLowerCase();
-    const tags = (card.dataset.tags || '').split(/\s+/).filter(Boolean);
-    const matchesSearch = !term || text.includes(term);
-    let matchesDiet = true;
-
-    activeFilters.forEach(filter => {
-      const button = filterButtons.find(item => item.dataset.filter === filter);
-      if (button?.dataset.exclude) {
-        if (tags.includes(button.dataset.exclude)) matchesDiet = false;
-      } else if (!tags.includes(filter)) {
-        matchesDiet = false;
-      }
-    });
-
-    card.classList.toggle('hidden-by-search', !matchesSearch);
-    card.classList.toggle('hidden-by-diet', matchesSearch && !matchesDiet);
-    if (matchesSearch && matchesDiet) visibleCount++;
-  });
-
-  menuSections.forEach(section => {
-    const hasVisibleCards = section.querySelectorAll('.item-card:not(.hidden-by-search):not(.hidden-by-diet)').length > 0;
-    section.classList.toggle('hidden-by-filter', !hasVisibleCards);
-  });
-
-  if (resultsCount) {
-    resultsCount.textContent = hasFilters
-      ? visibleCount + ' tray' + (visibleCount === 1 ? '' : 's') + ' found'
-      : cards.length + ' tray options';
-    resultsCount.classList.toggle('active', hasFilters);
-  }
-  if (noResults) noResults.style.display = visibleCount === 0 && hasFilters ? 'block' : 'none';
-}
-
-if (searchInput) {
-  searchInput.addEventListener('input', () => {
-    searchTerm = searchInput.value;
-    searchClear?.classList.toggle('vis', searchTerm.length > 0);
-    runFilters();
-  });
-}
-if (searchClear) {
-  searchClear.addEventListener('click', () => {
-    if (searchInput) {
-      searchInput.value = '';
-      searchTerm = '';
-      searchClear.classList.remove('vis');
-      runFilters();
-      searchInput.focus();
-    }
-  });
-}
-filterButtons.forEach(button => {
-  button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    if (activeFilters.has(filter)) {
-      activeFilters.delete(filter);
-      button.classList.remove('on');
-      button.setAttribute('aria-pressed', 'false');
-    } else {
-      activeFilters.add(filter);
-      button.classList.add('on');
-      button.setAttribute('aria-pressed', 'true');
-    }
-    runFilters();
-  });
-});
-runFilters();
-
-let cart = [];
-const orderPanel = document.getElementById('orderPanel');
-const orderPill = document.getElementById('orderPill');
-const orderItems = document.getElementById('orderItems');
-const orderCount = document.getElementById('orderCount');
-const orderTotal = document.getElementById('orderTotal');
-const orderCopy = document.getElementById('orderCopy');
-const orderClear = document.getElementById('orderClear');
-const orderClose = document.getElementById('orderClose');
-
-function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[character]);
-}
-
-function renderCart() {
+async function copyOrderList() {
+  if (!cart.length) return;
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  if (orderCount) orderCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-  if (orderTotal) orderTotal.textContent = '
+  const lines = [
+    'Rockland Grub — Take-Home Tray Order',
+    '------------------------------------',
+    ...cart.map(item => (item.quantity > 1 ? item.quantity + '× ' : '') +
+      item.name + '  
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2)),
+    '------------------------------------',
+    'Estimated total: 
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2),
+    '',
+    'Call to order: 845-535-3580'
+  ];
+  const text = lines.join('\n');
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } else {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      copied = document.execCommand('copy');
+      field.remove();
+    }
+  } catch (error) {
+    console.error('[takehome] Could not copy order list:', error);
+  }
+  if (orderCopy) {
+    const original = '<i class="fas fa-copy"></i> Copy List';
+    orderCopy.innerHTML = copied ? '<i class="fas fa-check"></i> Copied!' : '<i class="fas fa-exclamation-triangle"></i> Copy failed';
+    window.setTimeout(() => { orderCopy.innerHTML = original; }, 1800);
+  }
+}
+orderCopy?.addEventListener('click', copyOrderList);
+
+document.addEventListener('click', event => {
+  if (orderPanel && !orderPanel.contains(event.target) &&
+      orderPill && !orderPill.contains(event.target)) {
+    orderPanel.classList.remove('vis');
+  }
+});
+
+window.addEventListener('scroll', updateQuickNav, { passive: true });
+updateQuickNav();
+</script>
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
++total.toFixed(2);if(!items)return;if(!cart.length){items.innerHTML='<p class="order-empty">Your list is empty.<br>Hit "+ Add" on any tray!</p>';return;}items.innerHTML=cart.map((item,index)=>'<div class="order-item"><span class="order-item-name">'+(item.qty>1?item.qty+'× ':'')+safeText(item.name)+'</span><span class="order-item-price"><!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2);
+  if (!orderItems) return;
+
+  if (!cart.length) {
+    orderItems.innerHTML = '<p class="order-empty">Your list is empty.<br>Hit "+ Add" on any tray!</p>';
+    return;
+  }
+
+  orderItems.innerHTML = cart.map((item, index) =>
+    '<div class="order-item"><span class="order-item-name">' +
+    (item.quantity > 1 ? item.quantity + '× ' : '') + escapeText(item.name) +
+    '</span><span class="order-item-price">
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2) +
+    '</span><button type="button" class="order-item-remove" data-index="' + index +
+    '" aria-label="Remove ' + escapeText(item.name) + '"><i class="fas fa-times"></i></button></div>'
+  ).join('');
+
+  orderItems.querySelectorAll('.order-item-remove').forEach(button => {
+    button.addEventListener('click', () => {
+      cart.splice(Number(button.dataset.index), 1);
+      renderCart();
+    });
+  });
+}
+
+function addToCart(name, price) {
+  const amount = Number.parseFloat(price);
+  if (!name || !Number.isFinite(amount) || amount <= 0) return;
+  const existing = cart.find(item => item.name === name);
+  if (existing) existing.quantity++;
+  else cart.push({ name, price: amount, quantity: 1 });
+  renderCart();
+  orderPanel?.classList.add('vis');
+  if (orderPill) {
+    orderPill.style.transform = 'scale(1.06)';
+    window.setTimeout(() => { orderPill.style.transform = ''; }, 180);
+  }
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('.add-btn');
+  if (!button || button.disabled) return;
+  addToCart(button.dataset.name, button.dataset.price);
+  button.classList.add('added');
+  button.textContent = '✓ Added';
+  window.setTimeout(() => {
+    button.classList.remove('added');
+    button.textContent = '+ Add';
+  }, 1400);
+});
+
+orderPill?.addEventListener('click', () => orderPanel?.classList.toggle('vis'));
+orderClose?.addEventListener('click', () => orderPanel?.classList.remove('vis'));
+orderClear?.addEventListener('click', () => {
+  cart = [];
+  renderCart();
+});
+
+async function copyOrderList() {
+  if (!cart.length) return;
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const lines = [
+    'Rockland Grub — Take-Home Tray Order',
+    '------------------------------------',
+    ...cart.map(item => (item.quantity > 1 ? item.quantity + '× ' : '') +
+      item.name + '  
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2)),
+    '------------------------------------',
+    'Estimated total: 
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2),
+    '',
+    'Call to order: 845-535-3580'
+  ];
+  const text = lines.join('\n');
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } else {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      copied = document.execCommand('copy');
+      field.remove();
+    }
+  } catch (error) {
+    console.error('[takehome] Could not copy order list:', error);
+  }
+  if (orderCopy) {
+    const original = '<i class="fas fa-copy"></i> Copy List';
+    orderCopy.innerHTML = copied ? '<i class="fas fa-check"></i> Copied!' : '<i class="fas fa-exclamation-triangle"></i> Copy failed';
+    window.setTimeout(() => { orderCopy.innerHTML = original; }, 1800);
+  }
+}
+orderCopy?.addEventListener('click', copyOrderList);
+
+document.addEventListener('click', event => {
+  if (orderPanel && !orderPanel.contains(event.target) &&
+      orderPill && !orderPill.contains(event.target)) {
+    orderPanel.classList.remove('vis');
+  }
+});
+
+window.addEventListener('scroll', updateQuickNav, { passive: true });
+updateQuickNav();
+</script>
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
++(item.price*item.qty).toFixed(2)+'</span><button type="button" class="order-item-remove" data-index="'+index+'" aria-label="Remove '+safeText(item.name)+'"><i class="fas fa-times"></i></button></div>').join('');items.querySelectorAll('.order-item-remove').forEach(button=>button.addEventListener('click',()=>{cart.splice(Number(button.dataset.index),1);renderCart();}));} function addToCart(name,price){const amount=Number.parseFloat(price);if(!name||!Number.isFinite(amount)||amount<=0)return;const found=cart.find(item=>item.name===name);if(found)found.qty++;else cart.push({name,price:amount,qty:1});renderCart();panel?.classList.add('vis');} document.addEventListener('click',event=>{const button=event.target.closest('.add-btn');if(!button||button.disabled)return;addToCart(button.dataset.name,button.dataset.price);button.classList.add('added');button.textContent='✓ Added';window.setTimeout(()=>{button.classList.remove('added');button.textContent='+ Add';},1400);}); pill?.addEventListener('click',()=>panel?.classList.toggle('vis')); document.getElementById('orderClose')?.addEventListener('click',()=>panel?.classList.remove('vis')); document.getElementById('orderClear')?.addEventListener('click',()=>{cart=[];renderCart();}); async function copyTrayList(){if(!cart.length)return;const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0),text=['Rockland Grub — Take-Home Tray Order','------------------------------------',...cart.map(item=>(item.qty>1?item.qty+'× ':'')+item.name+' <!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2);
+  if (!orderItems) return;
+
+  if (!cart.length) {
+    orderItems.innerHTML = '<p class="order-empty">Your list is empty.<br>Hit "+ Add" on any tray!</p>';
+    return;
+  }
+
+  orderItems.innerHTML = cart.map((item, index) =>
+    '<div class="order-item"><span class="order-item-name">' +
+    (item.quantity > 1 ? item.quantity + '× ' : '') + escapeText(item.name) +
+    '</span><span class="order-item-price">
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2) +
+    '</span><button type="button" class="order-item-remove" data-index="' + index +
+    '" aria-label="Remove ' + escapeText(item.name) + '"><i class="fas fa-times"></i></button></div>'
+  ).join('');
+
+  orderItems.querySelectorAll('.order-item-remove').forEach(button => {
+    button.addEventListener('click', () => {
+      cart.splice(Number(button.dataset.index), 1);
+      renderCart();
+    });
+  });
+}
+
+function addToCart(name, price) {
+  const amount = Number.parseFloat(price);
+  if (!name || !Number.isFinite(amount) || amount <= 0) return;
+  const existing = cart.find(item => item.name === name);
+  if (existing) existing.quantity++;
+  else cart.push({ name, price: amount, quantity: 1 });
+  renderCart();
+  orderPanel?.classList.add('vis');
+  if (orderPill) {
+    orderPill.style.transform = 'scale(1.06)';
+    window.setTimeout(() => { orderPill.style.transform = ''; }, 180);
+  }
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('.add-btn');
+  if (!button || button.disabled) return;
+  addToCart(button.dataset.name, button.dataset.price);
+  button.classList.add('added');
+  button.textContent = '✓ Added';
+  window.setTimeout(() => {
+    button.classList.remove('added');
+    button.textContent = '+ Add';
+  }, 1400);
+});
+
+orderPill?.addEventListener('click', () => orderPanel?.classList.toggle('vis'));
+orderClose?.addEventListener('click', () => orderPanel?.classList.remove('vis'));
+orderClear?.addEventListener('click', () => {
+  cart = [];
+  renderCart();
+});
+
+async function copyOrderList() {
+  if (!cart.length) return;
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const lines = [
+    'Rockland Grub — Take-Home Tray Order',
+    '------------------------------------',
+    ...cart.map(item => (item.quantity > 1 ? item.quantity + '× ' : '') +
+      item.name + '  
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2)),
+    '------------------------------------',
+    'Estimated total: 
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2),
+    '',
+    'Call to order: 845-535-3580'
+  ];
+  const text = lines.join('\n');
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } else {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      copied = document.execCommand('copy');
+      field.remove();
+    }
+  } catch (error) {
+    console.error('[takehome] Could not copy order list:', error);
+  }
+  if (orderCopy) {
+    const original = '<i class="fas fa-copy"></i> Copy List';
+    orderCopy.innerHTML = copied ? '<i class="fas fa-check"></i> Copied!' : '<i class="fas fa-exclamation-triangle"></i> Copy failed';
+    window.setTimeout(() => { orderCopy.innerHTML = original; }, 1800);
+  }
+}
+orderCopy?.addEventListener('click', copyOrderList);
+
+document.addEventListener('click', event => {
+  if (orderPanel && !orderPanel.contains(event.target) &&
+      orderPill && !orderPill.contains(event.target)) {
+    orderPanel.classList.remove('vis');
+  }
+});
+
+window.addEventListener('scroll', updateQuickNav, { passive: true });
+updateQuickNav();
+</script>
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
++(item.price*item.qty).toFixed(2)),'------------------------------------','Estimated total: <!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2);
+  if (!orderItems) return;
+
+  if (!cart.length) {
+    orderItems.innerHTML = '<p class="order-empty">Your list is empty.<br>Hit "+ Add" on any tray!</p>';
+    return;
+  }
+
+  orderItems.innerHTML = cart.map((item, index) =>
+    '<div class="order-item"><span class="order-item-name">' +
+    (item.quantity > 1 ? item.quantity + '× ' : '') + escapeText(item.name) +
+    '</span><span class="order-item-price">
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2) +
+    '</span><button type="button" class="order-item-remove" data-index="' + index +
+    '" aria-label="Remove ' + escapeText(item.name) + '"><i class="fas fa-times"></i></button></div>'
+  ).join('');
+
+  orderItems.querySelectorAll('.order-item-remove').forEach(button => {
+    button.addEventListener('click', () => {
+      cart.splice(Number(button.dataset.index), 1);
+      renderCart();
+    });
+  });
+}
+
+function addToCart(name, price) {
+  const amount = Number.parseFloat(price);
+  if (!name || !Number.isFinite(amount) || amount <= 0) return;
+  const existing = cart.find(item => item.name === name);
+  if (existing) existing.quantity++;
+  else cart.push({ name, price: amount, quantity: 1 });
+  renderCart();
+  orderPanel?.classList.add('vis');
+  if (orderPill) {
+    orderPill.style.transform = 'scale(1.06)';
+    window.setTimeout(() => { orderPill.style.transform = ''; }, 180);
+  }
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('.add-btn');
+  if (!button || button.disabled) return;
+  addToCart(button.dataset.name, button.dataset.price);
+  button.classList.add('added');
+  button.textContent = '✓ Added';
+  window.setTimeout(() => {
+    button.classList.remove('added');
+    button.textContent = '+ Add';
+  }, 1400);
+});
+
+orderPill?.addEventListener('click', () => orderPanel?.classList.toggle('vis'));
+orderClose?.addEventListener('click', () => orderPanel?.classList.remove('vis'));
+orderClear?.addEventListener('click', () => {
+  cart = [];
+  renderCart();
+});
+
+async function copyOrderList() {
+  if (!cart.length) return;
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const lines = [
+    'Rockland Grub — Take-Home Tray Order',
+    '------------------------------------',
+    ...cart.map(item => (item.quantity > 1 ? item.quantity + '× ' : '') +
+      item.name + '  
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + (item.price * item.quantity).toFixed(2)),
+    '------------------------------------',
+    'Estimated total: 
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+ + total.toFixed(2),
+    '',
+    'Call to order: 845-535-3580'
+  ];
+  const text = lines.join('\n');
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } else {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      copied = document.execCommand('copy');
+      field.remove();
+    }
+  } catch (error) {
+    console.error('[takehome] Could not copy order list:', error);
+  }
+  if (orderCopy) {
+    const original = '<i class="fas fa-copy"></i> Copy List';
+    orderCopy.innerHTML = copied ? '<i class="fas fa-check"></i> Copied!' : '<i class="fas fa-exclamation-triangle"></i> Copy failed';
+    window.setTimeout(() => { orderCopy.innerHTML = original; }, 1800);
+  }
+}
+orderCopy?.addEventListener('click', copyOrderList);
+
+document.addEventListener('click', event => {
+  if (orderPanel && !orderPanel.contains(event.target) &&
+      orderPill && !orderPill.contains(event.target)) {
+    orderPanel.classList.remove('vis');
+  }
+});
+
+window.addEventListener('scroll', updateQuickNav, { passive: true });
+updateQuickNav();
+</script>
+
+<!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
+<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
+  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
+</a>
+<script>
+(function initMobileCallBar(){
+  var bar = document.getElementById('mobileCallBar');
+  if (!bar) return;
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (y > 80 && diff > 4) bar.classList.add('hide');
+      else if (diff < -4) bar.classList.remove('hide');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
++total.toFixed(2),'','Call to order: 845-535-3580'].join('\n');let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}else{const field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');field.style.cssText='position:fixed;opacity:0';document.body.appendChild(field);field.select();copied=document.execCommand('copy');field.remove();}}catch(error){console.error('[takehome] Copy failed:',error);}if(copyButton){copyButton.innerHTML=copied?'<i class="fas fa-check"></i> Copied!':'<i class="fas fa-exclamation-triangle"></i> Copy failed';window.setTimeout(()=>{copyButton.innerHTML='<i class="fas fa-copy"></i> Copy List';},1800);}} copyButton?.addEventListener('click',copyTrayList); document.addEventListener('click',event=>{if(panel&&!panel.contains(event.target)&&pill&&!pill.contains(event.target))panel.classList.remove('vis');});
+</script>
 
 <!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
 <a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
