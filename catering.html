@@ -297,6 +297,32 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
 .reveal.active{opacity:1;transform:none}
+@media print{
+ @page{size:letter;margin:.48in}
+ html,body{background:#fff!important;color:#24211d!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,.hero-bg,.hero-overlay,.hero-ctas,.mobile-call-bar,footer,.inquiry-status-wrap,.package-builder,.catering-form,.back-to-top{display:none!important}
+ .hero{height:auto;min-height:0;padding:0 0 14px;background:#fff!important;color:#24211d!important;break-after:avoid}
+ .hero-content{padding:0!important;max-width:none}
+ .hero h1{color:#24211d!important;font-size:25pt;margin:0;text-shadow:none}
+ .hero-sub{color:#80613b!important;opacity:1;font-size:9pt;margin:2px 0 0}
+ #packages{padding:0!important;background:#fff!important}
+ #packages .section-inner{max-width:none;padding:0!important}
+ #packages h2{font-size:19pt;color:#342b20;margin:0 0 5px}
+ #packages .section-lead{font-size:9pt;margin:0 0 12px;color:#5b554d}
+ .tier-tabs{display:none!important}
+ .tier-panels{display:block!important}
+ .tier-panel,.tier-panel:not(.on){display:block!important;opacity:1!important;visibility:visible!important;height:auto!important;overflow:visible!important;margin:0 0 14px;break-inside:auto}
+ .tier-card{display:block!important;box-shadow:none!important;border:1px solid #d8c7ad!important;border-radius:5px!important;break-inside:auto}
+ .tier-card-head{background:#f6f0e6!important;color:#24211d!important;padding:10px 12px!important}
+ .tier-card-head h3{color:#352a1d!important;font-size:14pt}
+ .tier-headline-price{color:#765326!important;font-size:13pt!important;font-weight:700}
+ .tier-sections{padding:9px 12px!important}
+ .tier-block{break-inside:avoid;margin-bottom:8px}
+ .tier-block h4{font-size:9pt;color:#765326}
+ .option-list{font-size:8pt}
+ .badge{font-size:6pt}
+ a{color:inherit;text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -345,7 +371,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     <h1>Host Your Event at Rockland Grub</h1>
     <div class="hero-ctas">
       <a href="#packages" class="btn btn-gold"><i class="fas fa-utensils"></i> Explore Packages</a>
-      <a href="/public/files/Rockland_Catering_Menu.pdf" class="btn btn-outline" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Download Menu as PDF</a>
+      <button type="button" id="printMenuPdf" class="btn btn-outline"><i class="fas fa-file-pdf"></i> Download Menu as PDF</button>
       <a href="tel:+18455353580" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
     </div>
   </div>
@@ -1061,5 +1087,6 @@ function legacyCopy(text){
   }, { passive: true });
 })();
 </script>
+<script>document.getElementById('printMenuPdf')?.addEventListener('click',()=>window.print());</script>
 </body>
 </html>
