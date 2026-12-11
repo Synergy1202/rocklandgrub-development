@@ -371,7 +371,8 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     <h1>Host Your Event at Rockland Grub</h1>
     <div class="hero-ctas">
       <a href="#packages" class="btn btn-gold"><i class="fas fa-utensils"></i> Explore Packages</a>
-      <button type="button" id="printMenuPdf" class="btn btn-outline"><i class="fas fa-file-pdf"></i> Download Menu as PDF</button>
+      <a href="/public/files/Rockland_Catering_Menu.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> View PDF</a>
+      <a href="/public/files/Rockland_Catering_Menu.pdf" class="btn btn-outline" download="Rockland_Catering_Menu.pdf"><i class="fas fa-download" aria-hidden="true"></i> Download PDF</a>
       <a href="tel:+18455353580" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
     </div>
   </div>
@@ -1087,6 +1088,6 @@ function legacyCopy(text){
   }, { passive: true });
 })();
 </script>
-<script>document.getElementById('printMenuPdf')?.addEventListener('click',()=>window.print());</script>
+
 </body>
 </html>
