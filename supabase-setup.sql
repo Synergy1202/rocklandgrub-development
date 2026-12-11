@@ -64,7 +64,7 @@ CREATE INDEX IF NOT EXISTS catering_inquiries_status_idx  ON catering_inquiries 
 -- ============================================================
 
 INSERT INTO restaurant_config (key, value) VALUES
-  ('total_capacity',          '35'),    -- seats (owner-confirmed)
+  ('total_capacity',          '65'),    -- seats (owner-confirmed)
   ('dining_duration_minutes', '90'),    -- a reservation occupies 3 × 30-min slots
   ('slot_interval_minutes',   '30'),
   ('first_slot',              '12:00'), -- first seating
