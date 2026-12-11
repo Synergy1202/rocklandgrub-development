@@ -9,12 +9,12 @@
 
 <meta property="og:title"       content="Reservations – Rockland Grub">
 <meta property="og:description" content="Book a table online — Asian-fusion dining Tuesday through Saturday in West Nyack, NY.">
-<meta property="og:image"       content="https://rocklandgrubs.com/public/images/reservation_table_example.jpeg">
+<meta property="og:image"       content="https://rocklandgrubs.com/public/images/perfect_for_dates.jpeg">
 <meta property="og:url"         content="https://rocklandgrubs.com/reservations">
 <meta property="og:type"        content="website">
 
 <link rel="icon" type="image/jpeg" href="public/images/GrubLogo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
 
 <script type="application/ld+json">
@@ -37,11 +37,11 @@
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
 html{scroll-behavior:smooth}
-body{font-family:'Lato',sans-serif;background-color:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body{font-family:'Source Sans 3',sans-serif;background-color:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
 a{color:inherit;text-decoration:none}
-button{cursor:pointer;font-family:'Lato',sans-serif}
+button{cursor:pointer;font-family:'Source Sans 3',sans-serif}
 img{display:block;max-width:100%}
-h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif;color:var(--text)}
+h1,h2,h3,h4,h5,h6{font-family:'Fraunces',serif;color:var(--text)}
 
 /* HEADER */
 header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bottom:1px solid var(--header-border);padding:0 1.5rem;backdrop-filter:blur(8px)}
@@ -49,7 +49,7 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 .logo-link{display:flex;align-items:center}
 .logo{height:60px}
 .nav-links{display:flex;align-items:center;gap:1.75rem}
-.nav-links > a, .nav-dropdown-trigger{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;color:var(--text);position:relative;transition:color .25s;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:0}
+.nav-links > a, .nav-dropdown-trigger{font-family:'Fraunces',serif;font-weight:600;font-size:1rem;color:var(--text);position:relative;transition:color .25s;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:0}
 .nav-links > a::after, .nav-dropdown-trigger::after{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav-links > a:hover, .nav-dropdown-trigger:hover{color:var(--accent)}
 .nav-links > a:hover::after, .nav-dropdown-trigger:hover::after{transform:scaleX(1)}
@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 .nav-dropdown::after{content:'';position:absolute;top:100%;left:0;right:0;height:12px}
 .nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-width:210px;padding:.5rem 0;z-index:210}
 .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu{display:block}
-.nav-dropdown-menu a{display:block;padding:.65rem 1.2rem;color:var(--text);font-family:'Playfair Display',serif;font-weight:500;font-size:.95rem;transition:background .2s,color .2s}
+.nav-dropdown-menu a{display:block;padding:.65rem 1.2rem;color:var(--text);font-family:'Fraunces',serif;font-weight:500;font-size:.95rem;transition:background .2s,color .2s}
 .nav-dropdown-menu a:hover{background:var(--accent-bg);color:var(--accent)}
 .order-link{color:var(--accent) !important}
 .order-link::after{display:none !important}
@@ -81,14 +81,36 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 
 /* HERO */
 .hero{height:32vh;min-height:240px;background-color:#2C2C2C;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;padding:1.5rem 1rem}
-.hero-bg{position:absolute;inset:0;background:url('public/images/reservation_table_example.jpeg') center/cover no-repeat}
+.hero-bg{position:absolute;inset:0;background:url('public/images/perfect_for_dates.jpeg') center 52%/cover no-repeat}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65))}
 .hero-content{position:relative;z-index:2;text-align:center;max-width:680px}
 .hero h1{color:#fff;font-size:clamp(2rem,5.5vw,3.4rem);letter-spacing:1px;margin-bottom:.5rem;text-transform:uppercase}
 .hero-sub{font-style:italic;color:#fff;opacity:.92;font-size:1rem;letter-spacing:.3px}
 
+/* RESERVATIONS EDITORIAL REFRESH */
+.reserve-eyebrow{font-size:.72rem;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;color:#e6c99f;margin-bottom:.8rem}
+.hero h1{text-transform:none;letter-spacing:.2px;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.02}
+.hero-sub{font-style:normal;font-size:1rem;letter-spacing:.5px}
+.reserve-hero-call{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;color:#fff;text-decoration:none;font-size:.88rem;font-weight:700;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:.25rem}
+.booking-preview-note{max-width:1080px;margin:1.5rem auto 0;padding:1rem 1.25rem;display:flex;gap:.9rem;align-items:flex-start;background:#fff8e9;border:1px solid #e5c994;border-radius:12px;color:#493b2c}
+.booking-preview-note>i{font-size:1.15rem;color:#9b713e;margin-top:.15rem}
+.booking-preview-note strong{display:block;font-size:.9rem;margin-bottom:.2rem}
+.booking-preview-note p{margin:0;color:#665744;font-size:.84rem;line-height:1.55}
+.reservation-story{max-width:1120px;margin:2.4rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:1.1fr 1.2fr .8fr;grid-template-rows:190px 190px;gap:1rem}
+.reservation-story-copy{grid-row:1/3;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.2rem 1.4rem 0}
+.story-kicker{font-size:.7rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--accent-deep);margin-bottom:.7rem}
+.reservation-story-copy h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.12;color:var(--text);margin-bottom:.8rem}
+.reservation-story-copy p{font-size:.94rem;line-height:1.75;color:var(--text-secondary);margin-bottom:1rem}
+.story-menu-link{color:var(--accent-deep);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
+.reservation-story-photo{position:relative;overflow:hidden;border-radius:12px;min-height:0;background:var(--bg-alt);box-shadow:var(--shadow)}
+.reservation-story-main{grid-row:1/3}
+.reservation-story-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.reservation-story-photo:hover img{transform:scale(1.04)}
+.reservation-story-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .8rem;color:#fff;font-size:.8rem;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(max-width:760px){.reservation-story{grid-template-columns:1fr 1fr;grid-template-rows:auto 190px 150px}.reservation-story-copy{grid-column:1/-1;grid-row:auto;padding:.2rem 0 .4rem}.reservation-story-main{grid-column:1/-1;grid-row:auto}.booking-preview-note{margin:1rem 1rem 0}.reserve-wrap{padding-top:2rem}}
+@media(max-width:480px){.reservation-story{grid-template-rows:auto 190px 145px;gap:.7rem}.reservation-story-photo{border-radius:9px}.booking-preview-note{padding:.9rem}.reserve-hero-call{font-size:.78rem}}
 /* BUTTONS */
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;border-radius:8px;font-weight:700;font-size:.92rem;letter-spacing:.3px;transition:transform .2s,background-color .2s,color .2s,border-color .2s,box-shadow .2s;border:1.5px solid;font-family:'Lato',sans-serif}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;border-radius:8px;font-weight:700;font-size:.92rem;letter-spacing:.3px;transition:transform .2s,background-color .2s,color .2s,border-color .2s,box-shadow .2s;border:1.5px solid;font-family:'Source Sans 3',sans-serif}
 .btn-gold{background-color:var(--accent);border-color:var(--accent);color:#fff}
 .btn-gold:hover{background-color:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px);box-shadow:0 6px 20px rgba(195,155,106,.35)}
 .btn-outline{background-color:transparent;color:var(--accent-deep);border-color:var(--accent-border)}
@@ -100,7 +122,7 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 .reserve-card{background-color:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem 1.75rem}
 @media(min-width:769px){.reserve-card{padding:2.5rem 2.25rem}}
 
-.step-h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--accent-deep);margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem}
+.step-h2{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--accent-deep);margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem}
 .step-h2 i{font-size:.9rem;color:var(--accent)}
 .step-block{margin-bottom:1.75rem}
 .step-block:last-of-type{margin-bottom:0}
@@ -108,7 +130,7 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 .step-error{font-size:.88rem;color:#c44;margin-top:.4rem;min-height:1.1em}
 
 /* DATE PICKER */
-.date-input{width:100%;max-width:280px;padding:.7rem .85rem;border:1px solid var(--border);border-radius:6px;background-color:var(--surface);color:var(--text);font-family:'Lato',sans-serif;font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.date-input{width:100%;max-width:280px;padding:.7rem .85rem;border:1px solid var(--border);border-radius:6px;background-color:var(--surface);color:var(--text);font-family:'Source Sans 3',sans-serif;font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
 .date-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);background-color:#fff}
 
 .closed-note{background-color:var(--accent-bg);border:1px solid var(--accent-border);border-radius:6px;padding:.7rem 1rem;color:var(--text-secondary);font-size:.92rem;margin-top:.65rem}
@@ -116,7 +138,7 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 /* Mini calendar — next 4 weeks, two states only (open vs unavailable). */
 .cal-wrap{margin-top:1rem;max-width:520px}
 .cal-headline{display:flex;align-items:baseline;justify-content:space-between;font-size:.85rem;color:var(--text-secondary);margin-bottom:.4rem;gap:.5rem;flex-wrap:wrap}
-.cal-headline strong{color:var(--accent-deep);font-family:'Playfair Display',serif;font-size:.95rem}
+.cal-headline strong{color:var(--accent-deep);font-family:'Fraunces',serif;font-size:.95rem}
 .cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;text-align:center;font-size:.66rem;color:var(--text-secondary);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.35rem}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
 .cal-cell{aspect-ratio:1/1;border:1px solid var(--accent-border);border-radius:6px;background-color:var(--card-bg);color:var(--accent-deep);font-size:.95rem;font-weight:700;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s,transform .15s;padding:.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:inherit}
@@ -159,7 +181,7 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 
 .submit-row{display:flex;justify-content:flex-end;align-items:center;gap:.85rem;margin-top:.5rem;flex-wrap:wrap}
 .submit-note{font-size:.85rem;color:var(--text-secondary);flex:1;min-width:200px}
-.retry-btn{margin-left:.4rem;background-color:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-deep);padding:.35rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;transition:background-color .2s,color .2s,border-color .2s;font-family:'Lato',sans-serif;display:none}
+.retry-btn{margin-left:.4rem;background-color:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-deep);padding:.35rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;transition:background-color .2s,color .2s,border-color .2s;font-family:'Source Sans 3',sans-serif;display:none}
 .retry-btn:hover{background-color:var(--accent);color:#fff;border-color:var(--accent)}
 .retry-btn.show{display:inline-flex;align-items:center;gap:.35rem}
 
@@ -176,20 +198,20 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 
 /* FOOTER */
 /* CALL CTA — desktop header phone + mobile-only sticky bottom bar */
-.header-phone{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-secondary);font-family:'Lato',sans-serif;font-size:.88rem;font-weight:600;transition:color .2s;letter-spacing:.2px;margin-left:.4rem;white-space:nowrap}
+.header-phone{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-secondary);font-family:'Source Sans 3',sans-serif;font-size:.88rem;font-weight:600;transition:color .2s;letter-spacing:.2px;margin-left:.4rem;white-space:nowrap}
 .header-phone i{color:var(--accent);font-size:.85rem}
 .header-phone:hover{color:var(--accent-deep)}
 .header-phone:hover i{color:var(--accent-hover)}
 .header-phone::after{display:none !important}
 @media(max-width:768px){.header-phone{display:none}}
-.mobile-call-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;background-color:var(--accent-deep);color:#fff;text-align:center;padding:.7rem 1rem;font-family:'Lato',sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.3px;box-shadow:0 -2px 12px rgba(0,0,0,.18);transition:transform .3s ease-out;text-decoration:none;line-height:1.2}
+.mobile-call-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;background-color:var(--accent-deep);color:#fff;text-align:center;padding:.7rem 1rem;font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.3px;box-shadow:0 -2px 12px rgba(0,0,0,.18);transition:transform .3s ease-out;text-decoration:none;line-height:1.2}
 .mobile-call-bar i{margin-right:.55rem;color:var(--accent-light)}
 .mobile-call-bar.hide{transform:translateY(100%)}
 @media(max-width:768px){.mobile-call-bar{display:block}body{padding-bottom:48px}}
 
 footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem 1.5rem 1.75rem}
 .footer-container{max-width:1260px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
-.footer-col h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1rem;color:var(--accent-light)}
+.footer-col h3{font-family:'Fraunces',serif;font-size:1.15rem;margin-bottom:1rem;color:var(--accent-light)}
 .footer-logo{height:60px;margin-bottom:.75rem;filter:brightness(0) invert(1)}
 .footer-tagline{font-style:italic;opacity:.85;margin-bottom:.75rem;font-size:.95rem}
 .footer-address,.footer-phone{font-size:.95rem;line-height:1.6;opacity:.85}
@@ -205,6 +227,40 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 .footer-credit{margin-top:.55rem !important;font-size:.8rem;font-weight:500;opacity:1}
 .ali-credit{color:#ff4fa3;text-shadow:0 0 8px rgba(255,79,163,.5),0 0 16px rgba(255,79,163,.25);text-decoration:none;letter-spacing:.3px;transition:text-shadow .25s ease}
 .ali-credit:hover{text-shadow:0 0 16px rgba(255,79,163,.6),0 0 32px rgba(255,79,163,.3);text-decoration:underline}
+
+/* RESERVATION HERO — clearer hierarchy and a real tap-to-call action */
+.hero{height:auto;min-height:390px;padding:4.25rem 1.25rem 4rem}
+.hero-content{width:min(100%,860px);padding:1rem .75rem}
+.reserve-eyebrow{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;padding:.55rem 1rem;border:1px solid rgba(230,201,159,.72);border-radius:999px;background:rgba(24,20,16,.34);color:#f4d8b0;font-size:.72rem;line-height:1.3;letter-spacing:2px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero h1{margin:0 auto .85rem;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.06;max-width:780px;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.32)}
+.hero-sub{margin:0 auto;color:#fff;font-size:clamp(.95rem,2vw,1.08rem);line-height:1.6;letter-spacing:.25px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.reserve-hero-call{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;margin:1.45rem auto 0;padding:.9rem 1.35rem;min-height:48px;border:1px solid #e4be8a;border-radius:8px;background:#c39b6a;color:#241f19;font-size:.92rem;font-weight:800;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:background .2s,transform .2s,box-shadow .2s}
+.reserve-hero-call i{font-size:.95rem}
+.reserve-hero-call:hover{background:#e4be8a;color:#241f19;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+@media(max-width:600px){
+ .hero{min-height:360px;padding:3.25rem 1rem}
+ .hero-content{padding:.5rem 0}
+ .reserve-eyebrow{font-size:.64rem;letter-spacing:1.6px;margin-bottom:.9rem}
+ .hero h1{font-size:clamp(2.25rem,10vw,3.25rem);line-height:1.08}
+ .hero-sub{max-width:340px;font-size:.92rem}
+ .reserve-hero-call{width:min(100%,340px);margin-top:1.2rem;padding:.85rem 1rem;font-size:.84rem}
+}
+
+
+/* RESERVATION DETAILS STRIP — replaces the development-only notice */
+.reservation-details-strip{max-width:1080px;margin:1.5rem auto 0;padding:1.25rem 1.4rem;display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:1rem;align-items:center;background:linear-gradient(115deg,#fffaf1,#f4ead9);border:1px solid rgba(195,155,106,.28);border-radius:14px;box-shadow:0 8px 28px rgba(50,35,20,.06)}
+.reservation-details-intro{padding-right:.6rem}
+.reservation-details-kicker{display:block;margin-bottom:.3rem;color:#8b6914;font-size:.66rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.reservation-details-intro h2{font-size:1.12rem;line-height:1.25;color:#30271e;margin-bottom:.25rem}
+.reservation-details-intro p{font-size:.82rem;line-height:1.45;color:#655849}
+.reservation-detail{display:flex;align-items:center;gap:.65rem;min-width:0}
+.reservation-detail-icon{flex:0 0 38px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#ead9bd;color:#76551f;font-size:.95rem}
+.reservation-detail strong,.reservation-detail small{display:block}
+.reservation-detail strong{font-size:.82rem;line-height:1.35;color:#30271e}
+.reservation-detail small{margin-top:.12rem;font-size:.7rem;line-height:1.35;color:#756858}
+@media(max-width:850px){.reservation-details-strip{grid-template-columns:1fr 1fr}.reservation-details-intro{grid-column:1/-1;padding-bottom:.35rem;border-bottom:1px solid rgba(139,105,20,.16)}}
+@media(max-width:480px){.reservation-details-strip{margin:1rem 1rem 0;padding:1rem;gap:.9rem}.reservation-detail{gap:.5rem}.reservation-detail-icon{flex-basis:34px;width:34px;height:34px;font-size:.85rem}.reservation-detail strong{font-size:.76rem}.reservation-detail small{font-size:.66rem}}
+
 </style>
 </head>
 <body>
@@ -237,9 +293,52 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   <div class="hero-bg" role="img" aria-label="A set dining table at Rockland Grub"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1>Book a Table</h1>
-    <p class="hero-sub">Tuesday – Saturday · 12 PM – 9 PM (last seating 7:30 PM)</p>
+    <p class="reserve-eyebrow">A seat at our table is waiting</p>
+    <h1>Make it a Grub night.</h1>
+    <p class="hero-sub">Reserve your table · Tuesday – Saturday · 12 PM – 9 PM</p>
+    <a class="reserve-hero-call" href="tel:+18455353580"><i class="fas fa-phone-alt" aria-hidden="true"></i> Prefer to book by phone? (845) 535-3580</a>
   </div>
+</section>
+
+<section class="reservation-details-strip" aria-label="Reservation information">
+  <div class="reservation-details-intro">
+    <span class="reservation-details-kicker">Make room for a good time</span>
+    <h2>Good food tastes better together.</h2>
+    <p>Pick your date, choose a time, and let us get the table ready.</p>
+  </div>
+  <div class="reservation-detail">
+    <span class="reservation-detail-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
+    <span><strong>Tuesday – Saturday</strong><small>We're ready when you are</small></span>
+  </div>
+  <div class="reservation-detail">
+    <span class="reservation-detail-icon"><i class="fas fa-clock" aria-hidden="true"></i></span>
+    <span><strong>12 PM – 9 PM</strong><small>Choose a time that works</small></span>
+  </div>
+  <div class="reservation-detail">
+    <span class="reservation-detail-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+    <span><strong>Up to 10 guests</strong><small>Planning for a bigger group? Call us</small></span>
+  </div>
+</section>
+
+<section class="reservation-story" aria-label="The Rockland Grub dining experience">
+  <div class="reservation-story-copy">
+    <span class="story-kicker">Good food. Good company.</span>
+    <h2>Come hungry. Leave happy.</h2>
+    <p>Settle in for bold Asian-fusion flavours, warm hospitality and a table worth gathering around.</p>
+    <a href="/menu" class="story-menu-link">Explore the menu <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <figure class="reservation-story-photo reservation-story-main">
+    <img src="public/images/dining_area.jpeg" alt="The dining area at Rockland Grub" loading="lazy">
+    <figcaption>Make yourself at home.</figcaption>
+  </figure>
+  <figure class="reservation-story-photo">
+    <img src="public/images/Fine_Dine.jpg" alt="A prepared dish from the Rockland Grub kitchen" loading="lazy">
+    <figcaption>Bold flavours, made with care.</figcaption>
+  </figure>
+  <figure class="reservation-story-photo">
+    <img src="public/images/location_kitchenview.jpg" alt="A view into the Rockland Grub kitchen" loading="lazy">
+    <figcaption>A little look behind the scenes.</figcaption>
+  </figure>
 </section>
 
 <main class="reserve-wrap">
@@ -317,8 +416,8 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
   <div class="confirm-card" id="confirmCard">
     <div class="confirm-icon"><i class="fas fa-check"></i></div>
-    <h2>You're all set!</h2>
-    <p>Here are your reservation details:</p>
+    <h2 id="confirmTitle">Reservation request received</h2>
+    <p id="confirmMessage">Thank you for choosing Rockland Grub. We look forward to welcoming you.</p>
     <div class="confirm-details" id="confirmDetails"></div>
     <div class="confirm-actions">
       <a href="/menu" class="btn btn-gold"><i class="fas fa-book-open"></i> Browse Menu</a>
@@ -370,15 +469,15 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 'use strict';
 
 /* ───────────────────────────────────────────────
-   TODO for Jordan — set these after creating the
-   Supabase project and running supabase-setup.sql.
+   Development Supabase configuration — keep this project separate from production.
    The anon key is safe to expose: RLS protects data.
 ─────────────────────────────────────────────── */
-const SUPABASE_URL      = 'https://lkslkwyphvntsfkuurar.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_dm4FTS8JJpwa6JoVjZ03Aw_e5ekLDNx';
+const SUPABASE_URL      = 'https://zofyfidlacosputpbjms.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KXifGhENieQFVRYFHoSD2Q_nCLcnnE2';
 
-// Development-only mode: keep all test bookings in this browser, never in production Supabase.
-const DEMO_MODE = true;
+// Local development stays in this browser. Vercel preview deployments use the separate development Supabase project.
+// The production restaurant domain remains isolated from this development database.
+const DEMO_MODE = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || !location.hostname.endsWith('.vercel.app');
 const DEMO_RESERVATIONS_KEY = 'rockland_grub_demo_reservations';
 const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
 function readDemoRows(key){
@@ -393,7 +492,7 @@ const sb = (!DEMO_MODE && window.supabase && SUPABASE_URL.startsWith('https://')
 
 /* Config defaults (overridden by restaurant_config when available) */
 const cfg = {
-  total_capacity: 30,
+  total_capacity: 65,
   dining_duration_minutes: 90,
   slot_interval_minutes: 30,
   first_slot: '12:00',
@@ -414,8 +513,9 @@ document.addEventListener('click', e => {
 let selectedDate = null;
 let selectedSlot = null;
 let selectedParty = null;
-let bookedToday = []; // [{time_slot, party_size}, ...] for selectedDate
-let cateringBlocked = 0; // sum(seats_blocked) for confirmed catering on selectedDate
+let bookedToday = []; // demo-only individual rows
+let liveSlotOccupancy = new Map(); // live RPC returns aggregate occupancy per slot
+let cateringBlocked = 0; // confirmed catering seats for selectedDate
 let availabilityMap = new Map(); // ISO date → { reserved, catering, status: 'open'|'limited'|'full'|'closed' }
 const FULL_DATE_THRESHOLD = 55;   // catering ≥ this on a date → block entire date
 const LIMITED_REMAINING = 20;     // dot indicator when remaining < this
@@ -477,23 +577,21 @@ async function loadAvailabilityMap(){
   const start = todayISO(0);
   const end   = todayISO(35); // include trailing days of week 5 for alignment safety
   try {
-    const [resReq, catReq] = await Promise.all([
-      sb.from('reservations').select('date, party_size').gte('date', start).lte('date', end).neq('status','cancelled'),
-      sb.from('public_catering_blocks').select('event_date, seats_blocked').gte('event_date', start).lte('event_date', end)
-    ]);
-    const acc = new Map();
-    (resReq.data || []).forEach(r => {
-      const e = acc.get(r.date) || { reserved:0, catering:0 };
-      e.reserved += r.party_size || 0;
-      acc.set(r.date, e);
+    const { data, error } = await sb.rpc('get_public_reservation_day_summary', {
+      p_start: start, p_end: end
     });
-    (catReq.data || []).forEach(r => {
-      const e = acc.get(r.event_date) || { reserved:0, catering:0 };
-      e.catering += r.seats_blocked || 0;
-      acc.set(r.event_date, e);
+    if (error) throw error;
+    const acc = new Map();
+    (data || []).forEach(r => {
+      acc.set(r.booking_date, {
+        reserved: Number(r.reserved_seats) || 0,
+        catering: Number(r.catering_seats) || 0
+      });
     });
     availabilityMap = acc;
-  } catch (e) { console.error('Could not load availability map', e); }
+  } catch (e) {
+    console.error('Could not load public availability summary', e);
+  }
 }
 
 // Public calendar shows only TWO states: 'open' (clickable) or 'unavailable' (closed,
@@ -642,10 +740,11 @@ dateInput.addEventListener('change', async () => {
 
 async function loadBookedForDate(iso){
   bookedToday = [];
+  liveSlotOccupancy = new Map();
   cateringBlocked = 0;
   if (DEMO_MODE){
     bookedToday = readDemoRows(DEMO_RESERVATIONS_KEY)
-      .filter(r => r.date === iso && r.status !== 'cancelled')
+      .filter(r => r.date === iso && !['cancelled','no-show'].includes(r.status))
       .map(r => ({ time_slot:r.time_slot, party_size:Number(r.party_size) || 0 }));
     cateringBlocked = readDemoRows(DEMO_CATERING_KEY)
       .filter(r => r.event_date === iso && r.status === 'confirmed')
@@ -654,19 +753,21 @@ async function loadBookedForDate(iso){
   }
   if (!sb) return;
   try {
-    const [resReq, catReq] = await Promise.all([
-      sb.from('reservations').select('time_slot, party_size').eq('date', iso).neq('status','cancelled'),
-      sb.from('public_catering_blocks').select('seats_blocked').eq('event_date', iso)
-    ]);
-    if (resReq.error) throw resReq.error;
-    bookedToday = resReq.data || [];
-    if (!catReq.error){
-      cateringBlocked = (catReq.data || [])
-        .reduce((s, r) => s + (r.seats_blocked || 0), 0);
-    }
+    const { data, error } = await sb.rpc('get_public_reservation_slot_availability', {
+      p_date: iso
+    });
+    if (error) throw error;
+    (data || []).forEach(r => {
+      const slot = String(r.slot_time).slice(0,5);
+      liveSlotOccupancy.set(slot, Number(r.occupied_seats) || 0);
+    });
+    const day = availabilityMap.get(iso);
+    cateringBlocked = day ? Number(day.catering) || 0 : 0;
   } catch (e) {
-    // Without Supabase wired, treat all slots as fully open.
-    console.error('Could not load reservations for', iso, e);
+    // Fail closed: never display apparently bookable slots when live availability
+    // cannot be verified. The database booking RPC remains the final authority.
+    console.error('Could not load safe slot availability for', iso, e);
+    liveSlotOccupancy = new Map(allSlots().map(slot => [slot, cfg.total_capacity]));
   }
 }
 
@@ -682,14 +783,14 @@ function allSlots(){
   return out;
 }
 function occupiedAt(slot){
-  const window = cfg.dining_duration_minutes - cfg.slot_interval_minutes; // 60min for default 90
+  if (!DEMO_MODE && sb) return liveSlotOccupancy.get(slot) || 0;
+  const window = cfg.dining_duration_minutes - cfg.slot_interval_minutes;
   const tgt = timeToMinutes(slot);
   let occ = 0;
   bookedToday.forEach(r => {
     const s = timeToMinutes(typeof r.time_slot === 'string' ? r.time_slot.slice(0,5) : r.time_slot);
     if (tgt >= s && tgt <= s + window) occ += r.party_size;
   });
-  // Confirmed catering events block their guest_count from every slot on that date.
   return occ + cateringBlocked;
 }
 
@@ -834,23 +935,37 @@ async function attemptInsert(payload){
   submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking…';
   lastPayload = payload;
 
+  // Fail closed on the live site: never show success if Supabase is unavailable.
+  if (!DEMO_MODE && !sb){
+    showError("Online reservations are temporarily unavailable. Please call (845) 535-3580 and we'll be happy to help.", false);
+    submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
+    submitBtn.disabled = false;
+    return;
+  }
+
   if (sb){
-    await loadBookedForDate(selectedDate);
-    const remaining = cfg.total_capacity - occupiedAt(selectedSlot);
-    if (remaining < selectedParty){
-      showError('Someone just booked the last seats at that time — please pick another slot.', false);
+    try {
+      const { error } = await sb.rpc('create_public_reservation', {
+        p_date: payload.date,
+        p_time_slot: payload.time_slot,
+        p_party_size: payload.party_size,
+        p_name: payload.name,
+        p_phone: payload.phone,
+        p_email: payload.email,
+        p_special_requests: payload.special_requests
+      });
+      if (error) throw error;
+    } catch (error) {
+      console.error('[reservations] secure booking RPC failed:', error.code || '', error.message || error);
+      const msg = /filled up|capacity|closed|valid|booking window|party size/i.test(error.message || '')
+        ? (error.message || 'That time is unavailable. Please choose another slot.')
+        : "Sorry — we couldn't save your reservation. Please try again or call us.";
+      showError(msg, true);
       submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
       submitBtn.disabled = false;
+      await loadBookedForDate(selectedDate).catch(() => {});
       renderSlots();
       updateSubmitState();
-      return;
-    }
-    const { error } = await sb.from('reservations').insert(payload);
-    if (error){
-      console.error('[reservations] insert FAILED:', error.code || '', error.message, error);
-      showError("Sorry — we couldn't save your reservation.", true);
-      submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reserve My Table';
-      submitBtn.disabled = false;
       return;
     }
   } else if (DEMO_MODE){
@@ -871,6 +986,10 @@ async function attemptInsert(payload){
 
   document.getElementById('reserveForm').style.display = 'none';
   const card = document.getElementById('confirmCard');
+  document.getElementById('confirmTitle').textContent = DEMO_MODE ? 'Preview booking saved' : 'Reservation request received';
+  document.getElementById('confirmMessage').textContent = DEMO_MODE
+    ? 'This test booking is stored only in this browser. It has not been sent to Rockland Grub or reserved as a real table.'
+    : 'Thank you for choosing Rockland Grub. We look forward to welcoming you.';
   const dateLabel = new Date(selectedDate + 'T12:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
   document.getElementById('confirmDetails').innerHTML =
     `<p><strong>Date:</strong> ${dateLabel}</p>` +

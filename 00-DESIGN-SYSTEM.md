@@ -42,9 +42,9 @@
 
 ## Typography
 
-- **Headings:** `'Playfair Display', serif` — weights 400, 600, 700
-- **Body:** `'Lato', sans-serif` — weights 300, 400, 700
-- Import: `https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap`
+- **Headings:** `'Fraunces', serif` — weights 400, 600, 700
+- **Body:** `'Source Sans 3', sans-serif` — weights 300, 400, 700
+- Import: `https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap`
 - Icon library: Font Awesome 6.5 — `https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css`
 
 ## Navigation Structure
@@ -188,7 +188,7 @@ Logo (left) | Home | Menus ▾ | Reservations | Our Location | About Us | Order 
 4. **Gold is the only accent color** — no blues, greens, or reds competing with it.
 5. **Dark footer** creates grounding contrast at the bottom. Footer bg is ALWAYS `#2C2C2C`.
 6. **Mobile-first responsive** — 680px breakpoint for mobile, 1024px for tablet.
-7. **Playfair Display for elegance, Lato for readability** — same pairing as the print menus. Keep Lato despite "overused font" linter warnings — brand consistency trumps novelty.
+7. **Fraunces for elegance, Source Sans 3 for readability** — same pairing as the print menus. Keep Source Sans 3 despite "overused font" linter warnings — brand consistency trumps novelty.
 
 ## WCAG Contrast Rules (CRITICAL — enforced by impeccable detector)
 

@@ -28,6 +28,27 @@ Key rules enforced by the detector:
 
 ## File Status Tracker
 
+### CC-29: Thank You page redesign
+- [x] **thank-you.html** — replaced the generic success banner/card with a dark editorial Chef Waree hero, clear temporary inquiry-pause guidance, and three useful next-step cards for menu, phone and Toast ordering.
+- [x] **Messaging accuracy** — removed the claim that an online form submission was received or that the team would respond; page now reflects the current pause on online contact, reservation and private-event inquiries.
+- [x] **Navigation and brand** — retained shared header/footer, mobile call bar, Restaurant JSON-LD and noindex directive; updated title and social descriptions. Uses existing Chef Waree photo.
+- [ ] **Quality gate / browser smoke test** — check desktop/mobile, image loading, menu/phone/Toast/directions links, nav dropdown, and no false submission confirmation. Do not merge or deploy to production before review.
+
+
+### CC-28: Contact page + inquiry pause state
+- [x] **contact.html** — redesigned the page with an editorial cream/gold hero, restaurant photo, clear inquiry-pause notice, phone and directions actions, opening hours, and social links.
+- [x] **Pause messaging** — removed active links to online reservation and catering inquiry forms from this page. Clearly marks online reservation tools and catering/event requests as temporarily unavailable; directs time-sensitive questions to the restaurant phone.
+- [x] **Preserved essentials** — shared header/footer, business address, phone, hours, social profiles, mobile call bar, and Restaurant JSON-LD retained.
+- [ ] **Quality gate / browser smoke test** — check desktop/mobile rendering, image loading, phone/directions/social links, nav dropdown, and confirm no online inquiry form is presented as active. Do not merge or deploy to production before review.
+
+
+### CC-27: Location page editorial refresh
+- [x] **location.html** — replaced the generic location hero and repeated photo-card layout with a bold editorial visit hero, quick-reference address/hours/parking strip, asymmetric dining-room photo composition, dark private-event showcase, and a directions/map finish.
+- [x] **Content and navigation** — retained the existing business address, phone, opening hours, map asset, event-space photos, private-events route, shared navigation/footer, mobile call bar, and structured Restaurant data. Updated page title and social descriptions for visit intent.
+- [x] **Responsive styling** — added dedicated tablet/mobile layouts; preserved the cream/gold palette, Playfair/Lato typography, dark section contrast, and reduced-motion support.
+- [ ] **Quality gate / browser smoke test** — run `npx impeccable detect location.html` and check desktop/mobile rendering, image loading, map directions, call links, and navigation in the preview. Do not merge or deploy to production before review.
+
+
 ### CC-26: "Catering" → "Private Events" display-text rename (site-wide)
 Brand rename of the customer-facing label only. **The `/catering` route, the `catering_inquiries` table, the `cateringForm` id, `form_source=catering`, all JS identifiers, storage keys, console prefixes, and asset filenames are byte-identical** — verified by KEEP-count baseline match + per-file backup diff (every changed line is display text only; zero identifier renames).
 - [x] **Backups** — `*.html.bak-rename` for all 12 edited files (not a git repo). **Do NOT upload `.bak-rename` to production** — local rollback only.
