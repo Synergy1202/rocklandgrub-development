@@ -662,6 +662,7 @@ if (!sb){
 function onAuthed(){
   loadCapacity();
   loadReservations();
+  loadStaffManagement();
   setupRealtime();
   ensureNotifyPermission();
   maybeShowPwaNote();
@@ -705,7 +706,8 @@ document.querySelectorAll('.tab-btn').forEach(t => {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('on', p.id === 'tab-' + id));
     // Viewing the tab clears its "unviewed" count.
     if (id === 'catering') { unviewedInq = 0; loadCatering(); }
-    else                    { unviewedRes = 0; loadReservations(); }
+    else if (id === 'reservations') { unviewedRes = 0; loadReservations(); }
+    else if (id === 'staff') { loadStaffManagement(); }
     refreshBadges();
   });
 });
