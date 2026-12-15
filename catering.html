@@ -378,14 +378,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   </div>
 </section>
 
-<section class="inquiry-status-wrap" aria-label="Catering inquiry status">
-  <div class="inquiry-status">
-    <span class="inquiry-status-kicker"><i class="fas fa-info-circle" aria-hidden="true"></i> A quick note about event inquiries</span>
-    <h2>Online catering inquiries are temporarily paused.</h2>
-    <p>We're updating our inquiry process. You can still explore the event space and package options below. For current availability or event questions, please call our team directly.</p>
-    <a class="btn btn-page" href="tel:+18455353580"><i class="fas fa-phone-alt" aria-hidden="true"></i> Call (845) 535-3580</a>
-  </div>
-</section>
+
 
 <section class="page-section reveal" id="event-notes">
   <div class="section-inner">
@@ -645,9 +638,9 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
         <div class="form-row">
           <div><label for="cf-date-trigger">Preferred event date</label>
             <div class="cf-datepicker" id="cf-date-picker">
-              <button class="cf-date-trigger" id="cf-date-trigger" type="button"><i class="fas fa-calendar-day"></i><span class="cf-date-display empty" id="cf-date-display">Choose a date (optional)</span><i class="fas fa-chevron-down cf-date-caret"></i></button>
+              <button class="cf-date-trigger" id="cfDateTrigger" type="button"><i class="fas fa-calendar-day"></i><span class="cf-date-display empty" id="cfDateDisplay">Choose a date (optional)</span><i class="fas fa-chevron-down cf-date-caret"></i></button>
               <input type="hidden" id="cf-date" name="event_date">
-              <div class="cf-date-popup" id="cf-date-popup" hidden><div class="cf-date-nav"><button type="button" id="cf-date-prev" aria-label="Previous month">‹</button><strong id="cf-date-month"></strong><button type="button" id="cf-date-next" aria-label="Next month">›</button></div><div class="cf-date-grid" id="cf-date-grid"></div><button type="button" class="cf-date-clear" id="cf-date-clear">Clear date</button></div>
+              <div class="cf-date-popup" id="cfCalPopup" hidden><div class="cf-date-nav"><button type="button" id="cfCalPrev" aria-label="Previous month">‹</button><strong id="cfCalLabel"></strong><button type="button" id="cfCalNext" aria-label="Next month">›</button></div><div class="cf-date-grid" id="cfCalGrid"></div><button type="button" class="cf-date-clear" id="cfDateClear">Clear date</button></div>
             </div>
           </div>
           <div><label for="cf-guests">Estimated number of guests</label><input id="cf-guests" name="guest_count" type="number" min="1" max="200" placeholder="e.g. 40" required></div>
