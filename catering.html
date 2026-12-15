@@ -632,13 +632,47 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   </div>
 </section>
 
-<section class="inquiry-paused-section" id="inquiry-paused">
-  <div class="inquiry-paused-card">
-    <div class="pause-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></div>
-    <p class="inquiry-status-kicker">Private events at Rockland Grub</p>
-    <h2>Let's talk about your event.</h2>
-    <p>Our online catering inquiry form is temporarily unavailable while we update the process. For package questions, event availability, or to discuss your plans, please call Rockland Grub directly.</p>
-    <a class="btn btn-page" href="tel:+18455353580"><i class="fas fa-phone-alt" aria-hidden="true"></i> Call (845) 535-3580</a>
+<section class="page-section catering-form" id="inquiry-form">
+  <div class="section-inner">
+    <div class="inquiry-paused-card" style="max-width:820px;margin:0 auto 1.5rem">
+      <p class="inquiry-status-kicker">Private events at Rockland Grub</p>
+      <h2>Tell us what you're planning.</h2>
+      <p>Send your event details and our team will follow up to discuss availability and next steps. Submitting an inquiry does not confirm a booking.</p>
+    </div>
+    <form class="inquiry-form" id="cateringInquiryForm">
+      <div class="step-block">
+        <h2 class="step-h2"><i class="fas fa-calendar-day"></i> Event details</h2>
+        <div class="form-row">
+          <div><label for="cf-date-trigger">Preferred event date</label>
+            <div class="cf-datepicker" id="cf-date-picker">
+              <button class="cf-date-trigger" id="cf-date-trigger" type="button"><i class="fas fa-calendar-day"></i><span class="cf-date-display empty" id="cf-date-display">Choose a date (optional)</span><i class="fas fa-chevron-down cf-date-caret"></i></button>
+              <input type="hidden" id="cf-date" name="event_date">
+              <div class="cf-date-popup" id="cf-date-popup" hidden><div class="cf-date-nav"><button type="button" id="cf-date-prev" aria-label="Previous month">‹</button><strong id="cf-date-month"></strong><button type="button" id="cf-date-next" aria-label="Next month">›</button></div><div class="cf-date-grid" id="cf-date-grid"></div><button type="button" class="cf-date-clear" id="cf-date-clear">Clear date</button></div>
+            </div>
+          </div>
+          <div><label for="cf-guests">Estimated number of guests</label><input id="cf-guests" name="guest_count" type="number" min="1" max="200" placeholder="e.g. 40" required></div>
+        </div>
+        <div><label for="cf-tier">Package of interest</label><select id="cf-tier" name="package_tier"><option value="not_sure">Not sure yet</option><option value="basic">Basic package</option><option value="mid">Signature package</option><option value="star">Premium package</option></select></div>
+      </div>
+      <div class="step-block">
+        <h2 class="step-h2"><i class="fas fa-user"></i> Your contact details</h2>
+        <div class="form-row">
+          <div><label for="cf-name">Full name</label><input id="cf-name" name="name" autocomplete="name" required maxlength="100"></div>
+          <div><label for="cf-email">Email address</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        </div>
+        <div><label for="cf-phone">Phone number</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"></div>
+      </div>
+      <div class="step-block">
+        <h2 class="step-h2"><i class="fas fa-comment-alt"></i> Event notes</h2>
+        <label for="cf-msg">Tell us a little more</label>
+        <textarea id="cf-msg" name="message" maxlength="4000" placeholder="Occasion, preferred timing, dietary needs, or anything else we should know."></textarea>
+        <input type="hidden" id="cf-summary" name="summary">
+      </div>
+      <div class="submit-row">
+        <button class="btn btn-page" id="cateringSubmit" type="submit"><i class="fas fa-paper-plane"></i> Send event inquiry</button>
+        <p class="submit-note" id="cateringFormStatus" role="status" aria-live="polite">Our team will contact you to discuss your request.</p>
+      </div>
+    </form>
   </div>
 </section>
 
