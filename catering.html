@@ -1114,7 +1114,7 @@ if (cateringForm) {
       package_tier: document.getElementById('cf-tier').value,
       message: document.getElementById('cf-msg').value.trim() || null,
       summary: document.getElementById('cf-summary').value.trim() || null,
-      status: 'new'
+      status: 'pending'
     };
     if (!payload.name || !payload.email || !payload.phone ||
         !Number.isInteger(guestCount) || guestCount < 1 || guestCount > 200) {
@@ -1133,7 +1133,7 @@ if (cateringForm) {
         dateDisplay.textContent = 'Choose a date (optional)';
         dateDisplay.classList.add('empty');
       }
-      setStatus('Thank you! Your catering inquiry has been received. Our team will be in touch.', true);
+      setStatus('Thank you! Your inquiry is now pending review. Our team will email you after reviewing your request.', true);
     } catch (error) {
       console.error('[catering] submission failed:', error);
       setStatus('We could not send your inquiry. Please try again or call (845) 535-3580.');
