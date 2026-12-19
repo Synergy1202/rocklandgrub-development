@@ -31,13 +31,15 @@ Create these webhooks in the development project. Method POST, URL the stable Pr
 1. `public.reservations` — INSERT
 2. `public.reservations` — UPDATE
 3. `public.catering_inquiries` — INSERT
+4. `public.catering_inquiries` — UPDATE
 
-For UPDATE, enable the old and new row payloads so the endpoint can detect the transition from pending to confirmed/cancelled. Do not enable production webhooks yet.
+For UPDATE webhooks, enable the old and new row payloads so the endpoint can detect transitions from `pending` to `confirmed` or `cancelled` (reservations) / `declined` (catering). Do not send a customer decision email for `contacted` or `completed`. Do not enable production webhooks yet.
 
 ## Verification
 
 - Submit a test reservation with a test email address. Confirm it appears as Pending approval in the admin dashboard and the owner receives a request alert.
 - Approve it. Confirm the status changes to Confirmed and the guest receives the confirmation email.
 - Decline a second test request. Confirm the guest receives the decline email.
-- Submit a catering test inquiry and confirm both owner alert and guest receipt.
+- Submit a catering test inquiry. Confirm it appears as Pending and the owner receives an alert; the customer should not receive an approval email yet.
+- Approve one catering inquiry and decline another. Confirm each customer receives the matching decision email.
 - Confirm the reservation test data is in the development project only.
