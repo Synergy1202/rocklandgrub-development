@@ -53,12 +53,6 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorized webhook.' });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.NOTIFICATION_FROM_EMAIL;
-  if (!apiKey || !from) {
-    return res.status(503).json({ error: 'Email notifications are not configured.' });
-  }
-
   const payload = req.body || {};
   const record = payload.record || payload.new || {};
   const oldRecord = payload.old_record || payload.old || {};
@@ -111,6 +105,12 @@ module.exports = async function handler(req, res) {
   // subscriptions and browser notifications. Email is reserved for customer decisions.
   if (isInsert) {
     return res.status(200).json({ ok: true, dashboardNotification: 'realtime', customerEmailSent: false, event: 'pending_request', kind });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.NOTIFICATION_FROM_EMAIL;
+  if (!apiKey || !from) {
+    return res.status(503).json({ error: 'Customer decision emails are not configured.' });
   }
 
   const tasks = [];
