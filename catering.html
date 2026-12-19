@@ -263,6 +263,37 @@ section.page-section{padding:4rem 1.25rem}
 .cf-date-clear{background:none;border:none;color:var(--text-light);text-decoration:underline;font-size:.78rem;cursor:pointer;padding:.2rem .4rem;font-family:'Source Sans 3',sans-serif}
 .cf-date-clear:hover{color:var(--accent-deep)}
 
+/* Refined, centered catering inquiry layout */
+.catering-form{background:linear-gradient(180deg,var(--bg-alt) 0%,var(--bg) 100%)}
+.catering-form .section-inner{max-width:960px}
+.catering-form .inquiry-paused-card{max-width:760px!important;margin:0 auto 2rem!important;padding:2.1rem 2.4rem}
+.catering-form .inquiry-form{max-width:860px;padding:clamp(1.35rem,3vw,2.5rem);border:1px solid var(--accent-border);border-radius:16px;box-shadow:0 14px 40px rgba(44,44,44,.08);gap:0}
+.catering-form .step-block{width:100%;margin-bottom:1.6rem;padding:0 0 1.6rem}
+.catering-form .step-h2{font-size:1.3rem;margin-bottom:1.15rem;padding-bottom:.7rem;border-bottom:1px solid var(--accent-border)}
+.catering-form .form-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1.25rem;margin-bottom:1rem}
+.catering-form .form-field{min-width:0}
+.catering-form .form-field label{display:block;margin-bottom:.45rem;font-size:.9rem}
+.catering-form input:not([type=hidden]),.catering-form select,.catering-form textarea{min-height:48px;border:1px solid rgba(139,105,20,.2);border-radius:8px;padding:.78rem .95rem;background:#fff}
+.catering-form input:focus,.catering-form select:focus,.catering-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(195,155,106,.16)}
+.catering-form .cf-package-field{max-width:100%;margin-top:.25rem}
+.catering-form .cf-package-field select{font-weight:600}
+.catering-form .cf-field-help{display:block;margin-top:.4rem;color:var(--text-secondary);font-size:.78rem;line-height:1.45}
+.catering-form .cf-phone-field{max-width:calc(50% - .625rem)}
+.catering-form .cf-date-trigger{min-height:48px;border-radius:8px;background:#fff}
+.catering-form textarea{min-height:150px;line-height:1.55}
+.catering-form .submit-row{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.8rem;margin-top:.4rem}
+.catering-form .submit-row .btn{justify-content:center;min-width:min(100%,270px);min-height:50px;padding:.85rem 1.6rem;border-radius:9px;font-size:.96rem;box-shadow:0 5px 14px rgba(139,105,20,.16)}
+.catering-form .submit-note{flex:none;min-width:0;max-width:520px;line-height:1.5}
+@media(max-width:680px){
+ .catering-form .inquiry-paused-card{padding:1.55rem 1.15rem}
+ .catering-form .inquiry-form{padding:1.25rem 1rem;border-radius:12px}
+ .catering-form .form-row{grid-template-columns:1fr;gap:.9rem}
+ .catering-form .cf-phone-field{max-width:none}
+ .catering-form .step-block{margin-bottom:1.25rem;padding-bottom:1.25rem}
+ .catering-form .step-h2{font-size:1.18rem}
+ .catering-form .submit-row .btn{width:100%}
+}
+
 /* FOOTER */
 /* CALL CTA — desktop header phone + mobile-only sticky bottom bar */
 .header-phone{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-secondary);font-family:'Source Sans 3',sans-serif;font-size:.88rem;font-weight:600;transition:color .2s;letter-spacing:.2px;margin-left:.4rem;white-space:nowrap}
@@ -636,31 +667,37 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
       <div class="step-block">
         <h2 class="step-h2"><i class="fas fa-calendar-day"></i> Event details</h2>
         <div class="form-row">
-          <div><label for="cf-date-trigger">Preferred event date</label>
+          <div class="form-field">
+            <label for="cf-date-trigger">Preferred event date</label>
             <div class="cf-datepicker" id="cf-date-picker">
               <button class="cf-date-trigger" id="cfDateTrigger" type="button" aria-required="true" aria-describedby="cfDateHelp"><i class="fas fa-calendar-day"></i><span class="cf-date-display empty" id="cfDateDisplay">Select a date</span><i class="fas fa-chevron-down cf-date-caret"></i></button>
               <input type="hidden" id="cf-date" name="event_date">
               <div class="cf-cal-popup" id="cfCalPopup" hidden><div class="cf-cal-nav"><button class="cf-cal-arrow" type="button" id="cfCalPrev" aria-label="Previous month">‹</button><strong class="cf-cal-label" id="cfCalLabel"></strong><button class="cf-cal-arrow" type="button" id="cfCalNext" aria-label="Next month">›</button></div><div class="cf-cal-header" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="cf-cal-grid" id="cfCalGrid" role="grid" aria-label="Available event dates"></div><p class="cf-cal-footer">Only available Tuesday–Saturday dates can be selected.</p><button type="button" class="cf-date-clear" id="cfDateClear">Clear date</button></div>
             </div>
+            <small id="cfDateHelp" class="cf-field-help">Required — choose an available Tuesday–Saturday date.</small>
           </div>
-            <small id="cfDateHelp" class="cf-cal-footer">Required — choose an available Tuesday–Saturday date.</small>
+          <div class="form-field">
+            <label for="cf-guests">Estimated number of guests</label>
+            <input id="cf-guests" name="guest_count" type="number" min="1" max="200" placeholder="e.g. 40" required>
           </div>
-          <div><label for="cf-guests">Estimated number of guests</label><input id="cf-guests" name="guest_count" type="number" min="1" max="200" placeholder="e.g. 40" required></div>
         </div>
-        <div><label for="cf-tier">Package of interest</label><select id="cf-tier" name="package_tier"><option value="not_sure">Not sure yet</option><option value="basic">Basic package</option><option value="mid">Signature package</option><option value="star">Premium package</option></select></div>
+        <div class="form-field cf-package-field">
+          <label for="cf-tier">Package of interest</label>
+          <select id="cf-tier" name="package_tier"><option value="not_sure">Not sure yet</option><option value="basic">Basic package</option><option value="mid">Signature package</option><option value="star">Premium package</option></select>
+        </div>
       </div>
       <div class="step-block">
         <h2 class="step-h2"><i class="fas fa-user"></i> Your contact details</h2>
         <div class="form-row">
-          <div><label for="cf-name">Full name</label><input id="cf-name" name="name" autocomplete="name" required maxlength="100"></div>
-          <div><label for="cf-email">Email address</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          <div class="form-field"><label for="cf-name">Full name</label><input id="cf-name" name="name" autocomplete="name" placeholder="Your full name" required maxlength="100"></div>
+          <div class="form-field"><label for="cf-email">Email address</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></div>
+          <div class="form-field cf-phone-field"><label for="cf-phone">Phone number</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required maxlength="30"></div>
         </div>
-        <div><label for="cf-phone">Phone number</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"></div>
       </div>
       <div class="step-block">
         <h2 class="step-h2"><i class="fas fa-comment-alt"></i> Event notes</h2>
-        <label for="cf-msg">Tell us a little more</label>
-        <textarea id="cf-msg" name="message" maxlength="4000" placeholder="Occasion, preferred timing, dietary needs, or anything else we should know."></textarea>
+        <div class="form-field"><label for="cf-msg">Tell us a little more</label>
+        <textarea id="cf-msg" name="message" maxlength="4000" placeholder="Occasion, preferred timing, dietary needs, or anything else we should know."></textarea></div>
         <input type="hidden" id="cf-summary" name="summary">
       </div>
       <div class="submit-row">
