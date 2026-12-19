@@ -27,10 +27,14 @@ function detailsHtml(rows) {
       escapeHtml(value || '—') + '</td></tr>'
     ).join('') + '</table>';
 }
-async function sendEmail({ apiKey, from, to, subject, html, replyTo }) {
+async function sendEmail({ apiKey, from, to, subject, html, replyTo, idempotencyKey }) {
   const response = await fetch(RESEND_ENDPOINT, {
     method: 'POST',
-    headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+    headers: {
+      Authorization: 'Bearer ' + apiKey,
+      'Content-Type': 'application/json',
+      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
+    },
     body: JSON.stringify({ from, to, subject, html, ...(replyTo ? { reply_to: replyTo } : {}) })
   });
   if (!response.ok) {
@@ -69,6 +73,11 @@ module.exports = async function handler(req, res) {
   const isReservation = table === 'reservations';
   const isCatering = table === 'catering_inquiries';
   const isInsert = event === 'INSERT';
+  // Resend retains successful idempotency keys for 24 hours. Prefer the
+  // database event timestamp so Supabase webhook retries reuse the same key.
+  const eventTimestamp = String(record.updated_at || record.created_at || '');
+  const eventVersion = eventTimestamp || String(record.status || 'insert');
+  const eventKey = [table, record.id, event.toLowerCase(), eventVersion].join('/').slice(0, 220);
   const approved = event === 'UPDATE' && oldRecord.status === 'pending' && record.status === 'confirmed';
   const rejected = event === 'UPDATE' && oldRecord.status === 'pending' &&
     (record.status === 'cancelled' || record.status === 'declined');
@@ -111,7 +120,8 @@ module.exports = async function handler(req, res) {
 
   const tasks = [sendEmail({
     apiKey, from, to: ownerEmail, subject: ownerSubject, html: ownerHtml,
-    replyTo: validCustomerEmail ? customerEmail : undefined
+    replyTo: validCustomerEmail ? customerEmail : undefined,
+    idempotencyKey: 'rockland-owner/' + eventKey
   })];
 
   if ((isReservationDecision || isCateringDecision) && validCustomerEmail) {
@@ -135,7 +145,10 @@ module.exports = async function handler(req, res) {
       html = '<p>Thank you for considering Rockland Grub for your event. Unfortunately, we are unable to approve this request as submitted.</p>' +
         '<p>We appreciate your interest. Please call (845) 535-3580 if you would like to discuss other dates or arrangements.</p>';
     }
-    tasks.push(sendEmail({ apiKey, from, to: customerEmail, subject, html }));
+    tasks.push(sendEmail({
+      apiKey, from, to: customerEmail, subject, html,
+      idempotencyKey: 'rockland-customer/' + eventKey
+    }));
   }
 
   const results = await Promise.allSettled(tasks);
