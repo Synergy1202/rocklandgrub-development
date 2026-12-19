@@ -25,14 +25,12 @@ Set these on Preview only, then redeploy:
 
 ## Development Supabase Database Webhooks
 
-Create these webhooks in the development project. Method POST, URL the stable Preview branch alias plus `/api/notifications`, header `x-rockland-webhook-secret: <same secret>`.
+Create only these UPDATE webhooks in the development project. Method POST, URL the stable Preview branch alias plus `/api/notifications`, header `x-rockland-webhook-secret: <same secret>`.
 
-1. `public.reservations` — INSERT
-2. `public.reservations` — UPDATE
-3. `public.catering_inquiries` — INSERT
-4. `public.catering_inquiries` — UPDATE
+1. `public.reservations` — UPDATE
+2. `public.catering_inquiries` — UPDATE
 
-For UPDATE webhooks, enable the old and new row payloads so the endpoint can detect transitions from `pending` to `confirmed` or `cancelled` (reservations) / `declined` (catering). Do not send a customer decision email for `contacted` or `completed`. Do not enable production webhooks yet.
+For UPDATE webhooks, enable the old and new row payloads so the endpoint can detect transitions from `pending` to `confirmed` or `cancelled` (reservations) / `declined` (catering). Do not send a customer decision email for `contacted` or `completed`. INSERT webhooks are not needed: new requests are surfaced through the staff dashboard's Supabase Realtime subscriptions. Do not enable production webhooks yet.
 
 ## Verification
 
