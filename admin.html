@@ -474,6 +474,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
   <nav class="tabs" role="tablist" aria-label="Admin sections">
     <button class="tab-btn on" data-tab="reservations" role="tab" aria-selected="true">Reservations <span class="tab-badge" id="badgeRes" aria-label="New reservations">0</span></button>
     <button class="tab-btn" data-tab="catering" role="tab" aria-selected="false">Private Event Inquiries <span class="tab-badge" id="badgeInq" aria-label="New inquiries">0</span></button>
+    <button class="tab-btn" data-tab="contact" role="tab" aria-selected="false">Contact Messages <span class="tab-badge" id="badgeContact" aria-label="New contact messages">0</span></button>
     <button class="tab-btn" data-tab="staff" role="tab" aria-selected="false" id="staffTab" hidden>Staff Management</button>
   </nav>
 
@@ -567,6 +568,8 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
     </div>
   </section>
 
+  <section class="tab-panel" id="tab-contact" role="tabpanel"><div class="toolbar"><div><label for="contactStatusFilter">Status filter</label><select id="contactStatusFilter"><option value="">All messages</option><option value="pending">New</option><option value="contacted">Contacted</option><option value="resolved">Resolved</option></select></div><div><label for="contactSearch">Search</label><input id="contactSearch" type="text" placeholder="Name / email"></div><div><label for="contactRefresh">&nbsp;</label><button id="contactRefresh" class="btn btn-outline" type="button">Refresh</button></div></div><div class="table-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Received</th><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Status</th></tr></thead><tbody id="contactBody"></tbody></table></div><div class="mobile-cards" id="contactCards"></div><div class="empty-state" id="contactEmpty" style="display:none">No messages match this filter.</div></div></section>
+
   <section class="tab-panel" id="tab-staff" role="tabpanel" aria-labelledby="staffTab">
     <div class="dash-heading"><p class="dash-kicker">OWNER CONTROLS</p><h2 class="dash-title">Manage your team.</h2><p class="dash-intro">Invite staff members and control access to the reservations workspace.</p></div>
     <div class="table-card" style="padding:1.25rem;margin-bottom:1.25rem">
@@ -629,6 +632,8 @@ let unviewedInq  = 0;
 const justArrived = new Set();      // row IDs to highlight with .pulse-new
 let resChannel   = null;
 let inqChannel   = null;
+let contactChannel = null;
+let unviewedContact = 0;
 let realtimeBound = false;
 let notifyAsked  = false;
 
@@ -745,6 +750,7 @@ document.querySelectorAll('.tab-btn').forEach(t => {
     // Viewing the tab clears its "unviewed" count.
     if (id === 'catering') { unviewedInq = 0; loadCatering(); }
     else if (id === 'reservations') { unviewedRes = 0; loadReservations(); }
+    else if (id === 'contact') { unviewedContact = 0; loadContactInquiries(); }
     else if (id === 'staff') { loadStaffManagement(); }
     refreshBadges();
   });
@@ -771,6 +777,9 @@ resDate.value = todayISO();
 });
 document.getElementById('resRefresh').addEventListener('click', loadReservations);
 document.getElementById('cateringRefresh').addEventListener('click', loadCatering);
+document.getElementById('contactRefresh').addEventListener('click', loadContactInquiries);
+document.getElementById('contactStatusFilter').addEventListener('change', loadContactInquiries);
+document.getElementById('contactSearch').addEventListener('input', loadContactInquiries);
 
 /* ── Helpers ── */
 function escapeHTML(s){
@@ -1008,6 +1017,25 @@ async function deleteReservation(id){
   // Optimistic UI: drop the matching row/card immediately, then reload for stats.
   document.querySelectorAll(`[data-row-id="${id}"]`).forEach(el => el.remove());
   loadReservations();
+}
+
+async function loadContactInquiries(){
+ const body=document.getElementById('contactBody'),cards=document.getElementById('contactCards'),empty=document.getElementById('contactEmpty');
+ body.innerHTML='';cards.innerHTML='';empty.style.display='none';
+ if(!sb){empty.style.display='block';return;}
+ let q=sb.from('contact_inquiries').select('*').order('created_at',{ascending:false});
+ const filter=document.getElementById('contactStatusFilter').value;if(filter)q=q.eq('status',filter);
+ const {data,error}=await q;
+ if(error){console.error('[admin] contact inbox failed',error);empty.textContent='Contact messages could not be loaded. Check staff permissions.';empty.style.display='block';return;}
+ let rows=data||[],term=document.getElementById('contactSearch').value.trim().toLowerCase();
+ if(term)rows=rows.filter(r=>(r.name||'').toLowerCase().includes(term)||(r.email||'').toLowerCase().includes(term));
+ if(!rows.length){empty.textContent='No messages match this filter.';empty.style.display='block';return;}
+ rows.forEach(r=>{
+  const tr=document.createElement('tr');tr.innerHTML='<td>'+escapeHTML(fmtDateTime(r.created_at))+'</td><td><strong>'+escapeHTML(r.name)+'</strong></td><td>'+escapeHTML(r.email)+'</td><td>'+escapeHTML(r.phone||'—')+'</td><td>'+escapeHTML(r.subject)+'</td><td class="notes">'+escapeHTML(r.message)+'</td><td class="status-cell"></td>';
+  const select=buildStatusSelect(r.status,['pending','contacted','resolved'],async status=>{const {error}=await sb.from('contact_inquiries').update({status}).eq('id',r.id);if(error)alert('Update failed: '+error.message);loadContactInquiries();});tr.querySelector('.status-cell').append(select);body.appendChild(tr);
+  const card=document.createElement('article');card.className='m-card';card.innerHTML='<div class="m-card-head"><strong>'+escapeHTML(r.name)+'</strong><span>'+escapeHTML(r.status)+'</span></div><dl><dt>Received</dt><dd>'+escapeHTML(fmtDateTime(r.created_at))+'</dd><dt>Email</dt><dd>'+escapeHTML(r.email)+'</dd><dt>Phone</dt><dd>'+escapeHTML(r.phone||'—')+'</dd><dt>Subject</dt><dd>'+escapeHTML(r.subject)+'</dd></dl><p class="notes">'+escapeHTML(r.message)+'</p><div class="status-cell"></div>';
+  const mobileSelect=buildStatusSelect(r.status,['pending','contacted','resolved'],async status=>{const {error}=await sb.from('contact_inquiries').update({status}).eq('id',r.id);if(error)alert('Update failed: '+error.message);loadContactInquiries();});card.querySelector('.status-cell').append(mobileSelect);cards.appendChild(card);
+ });
 }
 
 /* ── Catering ── */
@@ -1268,6 +1296,8 @@ function refreshBadges(){
   badgeRes.classList.toggle('show', unviewedRes > 0);
   badgeInq.textContent = unviewedInq;
   badgeInq.classList.toggle('show', unviewedInq > 0);
+  badgeContact.textContent = unviewedContact;
+  badgeContact.classList.toggle('show', unviewedContact > 0);
   refreshTitle();
 }
 
@@ -1311,6 +1341,8 @@ function setupRealtime(){
       if (status === 'SUBSCRIBED') setLiveStatus(true, 'Live');
     });
 
+  contactChannel = sb.channel('admin-contact').on('postgres_changes',{event:'INSERT',schema:'public',table:'contact_inquiries'},payload=>{if(payload.new){unviewedContact++;refreshBadges();playChime();pushNotify('New contact message · '+payload.new.name,payload.new.subject||'A customer sent a message');if(activeTab==='contact')loadContactInquiries();}}).subscribe();
+
   inqChannel = sb.channel('admin-catering')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'catering_inquiries' }, payload => {
       handleNewInquiry(payload.new);
@@ -1321,6 +1353,7 @@ function teardownRealtime(){
   if (!sb) return;
   if (resChannel){ sb.removeChannel(resChannel); resChannel = null; }
   if (inqChannel){ sb.removeChannel(inqChannel); inqChannel = null; }
+  if (contactChannel){ sb.removeChannel(contactChannel); contactChannel = null; }
   realtimeBound = false;
   setLiveStatus(false, 'Offline');
   unviewedRes = unviewedInq = 0;
