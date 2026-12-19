@@ -55,8 +55,7 @@ module.exports = async function handler(req, res) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.NOTIFICATION_FROM_EMAIL;
-  const ownerEmail = process.env.OWNER_NOTIFICATION_EMAIL;
-  if (!apiKey || !from || !ownerEmail) {
+  if (!apiKey || !from) {
     return res.status(503).json({ error: 'Email notifications are not configured.' });
   }
 
@@ -108,21 +107,13 @@ module.exports = async function handler(req, res) {
   ];
 
   const kind = isReservation ? 'reservation' : 'catering inquiry';
-  const ownerHeading = isInsert ? (isReservation ? 'New reservation request' : 'New catering inquiry') :
-    (approved ? 'Request approved by staff' : 'Request declined by staff');
-  const ownerSubject = isInsert ?
-    (isReservation ? 'Reservation request needs approval · ' : 'New catering inquiry · ') + (record.name || 'Guest') :
-    (approved ? 'Request approved · ' : 'Request declined · ') + (record.name || 'Guest');
-  const ownerHtml = '<div style="font-family:Arial,sans-serif;color:#29221c;line-height:1.55">' +
-    '<h2 style="color:#765b3b">Rockland Grub · ' + escapeHtml(ownerHeading) + '</h2>' +
-    detailsHtml(rows) +
-    '<p style="color:#777;font-size:12px">Automated notification from the Rockland Grub system.</p></div>';
+  // New requests are surfaced through the staff dashboard's Supabase Realtime
+  // subscriptions and browser notifications. Email is reserved for customer decisions.
+  if (isInsert) {
+    return res.status(200).json({ ok: true, dashboardNotification: 'realtime', customerEmailSent: false, event: 'pending_request', kind });
+  }
 
-  const tasks = [sendEmail({
-    apiKey, from, to: ownerEmail, subject: ownerSubject, html: ownerHtml,
-    replyTo: validCustomerEmail ? customerEmail : undefined,
-    idempotencyKey: 'rockland-owner/' + eventKey
-  })];
+  const tasks = [];
 
   if ((isReservationDecision || isCateringDecision) && validCustomerEmail) {
     let subject, html;
@@ -159,7 +150,7 @@ module.exports = async function handler(req, res) {
   }
   return res.status(200).json({
     ok: true,
-    ownerNotified: true,
+    ownerNotified: false,
     customerEmailSent: tasks.length > 1,
     event: isInsert ? 'pending_request' : approved ? 'approved' : 'declined',
     kind
