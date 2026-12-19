@@ -530,9 +530,10 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
         <label for="cateringStatusFilter">Status filter</label>
         <select id="cateringStatusFilter">
           <option value="">All inquiries</option>
-          <option value="new">New</option>
+          <option value="pending">Pending approval</option>
           <option value="contacted">Contacted</option>
-          <option value="confirmed">Confirmed</option>
+          <option value="confirmed">Approved</option>
+          <option value="declined">Declined</option>
           <option value="completed">Completed</option>
         </select>
       </div>
@@ -547,7 +548,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="stat-label">Open inquiries</div><div class="stat-value" id="statInqOpen">0</div><div class="stat-meta">new + contacted</div></div>
+      <div class="stat"><div class="stat-label">Open inquiries</div><div class="stat-value" id="statInqOpen">0</div><div class="stat-meta">pending + contacted</div></div>
       <div class="stat"><div class="stat-label">Total inquiries</div><div class="stat-value" id="statInqTotal">0</div><div class="stat-meta">all time</div></div>
       <div class="stat"><div class="stat-label">Confirmed events</div><div class="stat-value" id="statInqConfirmed">0</div><div class="stat-meta">booked so far</div></div>
     </div>
@@ -762,7 +763,7 @@ function fmtDate(iso){
 }
 const TIER_LABEL = { basic:'Basic ($50/pp)', mid:'Mid ($65/pp)', star:'Star ($75/pp)', not_sure:'Not sure' };
 const RES_STATUS = ['pending','confirmed','seated','cancelled','no-show'];
-const INQ_STATUS = ['new','contacted','confirmed','completed'];
+const INQ_STATUS = ['pending','contacted','confirmed','declined','completed'];
 
 function statusClass(s){
   return ({
@@ -1021,7 +1022,7 @@ function renderCatering(rows){
   tbody.innerHTML = ''; cards.innerHTML = '';
 
   document.getElementById('statInqTotal').textContent = rows.length;
-  document.getElementById('statInqOpen').textContent = rows.filter(r => r.status === 'new' || r.status === 'contacted').length;
+  document.getElementById('statInqOpen').textContent = rows.filter(r => r.status === 'pending' || r.status === 'contacted').length;
   document.getElementById('statInqConfirmed').textContent = rows.filter(r => r.status === 'confirmed').length;
 
   if (rows.length === 0){ empty.style.display = 'block'; return; }
