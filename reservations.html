@@ -396,8 +396,8 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
           </div>
         </div>
         <div>
-          <label for="rf-email">Email (for confirmation)</label>
-          <input id="rf-email" name="email" type="email" autocomplete="email" placeholder="optional, recommended">
+          <label for="rf-email">Email address *</label>
+          <input id="rf-email" name="email" type="email" required autocomplete="email" placeholder="Where we should send your approval update">
         </div>
         <div>
           <label for="rf-notes">Special requests <span style="font-weight:400;color:var(--text-secondary)">(optional)</span></label>
@@ -911,7 +911,7 @@ function validateAndBuildPayload(){
   if (!name) return { ok:false, msg:'Please enter your name.' };
   const phoneDigits = phone.replace(/\D/g, '');
   if (phoneDigits.length < 7) return { ok:false, msg:'Please enter a phone number with at least 7 digits.' };
-  if (email && !(email.includes('@') && email.includes('.'))) return { ok:false, msg:'That email address doesn’t look quite right.' };
+  if (!email || !(email.includes('@') && email.includes('.'))) return { ok:false, msg:'Please enter a valid email address so we can send your reservation decision.' };
 
   return {
     ok: true,
