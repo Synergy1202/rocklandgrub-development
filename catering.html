@@ -638,10 +638,12 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
         <div class="form-row">
           <div><label for="cf-date-trigger">Preferred event date</label>
             <div class="cf-datepicker" id="cf-date-picker">
-              <button class="cf-date-trigger" id="cfDateTrigger" type="button"><i class="fas fa-calendar-day"></i><span class="cf-date-display empty" id="cfDateDisplay">Choose a date (optional)</span><i class="fas fa-chevron-down cf-date-caret"></i></button>
+              <button class="cf-date-trigger" id="cfDateTrigger" type="button" aria-required="true" aria-describedby="cfDateHelp"><i class="fas fa-calendar-day"></i><span class="cf-date-display empty" id="cfDateDisplay">Select a date</span><i class="fas fa-chevron-down cf-date-caret"></i></button>
               <input type="hidden" id="cf-date" name="event_date">
               <div class="cf-cal-popup" id="cfCalPopup" hidden><div class="cf-cal-nav"><button class="cf-cal-arrow" type="button" id="cfCalPrev" aria-label="Previous month">‹</button><strong class="cf-cal-label" id="cfCalLabel"></strong><button class="cf-cal-arrow" type="button" id="cfCalNext" aria-label="Next month">›</button></div><div class="cf-cal-header" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="cf-cal-grid" id="cfCalGrid" role="grid" aria-label="Available event dates"></div><p class="cf-cal-footer">Only available Tuesday–Saturday dates can be selected.</p><button type="button" class="cf-date-clear" id="cfDateClear">Clear date</button></div>
             </div>
+          </div>
+            <small id="cfDateHelp" class="cf-cal-footer">Required — choose an available Tuesday–Saturday date.</small>
           </div>
           <div><label for="cf-guests">Estimated number of guests</label><input id="cf-guests" name="guest_count" type="number" min="1" max="200" placeholder="e.g. 40" required></div>
         </div>
@@ -865,7 +867,7 @@ updateNotesCounter();
     return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   }
   function setDisplay(iso){
-    display.textContent = iso ? formatDisplay(iso) : 'Choose an available date (optional)';
+    display.textContent = iso ? formatDisplay(iso) : 'Select an available date';
     display.classList.toggle('empty', !iso);
   }
   function isDateAvailable(iso, date){
@@ -922,7 +924,7 @@ updateNotesCounter();
       if(!available){
         cell.disabled=true;
         cell.classList.add('unavailable');
-        cell.title = !availabilityReady ? 'Checking availability' : (availabilityFailed ? 'Availability could not be checked' : (!OPEN_DAYS.includes(date.getDay()) ? 'Closed Sunday and Monday' : (date < minDate ? 'Choose a future date' : (date > maxDate ? 'Outside the booking window' : 'Unavailable')));
+        cell.title = !availabilityReady ? 'Checking availability' : (availabilityFailed ? 'Availability could not be checked' : (!OPEN_DAYS.includes(date.getDay()) ? 'Closed Sunday and Monday' : (date < minDate ? 'Choose a future date' : (date > maxDate ? 'Outside the booking window' : 'Unavailable'))));
       } else {
         cell.title='Available';
         cell.setAttribute('aria-label',formatDisplay(iso)+' — available');
@@ -1109,12 +1111,19 @@ if (cateringForm) {
       setStatus('Online inquiries are temporarily unavailable. Please call (845) 535-3580.');
       return;
     }
+    const eventDate = document.getElementById('cf-date').value;
+    if (!eventDate) {
+      setStatus('Please select your preferred event date before sending your inquiry.');
+      const dateTrigger = document.getElementById('cfDateTrigger');
+      if (dateTrigger) { dateTrigger.focus(); dateTrigger.click(); }
+      return;
+    }
     const guestCount = Number(document.getElementById('cf-guests').value);
     const payload = {
       name: document.getElementById('cf-name').value.trim(),
       email: document.getElementById('cf-email').value.trim(),
       phone: document.getElementById('cf-phone').value.trim(),
-      event_date: document.getElementById('cf-date').value || null,
+      event_date: eventDate,
       guest_count: guestCount,
       package_tier: document.getElementById('cf-tier').value,
       message: document.getElementById('cf-msg').value.trim() || null,
@@ -1135,7 +1144,7 @@ if (cateringForm) {
       cateringForm.reset();
       const dateDisplay = document.getElementById('cf-date-display');
       if (dateDisplay) {
-        dateDisplay.textContent = 'Choose a date (optional)';
+        dateDisplay.textContent = 'Select a date';
         dateDisplay.classList.add('empty');
       }
       setStatus('Thank you! Your inquiry is now pending review. Our team will email you after reviewing your request.', true);
