@@ -9,14 +9,18 @@ All configuration below belongs to the DEVELOPMENT Supabase project and Vercel P
 3. Staff review the request in `/admin`. Changing status to `confirmed` approves it; changing status to `cancelled` declines it.
 4. Supabase UPDATE webhook calls the same endpoint. The guest receives the appropriate approval or decline email.
 
+## Apply the database change first
+
+In the DEVELOPMENT Supabase project, open **SQL Editor**, open the repository migration [`20261219000000_staff_approval_reservations.sql`](https://github.com/Synergy1202/rocklandgrub-development/blob/launch/readiness-notifications/supabase/migrations/20261219000000_staff_approval_reservations.sql), copy the full SQL into a new query, and run it. It changes new reservation requests to `pending`, preserves existing records, keeps pending requests in availability calculations, and sets the capacity seed/fallback to 35. Verify `restaurant_config.total_capacity` is 35 before testing.
+
 ## Vercel Preview environment variables
 
 Set these on Preview only, then redeploy:
 - `SUPABASE_URL` — development Supabase URL.
 - `SUPABASE_ANON_KEY` — development publishable/anon key.
-- `SUPABASE_SERVICE_ROLE_KEY` — development service-role secret, server-side only; never place it in browser code or chat.
+- `SUPABASE_SERVICE_ROLE_KEY` — development service-role secret, server-side only; never place it in browser code or chat. This is required for owner-managed staff invitations.
 - `SUPABASE_WEBHOOK_SECRET` — long random secret shared with Supabase Database Webhooks.
-- `RESEND_API_KEY` — Resend API key.
+- `RESEND_API_KEY` — Resend API key. This must be supplied before customer/owner emails can actually send.
 - `NOTIFICATION_FROM_EMAIL` — sender address on a domain verified in Resend.
 - `OWNER_NOTIFICATION_EMAIL` — owner/manager inbox for requests and catering alerts.
 
