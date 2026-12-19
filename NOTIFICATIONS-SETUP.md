@@ -1,59 +1,39 @@
-# Rockland Grub — Email notifications (development handover)
+# Rockland Grub — development email notifications
 
-This notification endpoint is server-side only. It sends an owner/admin email for every new reservation and catering inquiry, plus a receipt/confirmation email to the guest when an email address was supplied.
+All configuration below belongs to the DEVELOPMENT Supabase project and Vercel Preview environment only.
 
-## 1. Vercel Preview environment variables
+## Reservation approval flow
 
-Add these to the `rocklandgrub-development` Vercel project under **Preview** only:
+1. A guest submits a reservation. The row is created with status `pending` and counts against availability to prevent overbooking.
+2. Supabase INSERT webhook calls `/api/notifications`. The owner/manager receives a "needs approval" email. The guest is not told the reservation is confirmed.
+3. Staff review the request in `/admin`. Changing status to `confirmed` approves it; changing status to `cancelled` declines it.
+4. Supabase UPDATE webhook calls the same endpoint. The guest receives the appropriate approval or decline email.
 
-- `SUPABASE_WEBHOOK_SECRET` — a long random secret shared with the Supabase Database Webhooks.
-- `RESEND_API_KEY` — Resend API key. Keep it server-side.
-- `NOTIFICATION_FROM_EMAIL` — a sender address on a domain verified in Resend, e.g. `Rockland Grub <notifications@your-verified-domain>`.
-- `OWNER_NOTIFICATION_EMAIL` — the restaurant owner's/manager's inbox for new booking and catering alerts.
+## Vercel Preview environment variables
 
-The existing owner/staff endpoint also requires these Preview variables:
+Set these on Preview only, then redeploy:
+- `SUPABASE_URL` — development Supabase URL.
+- `SUPABASE_ANON_KEY` — development publishable/anon key.
+- `SUPABASE_SERVICE_ROLE_KEY` — development service-role secret, server-side only; never place it in browser code or chat.
+- `SUPABASE_WEBHOOK_SECRET` — long random secret shared with Supabase Database Webhooks.
+- `RESEND_API_KEY` — Resend API key.
+- `NOTIFICATION_FROM_EMAIL` — sender address on a domain verified in Resend.
+- `OWNER_NOTIFICATION_EMAIL` — owner/manager inbox for requests and catering alerts.
 
-- `SUPABASE_URL` — the development Supabase project URL.
-- `SUPABASE_ANON_KEY` — the development publishable/anon key.
-- `SUPABASE_SERVICE_ROLE_KEY` — the development service-role secret. Server-side only; never put it in HTML or browser JavaScript.
+## Development Supabase Database Webhooks
 
-Do not copy production credentials into Preview. Redeploy the Preview environment after adding variables.
+Create these webhooks in the development project. Method POST, URL the stable Preview branch alias plus `/api/notifications`, header `x-rockland-webhook-secret: <same secret>`.
 
-## 2. Supabase Database Webhooks
+1. `public.reservations` — INSERT
+2. `public.reservations` — UPDATE
+3. `public.catering_inquiries` — INSERT
 
-In the DEVELOPMENT Supabase project, open **Database → Webhooks** and create two HTTP webhooks:
+For UPDATE, enable the old and new row payloads so the endpoint can detect the transition from pending to confirmed/cancelled. Do not enable production webhooks yet.
 
-### New reservation
-- Table: `public.reservations`
-- Event: `INSERT`
-- Method: `POST`
-- URL: the stable Vercel Preview branch URL followed by `/api/notifications`
-- Header: `x-rockland-webhook-secret: <same value as SUPABASE_WEBHOOK_SECRET>`
+## Verification
 
-### New catering inquiry
-- Table: `public.catering_inquiries`
-- Event: `INSERT`
-- Method: `POST`
-- URL and header: same as above.
-
-Use the branch alias URL rather than a one-off deployment URL so the webhook remains valid after future Preview deployments. Keep these webhooks in the development project until the owner approves a production launch.
-
-## 3. Delivery behavior
-
-- Owner notification: every new reservation and catering inquiry.
-- Guest email: reservation confirmation details when the guest supplied an email; catering inquiry receipt when an email was supplied.
-- Email delivery uses Resend. The sender domain must be verified with Resend before messages can be delivered.
-- The admin dashboard's in-browser chime, unread badges, realtime updates, and browser notifications are separate from email delivery. Browser notifications require the admin to be signed in and grant browser permission.
-- Supabase Auth staff invitations are separate again; configure Supabase Auth SMTP if the owner wants branded invitation emails.
-
-## 4. Safe verification checklist
-
-1. Confirm the Preview environment has the variables above and redeploy.
-2. Confirm both Database Webhooks are enabled and point to the branch alias.
-3. Submit a clearly labeled test reservation using a test email address.
-4. Confirm the row appears in the development Supabase table and the owner inbox receives the alert.
-5. Confirm the test guest receives the reservation email.
-6. Submit a test catering inquiry and repeat the checks.
-7. Delete or mark test rows clearly in the admin dashboard after verification.
-
-Never use real customer data for test submissions. Do not test these notifications against production before explicit owner approval.
+- Submit a test reservation with a test email address. Confirm it appears as Pending approval in the admin dashboard and the owner receives a request alert.
+- Approve it. Confirm the status changes to Confirmed and the guest receives the confirmation email.
+- Decline a second test request. Confirm the guest receives the decline email.
+- Submit a catering test inquiry and confirm both owner alert and guest receipt.
+- Confirm the reservation test data is in the development project only.
