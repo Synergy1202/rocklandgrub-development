@@ -38,6 +38,7 @@
   --border:rgba(0,0,0,.08);--border-soft:rgba(0,0,0,.06);
   --shadow:0 2px 12px rgba(0,0,0,.06);
   --radius:10px;
+  --status-pending:#9a6500;
   --status-confirmed:#1c7c4d;
   --status-seated:#5a4a8a;
   --status-cancelled:#8a3a3a;
@@ -486,6 +487,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
         <label for="resStatusFilter">Status filter</label>
         <select id="resStatusFilter">
           <option value="">All non-cancelled</option>
+          <option value="pending">Pending approval</option>
           <option value="confirmed">Confirmed</option>
           <option value="seated">Seated</option>
           <option value="cancelled">Cancelled</option>
@@ -758,12 +760,12 @@ function fmtDate(iso){
   return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
 }
 const TIER_LABEL = { basic:'Basic ($50/pp)', mid:'Mid ($65/pp)', star:'Star ($75/pp)', not_sure:'Not sure' };
-const RES_STATUS = ['confirmed','seated','cancelled','no-show'];
+const RES_STATUS = ['pending','confirmed','seated','cancelled','no-show'];
 const INQ_STATUS = ['new','contacted','confirmed','completed'];
 
 function statusClass(s){
   return ({
-    'confirmed':'status-confirmed','seated':'status-seated','cancelled':'status-cancelled','no-show':'status-noshow',
+    'pending':'status-pending','confirmed':'status-confirmed','seated':'status-seated','cancelled':'status-cancelled','no-show':'status-noshow',
     'new':'status-new','contacted':'status-contacted','completed':'status-completed'
   })[s] || 'status-completed';
 }
