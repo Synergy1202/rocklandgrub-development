@@ -173,7 +173,8 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .55s,transform .55s}
 .reveal.active{opacity:1;transform:none}
 
-/* CONTACT — EDITORIAL UPDATE + PAUSED ONLINE INQUIRIES */
+/* CONTACT — EDITORIAL UPDATE + ONLINE INQUIRIES */
+.contact-form-section{background:var(--bg-alt);padding:clamp(3.5rem,6vw,5.5rem) 1.25rem}.contact-form-wrap{max-width:900px;margin:0 auto;background:#fff;padding:clamp(1.5rem,4vw,3rem);border:1px solid var(--border);box-shadow:var(--shadow)}.contact-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.contact-field{display:flex;flex-direction:column;gap:.4rem}.contact-field.full{grid-column:1/-1}.contact-field label{font-weight:700;font-size:.9rem}.contact-field input,.contact-field select,.contact-field textarea{width:100%;padding:.8rem .9rem;border:1px solid rgba(0,0,0,.18);border-radius:7px;background:#fff;color:var(--text);font:inherit}.contact-field textarea{min-height:150px;resize:vertical}.contact-submit{margin-top:1.2rem;padding:.9rem 1.5rem;border:0;border-radius:6px;background:var(--accent-deep);color:#fff;font:700 1rem 'Source Sans 3',sans-serif}.contact-submit:disabled{opacity:.65;cursor:wait}.contact-form-status{margin-top:1rem;font-weight:600;min-height:1.5rem}.contact-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}@media(max-width:600px){.contact-form-grid{grid-template-columns:1fr}.contact-field.full{grid-column:auto}}
 .contact-intro{background:var(--bg);padding:clamp(3.5rem,7vw,6.5rem) max(5vw,1.25rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .contact-intro-copy{max-width:650px}.contact-kicker{display:inline-flex;align-items:center;gap:.7rem;color:var(--accent-deep);font-size:.72rem;letter-spacing:.18em;font-weight:700;text-transform:uppercase;margin-bottom:1.2rem}.contact-kicker:before{content:"";width:30px;height:1px;background:var(--accent)}
 .contact-intro h1{font-size:clamp(3rem,6.4vw,5.8rem);line-height:.98;letter-spacing:-.05em;margin-bottom:1.2rem}.contact-intro h1 em{display:block;color:var(--accent-deep);font-weight:400}.contact-intro-copy>p{max-width:530px;color:var(--text-secondary);font-size:1.08rem;line-height:1.8}
@@ -219,6 +220,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
  <div class="contact-intro-image"><img src="public/images/contact_hero.jpg" alt="Inside Rockland Grub in West Nyack" fetchpriority="high"><span class="contact-photo-note">A little Grub goes a long way</span></div>
 </section>
 
+<section class="contact-form-section" id="send-message"><div class="contact-form-wrap"><div class="contact-section-heading"><div><span class="contact-kicker">SEND A NOTE</span><h2>How can we help?</h2></div><p>Have a question that isn't about a reservation or private event? Send the team a message and we'll get back to you.</p></div><form id="contactForm" novalidate><div class="contact-form-grid"><div class="contact-field"><label for="contactName">Your name *</label><input id="contactName" name="name" autocomplete="name" maxlength="120" required></div><div class="contact-field"><label for="contactEmail">Email address *</label><input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div><div class="contact-field"><label for="contactPhone">Phone (optional)</label><input id="contactPhone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div><div class="contact-field"><label for="contactSubject">What is this about? *</label><select id="contactSubject" name="subject" required><option value="">Choose a topic</option><option>General question</option><option>Menu or dietary question</option><option>Order question</option><option>Feedback</option><option>Other</option></select></div><div class="contact-field full"><label for="contactMessage">Your message *</label><textarea id="contactMessage" name="message" minlength="10" maxlength="5000" required></textarea></div><div class="contact-honeypot" aria-hidden="true"><label for="contactWebsite">Leave this field empty</label><input id="contactWebsite" name="website" tabindex="-1" autocomplete="off"></div></div><button class="contact-submit" id="contactSubmit" type="submit">Send message</button><p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p></form></div></section>
 <section class="contact-options"><div class="contact-options-inner">
  <div class="contact-section-heading"><div><span class="contact-kicker">THE BEST WAY TO REACH US</span><h2>Choose your next step.</h2></div><p>Whether you're ready to book a table, planning a private event or simply need directions, choose the best way to reach us.</p></div>
  <div class="contact-options-grid">
@@ -278,6 +280,22 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+const contactForm=document.getElementById('contactForm');
+if(contactForm) contactForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const status=document.getElementById('contactFormStatus'),button=document.getElementById('contactSubmit');
+ if(!contactForm.reportValidity()) return;
+ const values=Object.fromEntries(new FormData(contactForm).entries());
+ button.disabled=true;button.textContent='Sending…';status.textContent='';
+ try{
+  const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error||'We could not send your message. Please try again.');
+  contactForm.reset();status.textContent='Thank you — your message has been sent to the Rockland Grub team.';
+ }catch(error){status.textContent=error.message||'Something went wrong. Please call (845) 535-3580.';}
+ finally{button.disabled=false;button.textContent='Send message';}
+});
+
 document.getElementById('burger').addEventListener('click', () => document.getElementById('navbar').classList.toggle('open'));
 document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
   btn.addEventListener('click', e => { e.preventDefault(); btn.closest('.nav-dropdown').classList.toggle('open'); });
