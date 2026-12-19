@@ -632,31 +632,43 @@ let inqChannel   = null;
 let realtimeBound = false;
 let notifyAsked  = false;
 
-function showLogin(){ loginView.style.display = 'flex'; dashView.classList.remove('show'); userBox.style.display = 'none'; }
-function showDash(email){ loginView.style.display = 'none'; dashView.classList.add('show'); userBox.style.display = 'flex'; userEmail.textContent = email || ''; }
+function showLogin(message=''){
+  loginView.style.display = 'flex';
+  dashView.classList.remove('show');
+  userBox.style.display = 'none';
+  if (message) document.getElementById('loginError').textContent = message;
+}
+function showDash(email){
+  loginView.style.display = 'none';
+  dashView.classList.add('show');
+  userBox.style.display = 'flex';
+  userEmail.textContent = email || '';
+}
 
 /* ── Boot ── */
+let authStartPromise = null;
 if (!sb){
   cfgWarn.style.display = 'block';
-  // Without Supabase, we can still demo the UI: skip auth, show dashboard with empty tables.
+  // Demo mode is only available when no Supabase client is configured.
   showDash('development demo');
   setLiveStatus(false, 'Demo mode');
   loadCapacity();
   loadReservations();
   loadCatering();
 } else {
-  sb.auth.getSession().then(({ data }) => {
-    if (data?.session?.user){
-      showDash(data.session.user.email);
-      onAuthed();
+  sb.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      showLogin('Could not verify your session. Please sign in again.');
+    } else if (data?.session?.user) {
+      onAuthed(data.session.user);
     } else {
       showLogin();
     }
   });
   sb.auth.onAuthStateChange((_evt, session) => {
-    if (session?.user){
-      showDash(session.user.email);
-      onAuthed();
+    if (session?.user) {
+      // Do not reveal dashboard data until the database confirms active staff membership.
+      onAuthed(session.user);
     } else {
       teardownRealtime();
       showLogin();
@@ -664,13 +676,34 @@ if (!sb){
   });
 }
 
-function onAuthed(){
-  loadCapacity();
-  loadReservations();
-  loadStaffManagement();
-  setupRealtime();
-  ensureNotifyPermission();
-  maybeShowPwaNote();
+async function onAuthed(user){
+  if (authStartPromise) return authStartPromise;
+  authStartPromise = (async () => {
+    const { data: isStaff, error } = await sb.rpc('is_restaurant_staff');
+    if (error || isStaff !== true) {
+      teardownRealtime();
+      showLogin('This account is not authorised for the staff dashboard. Please contact the restaurant owner.');
+      // Defer sign-out until outside the Supabase auth-state callback.
+      setTimeout(() => sb.auth.signOut(), 0);
+      return;
+    }
+    showDash(user?.email || '');
+    loadCapacity();
+    loadReservations();
+    loadStaffManagement();
+    setupRealtime();
+    ensureNotifyPermission();
+    maybeShowPwaNote();
+  })();
+  try {
+    await authStartPromise;
+  } catch (error) {
+    console.error('[admin] staff access verification failed:', error);
+    teardownRealtime();
+    showLogin('We could not verify staff access. Please try signing in again.');
+  } finally {
+    authStartPromise = null;
+  }
 }
 
 /* ── Login ── */
