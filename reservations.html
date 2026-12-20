@@ -696,9 +696,17 @@ for (let n = 1; n <= 10; n++){
   b.className = 'party-btn';
   b.textContent = n;
   b.dataset.size = n;
-  b.addEventListener('click', () => {
+  b.addEventListener('click', async () => {
     selectedParty = n;
+    selectedSlot = null;
     partyGrid.querySelectorAll('.party-btn').forEach(x => x.classList.toggle('on', x === b));
+    if (selectedDate && isOpenDay(selectedDate)) {
+      const requestDate = selectedDate;
+      const requestId = ++availabilityRequestId;
+      setSlotsLoading();
+      await loadBookedForDate(requestDate);
+      if (requestId !== availabilityRequestId || requestDate !== selectedDate) return;
+    }
     renderSlots();
     updateSubmitState();
   });
@@ -717,23 +725,37 @@ function syncMiniCalSelection(){
   grid.querySelectorAll('.cal-cell').forEach(c => c.classList.toggle('on', c.dataset.iso === selectedDate));
 }
 
+let availabilityRequestId = 0;
+
 dateInput.addEventListener('change', async () => {
   selectedDate = dateInput.value;
   selectedSlot = null;
+  const requestDate = selectedDate;
+  const requestId = ++availabilityRequestId;
   syncMiniCalSelection();
   document.getElementById('dateError').textContent = '';
   const closedNote = document.getElementById('closedNote');
-  if (!selectedDate){ closedNote.style.display = 'none'; renderSlots(); updateSubmitState(); return; }
+  if (!selectedDate){
+    closedNote.style.display = 'none';
+    bookedToday = [];
+    liveSlotOccupancy = new Map();
+    renderSlots();
+    updateSubmitState();
+    return;
+  }
   if (!isOpenDay(selectedDate)){
     closedNote.style.display = 'block';
     bookedToday = [];
+    liveSlotOccupancy = new Map();
     renderSlots();
     updateSubmitState();
     return;
   }
   closedNote.style.display = 'none';
   if (selectedParty) setSlotsLoading();
-  await loadBookedForDate(selectedDate);
+  await loadBookedForDate(requestDate);
+  // Ignore an older request if the guest changed dates while availability was loading.
+  if (requestId !== availabilityRequestId || requestDate !== selectedDate) return;
   renderSlots();
   updateSubmitState();
 });
