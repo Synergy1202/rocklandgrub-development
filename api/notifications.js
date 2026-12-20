@@ -151,7 +151,7 @@ module.exports = async function handler(req, res) {
   return res.status(200).json({
     ok: true,
     ownerNotified: false,
-    customerEmailSent: tasks.length > 1,
+    customerEmailSent: tasks.length > 0,
     event: isInsert ? 'pending_request' : approved ? 'approved' : 'declined',
     kind
   });
