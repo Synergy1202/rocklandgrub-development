@@ -761,6 +761,7 @@ document.querySelectorAll('.tab-btn').forEach(t => {
 window.addEventListener('focus', () => {
   if (activeTab === 'reservations') unviewedRes = 0;
   if (activeTab === 'catering')     unviewedInq = 0;
+  if (activeTab === 'contact')      unviewedContact = 0;
   refreshBadges();
 });
 
@@ -1342,7 +1343,17 @@ function setupRealtime(){
       if (status === 'SUBSCRIBED') setLiveStatus(true, 'Live');
     });
 
-  contactChannel = sb.channel('admin-contact').on('postgres_changes',{event:'INSERT',schema:'public',table:'contact_inquiries'},payload=>{if(payload.new){unviewedContact++;refreshBadges();playChime();pushNotify('New contact message · '+payload.new.name,payload.new.subject||'A customer sent a message');if(activeTab==='contact')loadContactInquiries();}}).subscribe();
+  contactChannel = sb.channel('admin-contact')
+    .on('postgres_changes', { event:'INSERT', schema:'public', table:'contact_inquiries' }, payload => {
+      if (!payload.new) return;
+      const looking = activeTab === 'contact' && document.visibilityState === 'visible' && document.hasFocus();
+      if (!looking) unviewedContact += 1;
+      refreshBadges();
+      playChime();
+      pushNotify('New contact message · ' + payload.new.name, payload.new.subject || 'A customer sent a message');
+      if (activeTab === 'contact') loadContactInquiries();
+    })
+    .subscribe();
 
   inqChannel = sb.channel('admin-catering')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'catering_inquiries' }, payload => {
@@ -1357,7 +1368,7 @@ function teardownRealtime(){
   if (contactChannel){ sb.removeChannel(contactChannel); contactChannel = null; }
   realtimeBound = false;
   setLiveStatus(false, 'Offline');
-  unviewedRes = unviewedInq = 0;
+  unviewedRes = unviewedInq = unviewedContact = 0;
   refreshBadges();
 }
 
