@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
   const body = req.body || {};
   if (clean(body.website, 200)) return res.status(200).json({ok:true});
   const name=clean(body.name,120), email=clean(body.email,254), phone=clean(body.phone,40), subject=clean(body.subject,120), message=clean(body.message,5000);
-  if (name.length<2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || subject.length<2 || message.length<10)
+  if (name.length<2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || subject.length<2 || message.length<10)
     return res.status(400).json({error:'Please check the required fields and try again.'});
   const url=process.env.SUPABASE_URL, key=process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return res.status(503).json({error:'The contact form is temporarily unavailable. Please call the restaurant.'});
