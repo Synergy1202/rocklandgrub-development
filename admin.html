@@ -1287,7 +1287,7 @@ function pushNotify(title, body){
 
 /* Document title reflects total unviewed across both tabs. */
 function refreshTitle(){
-  const total = unviewedRes + unviewedInq;
+  const total = unviewedRes + unviewedInq + unviewedContact;
   document.title = total > 0
     ? `🔔 (${total}) Rockland Grub Admin`
     : DEFAULT_TITLE;
