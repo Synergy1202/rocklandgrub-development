@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
   const url=process.env.SUPABASE_URL, key=process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return res.status(503).json({error:'The contact form is temporarily unavailable. Please call the restaurant.'});
   try {
-    const response=await fetch(url.replace(/\\/$/, '')+'/rest/v1/contact_inquiries', {
+    const response=await fetch(url.replace(/\/$/, '')+'/rest/v1/contact_inquiries', {
       method:'POST', headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=minimal'},
       body:JSON.stringify({name,email,phone:phone||null,subject,message,status:'pending'})
     });
