@@ -674,7 +674,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
         <h2 class="step-h2"><i class="fas fa-calendar-day"></i> Event details</h2>
         <div class="form-row">
           <div class="form-field">
-            <label for="cf-date-trigger">Preferred event date</label>
+            <label for="cfDateTrigger">Preferred event date <span aria-hidden="true">*</span></label>
             <div class="cf-datepicker" id="cf-date-picker">
               <button class="cf-date-trigger" id="cfDateTrigger" type="button" aria-required="true" aria-describedby="cfDateHelp"><i class="fas fa-calendar-day"></i><span class="cf-date-display empty" id="cfDateDisplay">Select a date</span></button>
               <input type="hidden" id="cf-date" name="event_date">
@@ -708,7 +708,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
       </div>
       <div class="submit-row">
         <button class="btn btn-page" id="cateringSubmit" type="submit"><i class="fas fa-paper-plane"></i> Send event inquiry</button>
-        <p class="submit-note" id="cateringFormStatus" role="status" aria-live="polite">Our team will contact you to discuss your request.</p>
+        <p class="submit-note" id="cateringFormStatus" role="status" aria-live="polite"></p>
       </div>
     </form>
   </div>
