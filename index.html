@@ -153,6 +153,8 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 .hero-refresh .hero-actions{justify-content:flex-start;align-items:center;gap:1.5rem}
 .hero-refresh .btn{background:var(--text);border-color:var(--text);border-radius:2px;padding:1rem 1.5rem;color:#fff}
 .hero-refresh .btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.hero-refresh .btn.btn-outline{background:transparent;border-color:var(--accent-deep);color:var(--text)}
+.hero-refresh .btn.btn-outline:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
 .hero-text-link{font-weight:700;color:var(--text);border-bottom:1px solid var(--accent);padding:.45rem 0}
 .hero-text-link span{color:var(--accent-deep);margin-left:.25rem}
 .hero-footnote{font-size:.82rem;color:var(--text-secondary);letter-spacing:.04em;margin-top:.45rem}
@@ -341,9 +343,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
       <span class="hero-grub">No small<br>talk.</span>
     </h1>
     <p class="hero-tagline">Wok-fired favourites, Southern Thai roots, and a little bit of everywhere — all brought to your table by Chef Waree.</p>
-    <div class="hero-actions">
-      <a href="/menu" class="btn"><i class="fas fa-book-open"></i> Explore the Menu</a>
-      <a href="/reservations" class="hero-text-link"><i class="fas fa-calendar"></i> Book your table <span aria-hidden="true">↗</span></a>
+    <div class="hero-actions" aria-label="Choose how to visit Rockland Grub">
+      <a href="/reservations" class="btn"><i class="fas fa-calendar-check" aria-hidden="true"></i> Reserve a Table</a>
+      <a href="/catering" class="btn btn-outline"><i class="fas fa-utensils" aria-hidden="true"></i> Book a Private Event</a>
+      <a href="/menu" class="hero-text-link"><i class="fas fa-book-open" aria-hidden="true"></i> Explore the Menu</a>
     </div>
     <p class="hero-footnote"><i class="fas fa-location-dot"></i> 719 West Nyack Rd · West Nyack, NY</p>
   </div>
