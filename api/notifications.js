@@ -69,7 +69,7 @@ module.exports = async function handler(req, res) {
   // Resend retains successful idempotency keys for 24 hours. Prefer the
   // database event timestamp so Supabase webhook retries reuse the same key.
   const eventTimestamp = String(record.updated_at || record.created_at || '');
-  const eventVersion = eventTimestamp || String(record.status || 'insert');
+  const eventVersion = [eventTimestamp, String(record.status || 'insert')].join('/');
   const eventKey = [table, record.id, event.toLowerCase(), eventVersion].join('/').slice(0, 220);
   const approved = event === 'UPDATE' && oldRecord.status === 'pending' && record.status === 'confirmed';
   const rejected = event === 'UPDATE' && oldRecord.status === 'pending' &&
