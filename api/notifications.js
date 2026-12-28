@@ -84,7 +84,7 @@ module.exports = async function handler(req, res) {
   }
 
   const customerEmail = String(record.email || '').trim();
-  const validCustomerEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
+  const validCustomerEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail);
   const time = String(record.time_slot || '').slice(0, 5);
   const isReservationDecision = isReservation && (approved || rejected);
   const isCateringDecision = isCatering && (approved || rejected);
@@ -109,7 +109,8 @@ module.exports = async function handler(req, res) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.NOTIFICATION_FROM_EMAIL;
-  if (!apiKey || !from) {
+  const replyTo = process.env.NOTIFICATION_REPLY_TO;
+  if (!apiKey || !from || !replyTo) {
     return res.status(503).json({ error: 'Customer decision emails are not configured.' });
   }
 
@@ -137,7 +138,7 @@ module.exports = async function handler(req, res) {
         '<p>We appreciate your interest. Please call (845) 535-3580 if you would like to discuss other dates or arrangements.</p>';
     }
     tasks.push(sendEmail({
-      apiKey, from, to: customerEmail, subject, html,
+      apiKey, from, to: customerEmail, subject, html, replyTo,
       idempotencyKey: 'rockland-customer/' + eventKey
     }));
   }
