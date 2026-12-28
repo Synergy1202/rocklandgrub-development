@@ -1402,15 +1402,11 @@ function handleNewReservation(row){
     `${row.name} · ${time} on ${dateLabel}`
   );
 
-  // Bring a newly arriving reservation into view immediately when staff are
-  // already on the Reservations tab. Otherwise preserve their current date filter;
-  // the badge still signals the new request when they are reviewing another tab.
-  if (activeTab === 'reservations') {
-    if (row.date && row.date !== resDate.value) resDate.value = row.date;
-    loadReservations();
-  } else if (row.date === resDate.value) {
-    loadReservations();
-  }
+  // Keep the Reservations date filter pointed at the newest incoming booking,
+  // even when staff receive the alert while viewing another dashboard tab.
+  // The Reservations tab click handler will load this date when staff open it.
+  if (row.date) resDate.value = row.date;
+  if (activeTab === 'reservations') loadReservations();
 }
 
 function handleNewInquiry(row){
