@@ -967,9 +967,14 @@ function renderReservations(rows, cateringBlocked){
       <td class="dim">${escapeHTML(r.email || '')}</td>
       <td class="notes">${escapeHTML(r.special_requests || '')}</td>
       <td class="status-cell"></td>`;
+    const statusLabel = document.createElement('span');
+    statusLabel.className = `status-pill ${statusClass(r.status)}`;
+    statusLabel.textContent = r.status ? r.status.replace(/\\b\\w/g, c => c.toUpperCase()) : 'Unknown';
+    statusLabel.setAttribute('aria-label', `Current status: ${statusLabel.textContent}`);
     const sel = buildStatusSelect(r.status, RES_STATUS, val => updateReservation(r.id, val));
+    sel.setAttribute('aria-label', `Change reservation status for ${r.name}`);
     const del = buildDeleteBtn(confirmMsg, () => deleteReservation(r.id));
-    tr.querySelector('.status-cell').append(sel);
+    tr.querySelector('.status-cell').append(statusLabel, sel);
     if (del) tr.querySelector('.status-cell').append(del);
     tbody.appendChild(tr);
 
