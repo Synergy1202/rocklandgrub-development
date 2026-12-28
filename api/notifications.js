@@ -84,7 +84,7 @@ module.exports = async function handler(req, res) {
   }
 
   const customerEmail = String(record.email || '').trim();
-  const validCustomerEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail);
+  const validCustomerEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
   const time = String(record.time_slot || '').slice(0, 5);
   const isReservationDecision = isReservation && (approved || rejected);
   const isCateringDecision = isCatering && (approved || rejected);
