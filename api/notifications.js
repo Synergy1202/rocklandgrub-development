@@ -137,6 +137,7 @@ module.exports = async function handler(req, res) {
       html = '<p>Thank you for considering Rockland Grub for your event. Unfortunately, we are unable to approve this request as submitted.</p>' +
         '<p>We appreciate your interest. Please call (845) 535-3580 if you would like to discuss other dates or arrangements.</p>';
     }
+    html += '<p style="margin-top:24px;color:#765b3b;font-size:13px">If you don\'t see this email in your inbox, please check your Spam or Junk folder.</p>';
     tasks.push(sendEmail({
       apiKey, from, to: customerEmail, subject, html, replyTo,
       idempotencyKey: 'rockland-customer/' + eventKey
