@@ -685,6 +685,8 @@ if (!sb){
   });
 }
 
+let currentUserIsOwner = false;
+
 async function onAuthed(user){
   if (authStartPromise) return authStartPromise;
   authStartPromise = (async () => {
@@ -696,6 +698,8 @@ async function onAuthed(user){
       setTimeout(() => sb.auth.signOut(), 0);
       return;
     }
+    const { data: isOwner, error: ownerError } = await sb.rpc('is_restaurant_owner');
+    currentUserIsOwner = !ownerError && isOwner === true;
     showDash(user?.email || '');
     loadCapacity();
     loadReservations();
@@ -833,6 +837,7 @@ function buildStatusSelect(value, options, onChange){
 
 /* Trash icon button — fires onConfirm() only if `window.confirm(msg)` passes. */
 function buildDeleteBtn(confirmMsg, onConfirm){
+  if (!currentUserIsOwner) return null;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'delete-btn';
@@ -964,7 +969,8 @@ function renderReservations(rows, cateringBlocked){
       <td class="status-cell"></td>`;
     const sel = buildStatusSelect(r.status, RES_STATUS, val => updateReservation(r.id, val));
     const del = buildDeleteBtn(confirmMsg, () => deleteReservation(r.id));
-    tr.querySelector('.status-cell').append(sel, del);
+    tr.querySelector('.status-cell').append(sel);
+    if (del) tr.querySelector('.status-cell').append(del);
     tbody.appendChild(tr);
 
     // Mobile card
@@ -985,7 +991,8 @@ function renderReservations(rows, cateringBlocked){
       <div class="status-cell"></div>`;
     const mSel = buildStatusSelect(r.status, RES_STATUS, val => updateReservation(r.id, val));
     const mDel = buildDeleteBtn(confirmMsg, () => deleteReservation(r.id));
-    card.querySelector('.status-cell').append(mSel, mDel);
+    card.querySelector('.status-cell').append(mSel);
+    if (mDel) card.querySelector('.status-cell').append(mDel);
     cards.appendChild(card);
   });
   applyPulse(tbody); applyPulse(cards);
