@@ -451,3 +451,9 @@ document.addEventListener('click', e => {
 - `menu_updatedpool.html` — reference file, being replaced by menu.html
 - `public/` folder — images and files, read-only reference
 - `sitemap.xml` — update last after all pages are done
+
+## Development refresh (2026-12-29)
+- [x] Shared responsive cream/gold styling and redesigned homepage hero, visible content without scroll-triggered reveal.
+- [x] Nonblocking web fonts and deferred image decoding; catering hero no longer autoplays video; build optimizes copies of photos without altering original assets.
+- [x] Notification handler validates events, recipients and Resend response IDs, adds timeouts and distinguishes provider acceptance from delivery. Eight isolated unit tests pass.
+- [ ] Confirm stable development deployment, all live routes, mobile layout, actual webhook execution and Resend delivery. No production changes.

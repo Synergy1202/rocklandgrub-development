@@ -13,9 +13,10 @@
 <meta property="og:url"         content="https://rocklandgrubs.com/takehome">
 <meta property="og:type"        content="website">
 
-<link rel="icon" type="image/jpeg" href="public/images/GrubLogo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
+<link rel="icon" type="image/jpeg" href="/public/images/GrubLogo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous"></noscript>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Rockland Grub","url":"https://rocklandgrubs.com/","image":"https://rocklandgrubs.com/public/images/GrubLogo.jpg","logo":"https://rocklandgrubs.com/public/images/GrubLogo.jpg","telephone":"+1-845-535-3580","email":"hello@rocklandgrubs.com","servesCuisine":"Asian Fusion","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"719 West Nyack Rd, Suite #1","addressLocality":"West Nyack","addressRegion":"NY","postalCode":"10994","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"21:00"}],"menu":"https://rocklandgrubs.com/takehome","hasMenu":{"@type":"Menu","name":"Take Home Trays","description":"Family-style half trays serving 4–6 people. Order 24–48 hours in advance."},"sameAs":["https://www.instagram.com/grubbywaree/","https://www.facebook.com/Grubbywaree/","https://www.yelp.com/biz/grub-west-nyack-2","https://www.tripadvisor.com/Restaurant_Review-g48852-d12958729-Reviews-Grub-West_Nyack_New_York.html"]}
@@ -85,7 +86,7 @@ header{position:sticky;top:0;z-index:200;background:var(--header-bg);border-bott
 
 /* HERO */
 .hero{height:42vh;min-height:280px;background-color:#2C2C2C;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;padding:1.5rem 1rem}
-.hero-bg{position:absolute;inset:0;background:url('public/images/catering_hero.jpg') center/cover no-repeat}
+.hero-bg{position:absolute;inset:0;background:url('/public/images/catering_hero.jpg') center/cover no-repeat}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.65))}
 .hero-content{position:relative;z-index:2;text-align:center;max-width:780px}
 .hero h1{color:#fff;font-size:clamp(2.2rem,6vw,4rem);letter-spacing:1px;margin-bottom:.75rem;text-transform:uppercase}
@@ -285,7 +286,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 /* TAKE-HOME EXPERIENCE REFRESH — warm editorial menu, clearer value hierarchy */
 .hero{height:clamp(390px,54vh,610px);min-height:390px;background:#241f19;padding:2rem 1.25rem}
-.hero-bg{background-image:url('public/images/catering_hero.jpg');background-position:center 48%;transform:scale(1.015)}
+.hero-bg{background-image:url('/public/images/catering_hero.jpg');background-position:center 48%;transform:scale(1.015)}
 .hero-overlay{background:linear-gradient(90deg,rgba(24,20,16,.78),rgba(24,20,16,.38) 58%,rgba(24,20,16,.52))}
 .hero-content{max-width:850px;padding:2.2rem 1.5rem}
 .hero-sub{display:inline-flex;align-items:center;gap:.55rem;margin:0 auto 1rem;padding:.42rem .8rem;border:1px solid rgba(228,190,138,.6);border-radius:99px;color:#f3d9b5;opacity:1;font-size:.76rem;font-style:normal;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
@@ -413,6 +414,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 .menu-section:not(.collapsed) .section-toggle::after{content:"−"}
 @media(max-width:768px){.quick-nav{position:sticky;max-width:100%;}.quick-strip{padding-left:1rem;padding-right:1rem}}
 </style>
+<link rel="stylesheet" href="/public/css/development-refresh.css">
 </head>
 <body>
 <noscript>
@@ -423,7 +425,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 <header id="navbar">
   <div class="nav-container">
-    <a href="/" class="logo-link"><img src="public/images/GrubLogo_nobg.png" class="logo" alt="Rockland Grub logo"></a>
+    <a href="/" class="logo-link"><img src="/public/images/GrubLogo_nobg.png" class="logo" alt="Rockland Grub logo"></a>
     <nav class="nav-links" id="navLinks">
       <a href="/">Home</a>
       <div class="nav-dropdown">
@@ -441,7 +443,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
       <a href="/contact">Contact Us</a>
       <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
     </nav>
-    <button class="burger" id="burger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -492,15 +494,15 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     <p>From the kitchen to your gathering, Chef Waree's bold Asian-fusion flavours are made to be passed around.</p>
   </div>
   <figure class="tray-photo">
-    <img src="public/images/Fine_Dine.jpg" alt="A plated Rockland Grub dining experience" loading="lazy">
+    <img src="/public/images/Fine_Dine.jpg" alt="A plated Rockland Grub dining experience" loading="lazy">
     <figcaption>Big flavour, ready to share.</figcaption>
   </figure>
   <figure class="tray-photo">
-    <img src="public/images/Cooking.jpg" alt="Fresh food being prepared in the Rockland Grub kitchen" loading="lazy">
+    <img src="/public/images/Cooking.jpg" alt="Fresh food being prepared in the Rockland Grub kitchen" loading="lazy">
     <figcaption>Prepared with care in our kitchen.</figcaption>
   </figure>
   <figure class="tray-photo tray-photo-chef">
-    <img src="public/images/Chef_Waree.jpg" alt="Chef Waree of Rockland Grub" loading="lazy">
+    <img src="/public/images/Chef_Waree.jpg" alt="Chef Waree of Rockland Grub" loading="lazy">
     <figcaption>Chef Waree's kitchen.</figcaption>
   </figure>
 </section>
@@ -778,7 +780,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 <footer>
   <div class="footer-container">
     <div class="footer-col">
-      <img src="public/images/GrubLogo_nobg.png" class="footer-logo" alt="Rockland Grub">
+      <img src="/public/images/GrubLogo_nobg.png" class="footer-logo" alt="Rockland Grub" decoding="async">
       <p class="footer-tagline">Asian Fusion Cuisine by Chef Waree</p>
       <p class="footer-address">719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</p>
       <p class="footer-phone"><a href="tel:+18455353580">(845) 535-3580</a></p>
@@ -838,6 +840,13 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     });
   }, { passive: true });
 })();
+</script>
+<script>
+  (()=>{const header=document.getElementById('navbar'),toggle=document.getElementById('burger');
+  if(header&&toggle){const sync=()=>toggle.setAttribute('aria-expanded',String(header.classList.contains('open')||document.getElementById('navLinks')?.classList.contains('open')||false));
+  new MutationObserver(sync).observe(header,{attributes:true,attributeFilter:['class']});
+  const links=document.getElementById('navLinks');if(links)new MutationObserver(sync).observe(links,{attributes:true,attributeFilter:['class']});sync();}
+  })();
 </script>
 </body>
 </html>

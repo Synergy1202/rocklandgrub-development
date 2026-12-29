@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
   if (!url || !key) return res.status(503).json({error:'The contact form is temporarily unavailable. Please call the restaurant.'});
   try {
     const response=await fetch(url.replace(/\/$/, '')+'/rest/v1/contact_inquiries', {
-      method:'POST', headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=minimal'},
+      method:'POST', signal:AbortSignal.timeout(15000), headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=minimal'},
       body:JSON.stringify({name,email,phone:phone||null,subject,message,status:'pending'})
     });
     if (!response.ok) { console.error('[contact] database insert failed',response.status); return res.status(502).json({error:'We could not send your message. Please try again or call us.'}); }

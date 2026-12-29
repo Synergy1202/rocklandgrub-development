@@ -35,13 +35,16 @@ async function sendEmail({ apiKey, from, to, subject, html, replyTo, idempotency
       'Content-Type': 'application/json',
       ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
     },
+    signal: AbortSignal.timeout(15000),
     body: JSON.stringify({ from, to, subject, html, ...(replyTo ? { reply_to: replyTo } : {}) })
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    throw new Error(body.message || 'Email provider rejected the notification.');
+    throw new Error('Resend HTTP ' + response.status + (body.name ? ' (' + String(body.name).slice(0, 80) + ')' : ''));
   }
-  return response.json();
+  const result = await response.json();
+  if (!result.id) throw new Error('Resend did not return a message ID.');
+  return result;
 }
 
 module.exports = async function handler(req, res) {
@@ -58,6 +61,7 @@ module.exports = async function handler(req, res) {
   const oldRecord = payload.old_record || payload.old || {};
   const table = payload.table;
   const event = payload.type;
+  if (payload.schema && payload.schema !== 'public') return res.status(400).json({ error: 'Unsupported database schema.' });
   if (!record.id || !['reservations', 'catering_inquiries'].includes(table) ||
       !['INSERT', 'UPDATE'].includes(event)) {
     return res.status(400).json({ error: 'Unsupported database event.' });
@@ -110,10 +114,11 @@ module.exports = async function handler(req, res) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.NOTIFICATION_FROM_EMAIL;
   const replyTo = process.env.NOTIFICATION_REPLY_TO;
-  if (!apiKey || !from || !replyTo) {
+  if (!apiKey || !from) {
     return res.status(503).json({ error: 'Customer decision emails are not configured.' });
   }
 
+  if (!validCustomerEmail) return res.status(200).json({ ok: true, ignored: true, reason: 'missing_valid_customer_email' });
   const tasks = [];
 
   if ((isReservationDecision || isCateringDecision) && validCustomerEmail) {
@@ -148,12 +153,16 @@ module.exports = async function handler(req, res) {
   const failures = results.filter(result => result.status === 'rejected');
   if (failures.length) {
     console.error('[rockland-notifications] partial delivery failure:', failures.map(result => result.reason?.message));
-    return res.status(502).json({ error: 'One or more notification emails could not be delivered.' });
+    return res.status(502).json({ error: 'Email provider did not accept the notification.' });
   }
+  const acceptedIds = results.map(result => result.value?.id).filter(Boolean);
+  console.info('[rockland-notifications] Resend accepted', { kind, event: approved ? 'approved' : 'declined', ids: acceptedIds });
   return res.status(200).json({
     ok: true,
     ownerNotified: false,
-    customerEmailSent: tasks.length > 0,
+    customerEmailSent: acceptedIds.length > 0,
+    providerStatus: 'accepted',
+    messageIds: acceptedIds,
     event: isInsert ? 'pending_request' : approved ? 'approved' : 'declined',
     kind
   });

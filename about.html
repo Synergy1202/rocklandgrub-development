@@ -35,9 +35,10 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
-<link rel="icon" type="image/jpeg" href="public/images/GrubLogo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous"></noscript>
+<link rel="icon" type="image/jpeg" href="/public/images/GrubLogo.jpg">
 
 <style>
 :root{
@@ -225,13 +226,14 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 @media(max-width:900px){.nav-container{height:72px}.nav-links{top:72px}}@media(max-width:768px){body{width:100%;max-width:100%}.nav-links{padding:1.2rem max(1.15rem,env(safe-area-inset-right)) 1.4rem max(1.15rem,env(safe-area-inset-left));gap:1rem}.nav-links>a,.nav-dropdown-trigger{min-height:42px;font-size:1rem}.nav-dropdown-menu a{min-height:42px;display:flex;align-items:center}.hero:not(.hero-refresh){min-height:420px;padding:4rem 1rem}.hero-content{width:100%}.hero-actions,.hero-ctas,.feature-actions,.cta-actions{max-width:100%;flex-wrap:wrap}.section,.page-section,.location-section{padding:3rem 1rem}.section-inner{width:100%}.hours-card{margin:1rem auto 0;width:calc(100% - 2rem);padding:1.1rem;grid-template-columns:1fr}.form-row{grid-template-columns:minmax(0,1fr)}.footer-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.mobile-call-bar{padding-bottom:max(.7rem,env(safe-area-inset-bottom))}}@media(max-width:480px){.footer-container{grid-template-columns:minmax(0,1fr)}.hero-refresh{min-height:0}.hero-refresh .hero-actions{width:100%}.hero-refresh .hero-actions .btn{width:100%;justify-content:center}.contact-form-wrap,.reserve-card,.inquiry-form{padding:1.05rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}</style>
 <style id="human-details-v3">html{overflow-x:clip}
 .nav-dropdown-trigger .fa-chevron-down{display:none}</style>
+<link rel="stylesheet" href="/public/css/development-refresh.css">
 </head>
 <body>
 
 <header id="navbar">
   <div class="nav-container">
     <a href="/" class="logo-link">
-      <img src="public/images/GrubLogo_nobg.png" class="logo" alt="Rockland Grub logo">
+      <img src="/public/images/GrubLogo_nobg.png" class="logo" alt="Rockland Grub logo">
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="/">Home</a>
@@ -252,14 +254,14 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
       <a href="/contact">Contact Us</a>
       <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
     </nav>
-    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <section class="chef-intro" aria-label="Meet Chef Waree">
   <div class="chef-intro-inner">
     <div class="chef-intro-img-wrap">
-      <img class="chef-intro-img" src="public/images/Chef_Waree.jpg" alt="Chef Waree, owner of Rockland Grub, in the kitchen">
+      <img class="chef-intro-img" src="/public/images/Chef_Waree.jpg" alt="Chef Waree, owner of Rockland Grub, in the kitchen" decoding="async">
     </div>
     <div class="chef-intro-text">
       <p class="chef-intro-kicker">The heart behind the flavour · Southern Thai roots</p>
@@ -382,7 +384,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 
 <section class="dream-section reveal">
   <h2 class="dream-title">Come Taste the Dream</h2>
-  <img src="public/images/getgrubon.png" alt="Get Your Grub On graphic" class="grub-graphic">
+  <img src="/public/images/getgrubon.png" alt="Get Your Grub On graphic" class="grub-graphic" decoding="async">
   <div class="dream-actions">
     <a href="/menu" class="btn"><i class="fas fa-utensils"></i> View the Menu</a>
     <a href="tel:+18455353580" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
@@ -392,7 +394,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 <footer>
   <div class="footer-container">
     <div class="footer-col">
-      <img src="public/images/GrubLogo_nobg.png" class="footer-logo" alt="Rockland Grub">
+      <img src="/public/images/GrubLogo_nobg.png" class="footer-logo" alt="Rockland Grub" decoding="async">
       <p class="footer-tagline">Asian Fusion Cuisine by Chef Waree</p>
       <p class="footer-address">719 West Nyack Rd, Suite #1<br>West Nyack, NY 10994</p>
       <p class="footer-phone"><a href="tel:+18455353580">(845) 535-3580</a></p>
@@ -469,6 +471,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
     });
   }, { passive: true });
 })();
+</script>
+<script>
+  (()=>{const header=document.getElementById('navbar'),toggle=document.getElementById('burger');
+  if(header&&toggle){const sync=()=>toggle.setAttribute('aria-expanded',String(header.classList.contains('open')||document.getElementById('navLinks')?.classList.contains('open')||false));
+  new MutationObserver(sync).observe(header,{attributes:true,attributeFilter:['class']});
+  const links=document.getElementById('navLinks');if(links)new MutationObserver(sync).observe(links,{attributes:true,attributeFilter:['class']});sync();}
+  })();
 </script>
 </body>
 </html>

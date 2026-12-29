@@ -2,7 +2,9 @@
 
 Official website for Rockland Grub, developed and maintained by AliNQuality LLC.
 
-**Production:** https://rocklandgrubs.com
+**Development:** https://rocklandgrub-development.vercel.app
+
+**Production (untouched):** https://rocklandgrubs.com
 
 ## Technology Stack
 
@@ -10,13 +12,13 @@ Official website for Rockland Grub, developed and maintained by AliNQuality LLC.
 - CSS3
 - Vanilla JavaScript
 - Supabase
-- Apache / Hostinger
+- Vercel (development), Apache / Hostinger (legacy production)
 
 ## Local Development
 
-This project is a static website and does not require a build process or dependency installation.
+Run `npm install`, then `npm test` for notification unit tests and `npm run build` to generate `dist/` with optimized copies of the original photos. Serve `dist/` with a local web server. Vercel applies clean-URL rewrites and serves the serverless endpoints in `api/`.
 
-Use a local web server for development. Apache with rewrite support is recommended for testing production-style clean URLs.
+The development deployment uses a noindex header. Remove this development-only header when preparing a separately reviewed production migration.
 
 ## Development Guidelines
 
@@ -26,7 +28,7 @@ Use a local web server for development. Apache with rewrite support is recommend
 - Test desktop and mobile layouts before submitting changes.
 - Do not modify production database records during development.
 - Never commit private credentials or customer information.
-- Submit changes through pull requests for review.
+- Development changes go directly to this repository’s main branch; do not push to the production repository.
 
 ## Database
 

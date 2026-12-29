@@ -1,0 +1,41 @@
+/* Rockland Grub: fast, editorial cream-and-gold refresh. */
+:root { --bg:#fcf8ef; --bg-alt:#efe5d4; --text-light:#625f58; --accent-deep:#795617; --accent-text:#795617; --header-border:#e4d4b9; --radius:12px; }
+html { scroll-padding-top:92px; }
+body { font-family:'Source Sans 3',Arial,sans-serif; }
+h1,h2,h3,h4 { font-family:'Fraunces',Georgia,serif; }
+.reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+header#navbar { background:#fffdf9; border-bottom:1px solid #e4d4b9; backdrop-filter:none; }
+#navbar .nav-container { min-height:76px; }
+#navbar .logo { max-width:160px; }
+#navbar .nav-links>a.active,#navbar .nav-links>a:hover,#navbar .nav-dropdown-trigger:hover { color:#795617; }
+#navbar .order-link { background:#2c2c2c; color:#fff !important; border:1px solid #2c2c2c; border-radius:5px; padding:.65rem 1rem; }
+#navbar .order-link:hover { background:#795617; border-color:#795617; color:white !important; }
+#navbar .burger { border:0; background:none; padding:8px; }
+#navbar .burger span { background:#795617; }
+#navbar a:focus-visible,#navbar button:focus-visible,a:focus-visible,button:focus-visible { outline:3px solid #94722e; outline-offset:4px; }
+footer .footer-credit .ali-credit { color:#e4be8a; text-shadow:none; }
+footer .footer-credit .ali-credit:hover { color:#fff; text-shadow:none; }
+body.home-page .hero-refresh { grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr); gap:clamp(2.25rem,5vw,5.5rem); min-height:0; padding:clamp(3.4rem,7vw,6rem) max(5vw,1.25rem); background:#292520; color:#fcf8ef; }
+body.home-page .hero-refresh .hero-content { margin:0 auto; max-width:630px; gap:1.3rem; }
+body.home-page .hero-refresh .hero-headline { font-size:clamp(3.4rem,6.5vw,6.7rem); font-weight:600; line-height:1.01; letter-spacing:-.045em; color:#fcf8ef; }
+body.home-page .hero-refresh .hero-headline em { display:block; color:#e4be8a; font-weight:400; font-style:italic; }
+body.home-page .hero-refresh .hero-kicker,body.home-page .hero-refresh .hero-footnote i { color:#e4be8a; }
+body.home-page .hero-refresh .hero-kicker span { background:#e4be8a; }
+body.home-page .hero-refresh .hero-tagline,body.home-page .hero-refresh .hero-footnote { color:#f0e7d5; opacity:1; }
+body.home-page .hero-refresh .hero-actions { gap:.9rem; }
+body.home-page .hero-refresh .btn { color:#241c14; background:#e4be8a; border-color:#e4be8a; text-transform:none; font-size:1rem; border-radius:5px; }
+body.home-page .hero-refresh .btn:hover { background:#f6d9ad; border-color:#f6d9ad; color:#241c14; }
+body.home-page .hero-refresh .btn-outline { color:#fff6e7; background:transparent; border-color:#dfbc87; }
+body.home-page .hero-refresh .btn-outline:hover { color:#241c14; background:#e4be8a; }
+body.home-page .hero-text-link { color:#fff6e7; border-color:#dfbc87; }
+body.home-page .hero-visual { max-width:700px; padding:0 1rem 1.5rem 0; margin:auto; }
+body.home-page .hero-photo-frame { aspect-ratio:1.12; border-radius:10px 10px 58px 10px; box-shadow:12px 12px 0 #594c39; }
+body.home-page .hero-chef-note { border-radius:5px; left:-1.5rem; }
+body.home-page .hours-card { position:relative; margin-top:-1.4rem; z-index:2; }
+body.home-page .grub-edit-section { background:#efe5d4; }
+body.home-page .refresh-ribbon { display:none; }
+@media(max-width:1024px) { #navbar .nav-links { gap:.85rem; } #navbar .nav-links>a,#navbar .nav-dropdown-trigger { font-size:.88rem; } #navbar .order-link { padding:.55rem .65rem; } }
+@media(max-width:900px) { body.home-page .hero-refresh { grid-template-columns:1fr; gap:2.5rem; } body.home-page .hero-refresh .hero-content { width:100%; } body.home-page .hero-visual { width:100%; max-width:630px; } body.home-page .hero-chef-note { left:0; } }
+@media(max-width:768px) { #navbar .nav-links>a,#navbar .nav-dropdown-trigger { font-size:1rem; } #navbar .order-link { width:fit-content; } }
+@media(max-width:560px) { body.home-page .hero-refresh { padding:2.75rem 1.25rem 3rem; } body.home-page .hero-refresh .hero-headline { font-size:clamp(2.85rem,12vw,4.4rem); } body.home-page .hero-refresh .hero-actions { align-items:stretch; width:100%; flex-direction:column; } body.home-page .hero-refresh .btn { justify-content:center; } body.home-page .hero-visual { padding:0 .7rem 1.8rem 0; } body.home-page .hero-photo-frame { aspect-ratio:1.12; border-radius:8px 8px 36px 8px; box-shadow:8px 8px 0 #594c39; } body.home-page .hours-card { margin-top:0; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto !important; } }
