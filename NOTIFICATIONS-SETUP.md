@@ -44,3 +44,5 @@ For UPDATE webhooks, enable the old and new row payloads so the endpoint can det
 ## Controlled provider smoke test
 
 The isolated script `scripts/resend-smoke.cjs` exercises the real notification handler and Resend API with a synthetic approved reservation and a Resend simulated-delivery address. It creates no customer booking and is not part of normal builds. On 2026-12-29 Vercel reported HTTP 200, provider status accepted and a message ID. This confirms provider acceptance, not human-inbox receipt or actual Supabase webhook execution. Use a separately authorized developer inbox and verify development database isolation before a complete reservation/catering test.
+
+A separate explicitly authorized inbox test was also accepted by Resend (HTTP 200). The sending key returned HTTP 401 for the delivery-status lookup; confirmed inbox receipt must come from the recipient or the Resend workspace owning the key. The temporary recipient environment variable was disabled and automatic test execution removed after the single send. The script’s `--real-recipient` mode must only be used with a separately authorized test recipient.
