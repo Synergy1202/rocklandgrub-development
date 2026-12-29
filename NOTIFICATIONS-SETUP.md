@@ -1,6 +1,6 @@
 # Rockland Grub — development email notifications
 
-All configuration below belongs to the DEVELOPMENT Supabase project and Vercel Preview environment only.
+All configuration below belongs to the DEVELOPMENT Supabase project and the rocklandgrub-development Vercel project only. The stable test URL is https://rocklandgrub-development.vercel.app. Vercel calls this development project’s main-branch deployment the Production environment; do not confuse it with the client’s actual production website.
 
 ## Reservation approval flow
 
@@ -13,9 +13,9 @@ All configuration below belongs to the DEVELOPMENT Supabase project and Vercel P
 
 In the DEVELOPMENT Supabase project, open **SQL Editor**, open the repository migration [`20261219000000_staff_approval_reservations.sql`](https://github.com/Synergy1202/rocklandgrub-development/blob/launch/readiness-notifications/supabase/migrations/20261219000000_staff_approval_reservations.sql), copy the full SQL into a new query, and run it. It changes new reservation requests to `pending`, preserves existing records, keeps pending requests in availability calculations, and sets the capacity seed/fallback to 35. Verify `restaurant_config.total_capacity` is 35 before testing.
 
-## Vercel Preview environment variables
+## Vercel development project environment variables
 
-Set these on Preview only, then redeploy:
+Set these on the development project’s Production target for the stable test URL (and Preview only if testing preview branches), then redeploy:
 - `SUPABASE_URL` — development Supabase URL.
 - `SUPABASE_ANON_KEY` — development publishable/anon key.
 - `SUPABASE_SERVICE_ROLE_KEY` — development service-role secret, server-side only; never place it in browser code or chat. This is required for owner-managed staff invitations.
@@ -25,7 +25,7 @@ Set these on Preview only, then redeploy:
 
 ## Development Supabase Database Webhooks
 
-Create only these UPDATE webhooks in the development project. Method POST, URL the stable Preview branch alias plus `/api/notifications`, header `x-rockland-webhook-secret: <same secret>`.
+Create only these UPDATE webhooks in the development project. Method POST, URL `https://rocklandgrub-development.vercel.app/api/notifications`, header `x-rockland-webhook-secret: <same secret>`.
 
 1. `public.reservations` — UPDATE
 2. `public.catering_inquiries` — UPDATE
@@ -40,3 +40,7 @@ For UPDATE webhooks, enable the old and new row payloads so the endpoint can det
 - Submit a catering test inquiry. Confirm it appears as Pending and staff receive the dashboard alert; the customer should not receive an email yet.
 - Approve one catering inquiry and decline another. Confirm each customer receives the matching decision email.
 - Confirm the reservation test data is in the development project only.
+
+## Controlled provider smoke test
+
+The isolated script `scripts/resend-smoke.cjs` exercises the real notification handler and Resend API with a synthetic approved reservation and a Resend simulated-delivery address. It creates no customer booking and is not part of normal builds. On 2026-12-29 Vercel reported HTTP 200, provider status accepted and a message ID. This confirms provider acceptance, not human-inbox receipt or actual Supabase webhook execution. Use a separately authorized developer inbox and verify development database isolation before a complete reservation/catering test.
