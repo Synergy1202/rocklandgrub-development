@@ -65,7 +65,7 @@
       "destination": "/admin.html"
     }
   ],
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build && node scripts/resend-smoke.cjs --real-recipient",
   "outputDirectory": "dist",
   "headers": [
     {
