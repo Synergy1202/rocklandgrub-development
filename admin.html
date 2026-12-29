@@ -410,14 +410,15 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
 <style id="human-details-v3">html{overflow-x:clip}
 .nav-dropdown-trigger .fa-chevron-down{display:none}</style>
 <link rel="stylesheet" href="/public/css/development-refresh.css">
+<link rel="stylesheet" href="/public/css/restaurant-identity.css">
 </head>
-<body>
+<body class="grub-admin">
 
 <header class="admin-header">
   <div class="admin-nav">
     <a class="admin-brand" href="/">
       <img src="public/images/GrubLogo_nobg.png" alt="Rockland Grub logo">
-      <strong>Staff Admin</strong>
+      <strong>Grub service desk</strong>
     </a>
     <div class="admin-user" id="adminUser" style="display:none">
       <span class="live-status" id="liveStatus" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span class="live-label">Connecting…</span></span>
@@ -432,16 +433,16 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
 <main class="login-wrap" id="loginView">
   <section class="login-story" aria-label="Rockland Grub team workspace">
     <div class="login-story-content">
-      <span class="story-eyebrow">ROCKLAND GRUB · STAFF PORTAL</span>
-      <h1>Great hospitality starts behind the scenes.</h1>
-      <p>Welcome to your team workspace. Keep reservations moving, stay on top of private events, and make every guest experience count.</p>
-      <div class="story-footer">ONE TEAM. ONE GREAT EXPERIENCE.</div>
+      <span class="story-eyebrow">ROCKLAND GRUB</span>
+      <h1>Behind the pass.</h1>
+      <p>Manage table reservations, private events and guest messages in one place.</p>
+      
     </div>
   </section>
   <div class="login-card">
-    <span class="login-kicker">ROCKLAND GRUB · TEAM ACCESS</span>
-    <h2>Welcome back.</h2>
-    <p class="sub">Your service desk for reservations and private events. Sign in with your staff account to continue.</p>
+    <span class="login-kicker">STAFF ACCESS</span>
+    <h2>Sign in</h2>
+    <p class="sub">Use your authorized staff account.</p>
     <form id="loginForm" autocomplete="on">
       <div>
         <label for="login-email">Email</label>
@@ -470,18 +471,18 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
   </div>
 
   <div class="dash-heading">
-    <p class="dash-kicker">ROCKLAND GRUB · TEAM WORKSPACE</p>
-    <h1 class="dash-title">The day, at a glance.</h1>
-    <p class="dash-intro">Keep the floor moving and every private event on track.</p>
+    
+    <h1 class="dash-title">Service desk</h1>
+    <p class="dash-intro">Review requests and manage today’s service.</p>
   </div>
 
-  <nav class="tabs" role="tablist" aria-label="Admin sections">
+  <div class="admin-workspace"><nav class="tabs" role="tablist" aria-label="Admin sections">
     <button class="tab-btn on" data-tab="reservations" role="tab" aria-selected="true">Reservations <span class="tab-badge" id="badgeRes" aria-label="New reservations">0</span></button>
-    <button class="tab-btn" data-tab="catering" role="tab" aria-selected="false">Private Event Inquiries <span class="tab-badge" id="badgeInq" aria-label="New inquiries">0</span></button>
-    <button class="tab-btn" data-tab="contact" role="tab" aria-selected="false">Contact Messages <span class="tab-badge" id="badgeContact" aria-label="New contact messages">0</span></button>
-    <button class="tab-btn" data-tab="staff" role="tab" aria-selected="false" id="staffTab" hidden>Staff Management</button>
+    <button class="tab-btn" data-tab="catering" role="tab" aria-selected="false">Private events <span class="tab-badge" id="badgeInq" aria-label="New inquiries">0</span></button>
+    <button class="tab-btn" data-tab="contact" role="tab" aria-selected="false">Messages <span class="tab-badge" id="badgeContact" aria-label="New contact messages">0</span></button>
+    <button class="tab-btn" data-tab="staff" role="tab" aria-selected="false" id="staffTab" hidden>Team access</button>
   </nav>
-
+<div class="admin-panels">
   <!-- RESERVATIONS TAB -->
   <section class="tab-panel on" id="tab-reservations" role="tabpanel">
     <div class="toolbar">
@@ -508,7 +509,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
     </div>
 
     <div class="stats stats-4">
-      <div class="stat"><div class="stat-label">Seats available</div><div class="stat-value" id="statSeatsAvail">30/30</div><div class="stat-meta" id="statSeatsBreakdown">0 reserved · 0 private events</div></div>
+      <div class="stat"><div class="stat-label">Seats available</div><div class="stat-value" id="statSeatsAvail">—</div><div class="stat-meta" id="statSeatsBreakdown">Loading capacity…</div></div>
       <div class="stat"><div class="stat-label">Reservations</div><div class="stat-value" id="statResCount">0</div><div class="stat-meta">non-cancelled</div></div>
       <div class="stat"><div class="stat-label">Total covers</div><div class="stat-value" id="statResCovers">0</div><div class="stat-meta">sum of party sizes</div></div>
       <div class="stat"><div class="stat-label">Largest party</div><div class="stat-value" id="statResMax">—</div><div class="stat-meta">today's biggest table</div></div>
@@ -575,7 +576,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
   <section class="tab-panel" id="tab-contact" role="tabpanel"><div class="toolbar"><div><label for="contactStatusFilter">Status filter</label><select id="contactStatusFilter"><option value="">All messages</option><option value="pending">New</option><option value="contacted">Contacted</option><option value="resolved">Resolved</option></select></div><div><label for="contactSearch">Search</label><input id="contactSearch" type="text" placeholder="Name / email"></div><div><label for="contactRefresh">&nbsp;</label><button id="contactRefresh" class="btn btn-outline" type="button">Refresh</button></div></div><div class="table-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Received</th><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Status</th></tr></thead><tbody id="contactBody"></tbody></table></div><div class="mobile-cards" id="contactCards"></div><div class="empty-state" id="contactEmpty" style="display:none">No messages match this filter.</div></div></section>
 
   <section class="tab-panel" id="tab-staff" role="tabpanel" aria-labelledby="staffTab">
-    <div class="dash-heading"><p class="dash-kicker">OWNER CONTROLS</p><h2 class="dash-title">Manage your team.</h2><p class="dash-intro">Invite staff members and control access to the reservations workspace.</p></div>
+    <div class="dash-heading"><p class="dash-kicker">OWNER CONTROLS</p><h2 class="dash-title">Staff access</h2><p class="dash-intro">Invite staff members and control access to the reservations workspace.</p></div>
     <div class="table-card" style="padding:1.25rem;margin-bottom:1.25rem">
       <h3 style="margin-bottom:.75rem">Invite a staff member</h3>
       <form id="staffInviteForm" style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:end">
@@ -589,6 +590,7 @@ header.admin-header{position:sticky;top:0;z-index:100;background:var(--header-bg
       <div id="staffList" aria-live="polite">Loading team access…</div>
     </div>
   </section>
+</div></div>
 </main>
 
 <!-- Supabase client -->
@@ -605,7 +607,7 @@ const SUPABASE_URL      = 'https://zofyfidlacosputpbjms.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_KXifGhENieQFVRYFHoSD2Q_nCLcnnE2';
 
 // Development-only mode. Prevent this admin page from connecting to production Supabase.
-const DEMO_MODE = !location.hostname.endsWith('.vercel.app');
+const DEMO_MODE = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
 const DEMO_RESERVATIONS_KEY = 'rockland_grub_demo_reservations';
 const DEMO_CATERING_KEY = 'rockland_grub_demo_catering';
 function readDemoRows(key){
@@ -643,7 +645,11 @@ let realtimeBound = false;
 let notifyAsked  = false;
 
 function showLogin(message=''){
-  loginView.style.display = 'flex';
+  loginView.style.display = '';
+  const loginBtn = document.getElementById('loginBtn');
+  loginBtn.disabled = false;
+  loginBtn.innerHTML = '<i class="fas fa-right-to-bracket" aria-hidden="true"></i> Sign in';
+  document.getElementById('login-pwd').value = '';
   dashView.classList.remove('show');
   userBox.style.display = 'none';
   if (message) document.getElementById('loginError').textContent = message;
@@ -657,7 +663,7 @@ function showDash(email){
 
 /* ── Boot ── */
 let authStartPromise = null;
-if (!sb){
+if (!sb && DEMO_MODE){
   cfgWarn.style.display = 'block';
   // Demo mode is only available when no Supabase client is configured.
   showDash('development demo');
@@ -665,6 +671,8 @@ if (!sb){
   loadCapacity();
   loadReservations();
   loadCatering();
+} else if (!sb) {
+  showLogin('The staff service is unavailable. Please refresh and try again.');
 } else {
   sb.auth.getSession().then(({ data, error }) => {
     if (error) {

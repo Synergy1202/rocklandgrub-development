@@ -415,8 +415,9 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 @media(max-width:768px){.quick-nav{position:sticky;max-width:100%;}.quick-strip{padding-left:1rem;padding-right:1rem}}
 </style>
 <link rel="stylesheet" href="/public/css/development-refresh.css">
+<link rel="stylesheet" href="/public/css/restaurant-identity.css">
 </head>
-<body>
+<body class="grub-site grub-takehome">
 <noscript>
   <div class="noscript-banner">
     <strong>Heads up —</strong> search, filters, and the order cart need JavaScript. The tray menu is still readable below, or use the Print / Save PDF option when JavaScript is enabled.
@@ -429,7 +430,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     <nav class="nav-links" id="navLinks">
       <a href="/">Home</a>
       <div class="nav-dropdown">
-        <button class="nav-dropdown-trigger active" type="button">Menus <i class="fas fa-chevron-down"></i></button>
+        <button class="nav-dropdown-trigger active" type="button">Menus <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
         <div class="nav-dropdown-menu">
           <a href="/menu">Dine-In Menu</a>
           <a href="/takehome" class="active">Take Home Trays</a>
@@ -437,10 +438,10 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
         </div>
       </div>
       <a href="/reservations">Reservations</a>
-      <a href="/location">Our Location</a>
-      <a href="/about">About Us</a>
+      <a href="/location">Visit Us</a>
+      <a href="/about">Our Story</a>
       <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-utensils"></i> Order&nbsp;Online</a>
-      <a href="/contact">Contact Us</a>
+      <a href="/contact">Contact</a>
       <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
     </nav>
     <button class="burger" id="burger" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
@@ -451,7 +452,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <p class="hero-sub">Family-Style Half Trays · Plan 24–48 Hours Ahead</p>
+    <p class="hero-sub">FAMILY-STYLE SERVINGS · ORDER 24–48 HOURS AHEAD</p>
     <h1>Take Home Trays</h1>
     <div class="hero-ctas">
       <a href="tel:+18455353580" class="btn btn-gold"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
@@ -480,7 +481,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 <div class="call-banner reveal">
   <div class="call-banner-inner">
     <div>
-      <h2>Ready to Order?</h2>
+      <h2>Order a tray for pickup</h2>
       <p>Call to place your tray order — we'll confirm pickup time and walk you through anything.</p>
     </div>
     <a href="tel:+18455353580" class="btn"><i class="fas fa-phone-alt"></i> Call (845) 535-3580</a>
@@ -490,7 +491,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 <section class="tray-photo-story reveal" aria-label="A look inside Rockland Grub">
   <div class="tray-photo-copy">
     <span class="eyebrow">Made for sharing</span>
-    <h2>Bring a little Grub to the table.</h2>
+    <h2>Family-style food, to go.</h2>
     <p>From the kitchen to your gathering, Chef Waree's bold Asian-fusion flavours are made to be passed around.</p>
   </div>
   <figure class="tray-photo">

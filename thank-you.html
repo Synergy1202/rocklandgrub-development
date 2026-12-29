@@ -185,8 +185,9 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 <style id="human-details-v3">html{overflow-x:clip}
 .nav-dropdown-trigger .fa-chevron-down{display:none}</style>
 <link rel="stylesheet" href="/public/css/development-refresh.css">
+<link rel="stylesheet" href="/public/css/restaurant-identity.css">
 </head>
-<body>
+<body class="grub-site grub-thank-you">
 
 <header id="navbar">
   <div class="nav-container">
@@ -196,7 +197,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
     <nav class="nav-links" id="navLinks">
       <a href="/">Home</a>
       <div class="nav-dropdown">
-        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down"></i></button>
+        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
         <div class="nav-dropdown-menu">
           <a href="/menu">Dine-In Menu</a>
           <a href="/takehome">Take Home Trays</a>
@@ -204,12 +205,12 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
         </div>
       </div>
       <a href="/reservations">Reservations</a>
-      <a href="/location">Our Location</a>
-      <a href="/about">About Us</a>
+      <a href="/location">Visit Us</a>
+      <a href="/about">Our Story</a>
       <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer">
         <i class="fas fa-utensils"></i> Order&nbsp;Online
       </a>
-      <a href="/contact">Contact Us</a>
+      <a href="/contact">Contact</a>
       <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -219,12 +220,12 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
 
 <main>
  <section class="thanks-hero">
-  <div class="thanks-copy"><span class="thanks-kicker">A NOTE FROM ROCKLAND GRUB</span><h1>Thanks for <em>stopping by.</em></h1><p>We’re glad you found us. While our online inquiry and booking forms are taking a short break as we update our systems, the Grub experience is still just around the corner.</p></div>
-  <div class="thanks-photo"><img src="/public/images/Cooking.jpg" alt="Rockland Grub kitchen in action" decoding="async"><span class="thanks-photo-label">Made with heart · Chef Waree</span></div>
+  <div class="thanks-copy"><span class="thanks-kicker">ROCKLAND GRUB</span><h1>Thank <em>you.</em></h1><p>Thanks for visiting Rockland Grub online. Explore the menu, plan your visit or contact our restaurant team.</p></div>
+  <div class="thanks-photo"><img src="/public/images/Cooking.jpg" alt="Rockland Grub kitchen in action" decoding="async"><span class="thanks-photo-label">From the Grub kitchen</span></div>
  </section>
  <section class="thanks-main"><div class="thanks-main-inner">
-  <div class="thanks-notice" role="note"><span class="thanks-notice-icon" aria-hidden="true"><i class="fas fa-info"></i></span><div><strong>Need to reach the team?</strong><p>Online contact, reservation and private event inquiry forms are temporarily unavailable. For time-sensitive questions, please call the restaurant during opening hours.</p></div></div>
-  <div class="thanks-section-heading"><span>WHILE YOU'RE HERE</span><h2>There’s plenty to explore.</h2></div>
+  <div class="thanks-notice" role="note"><span class="thanks-notice-icon" aria-hidden="true"><i class="fas fa-info"></i></span><div><strong>Need to reach the team?</strong><p>For time-sensitive questions, please call the restaurant during opening hours.</p></div></div>
+  <div class="thanks-section-heading"><span>WHILE YOU'RE HERE</span><h2>Explore Grub</h2></div>
   <div class="thanks-actions-grid">
    <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><h3>Explore the menu</h3><p>Take a look at the dishes and flavours coming out of Chef Waree’s kitchen.</p><a href="/menu">View the dine-in menu</a></article>
    <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span><h3>Talk to our team</h3><p>Have a quick question? Give the restaurant a call during opening hours.</p><a href="tel:+18455353580">(845) 535-3580</a></article>
@@ -277,7 +278,7 @@ document.getElementById('burger').addEventListener('click', () =>
 
 document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
   btn.addEventListener('click', e => {
-    if (window.innerWidth <= 768) {
+    if (window.innerWidth <= 900) {
       e.preventDefault();
       btn.parentElement.classList.toggle('open');
     }

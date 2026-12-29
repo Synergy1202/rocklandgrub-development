@@ -457,3 +457,9 @@ document.addEventListener('click', e => {
 - [x] Nonblocking web fonts and deferred image decoding; catering hero no longer autoplays video; build optimizes copies of photos without altering original assets.
 - [x] Notification handler validates events, recipients and Resend response IDs, adds timeouts and distinguishes provider acceptance from delivery. Eight isolated unit tests pass.
 - [ ] Confirm stable development deployment, all live routes, mobile layout, actual webhook execution and Resend delivery. No production changes.
+
+## Restaurant identity and admin refresh (2026-12-29)
+- Reworked all twelve HTML pages with a shared screen-only identity stylesheet, original restaurant photographs, warm paper, deep green and rust accents, direct copy, and restrained borders rather than repeated cards.
+- Home leads with dine-in / takeout / event choices; menu and tray listings use ruled two-column editorial layouts; booking form comes before the reservation photo story; event, gallery, story, location and contact have purpose-specific treatments.
+- Admin uses an operational navigation rail on desktop and responsive tabs on smaller screens, a clear split staff sign-in, and compact readable stats and tables. Existing role checks, IDs, handlers, API and data operations are retained. Demo data is limited to local development; a hosted connection failure shows a login error.
+- Static HTML checks and inline JavaScript parsing pass on all 12 pages; notification unit tests pass 8/8. A real synthetic reservation email was confirmed in the authorized recipient's Gmail inbox. Actual database webhook-driven approvals and declines still need staff-authorized testing; no real bookings or production records were created.

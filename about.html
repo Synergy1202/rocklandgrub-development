@@ -227,8 +227,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 <style id="human-details-v3">html{overflow-x:clip}
 .nav-dropdown-trigger .fa-chevron-down{display:none}</style>
 <link rel="stylesheet" href="/public/css/development-refresh.css">
+<link rel="stylesheet" href="/public/css/restaurant-identity.css">
 </head>
-<body>
+<body class="grub-site grub-about">
 
 <header id="navbar">
   <div class="nav-container">
@@ -238,7 +239,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
     <nav class="nav-links" id="navLinks">
       <a href="/">Home</a>
       <div class="nav-dropdown">
-        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down"></i></button>
+        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
         <div class="nav-dropdown-menu">
           <a href="/menu">Dine-In Menu</a>
           <a href="/takehome">Take Home Trays</a>
@@ -246,12 +247,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
         </div>
       </div>
       <a href="/reservations">Reservations</a>
-      <a href="/location">Our Location</a>
-      <a href="/about" class="active">About Us</a>
+      <a href="/location">Visit Us</a>
+      <a href="/about" class="active">Our Story</a>
       <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer">
         <i class="fas fa-utensils"></i> Order&nbsp;Online
       </a>
-      <a href="/contact">Contact Us</a>
+      <a href="/contact">Contact</a>
       <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -264,9 +265,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
       <img class="chef-intro-img" src="/public/images/Chef_Waree.jpg" alt="Chef Waree, owner of Rockland Grub, in the kitchen" decoding="async">
     </div>
     <div class="chef-intro-text">
-      <p class="chef-intro-kicker">The heart behind the flavour · Southern Thai roots</p>
+      <p class="chef-intro-kicker">From Southern Thailand to West Nyack</p>
       <h1>Meet <span>Chef Waree.</span></h1>
-      <p class="chef-intro-tagline">One family kitchen. One big dream. A whole lot of Grub.</p>
+      <p class="chef-intro-tagline">The cook and owner behind Rockland Grub.</p>
       <div class="chef-intro-socials">
         <a href="https://www.instagram.com/grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
         <a href="https://www.facebook.com/Grubbywaree/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
@@ -282,24 +283,24 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 <section class="section reveal">
   <div class="section-inner">
     <p class="section-kicker" style="text-align:center">The journey</p>
-    <h2>A Dream Cooked to Life</h2>
-    <p class="lead">From a tiny café in Southern Thailand to a chef's line in West Nyack — Waree's path to her own kitchen.</p>
+    <h2>How Grub began</h2>
+    <p class="lead">A family café, a Pearl River pop-up, and a restaurant of her own.</p>
 
     <ul class="timeline">
       <li>
         <span class="tl-dot"></span>
         <h3>Southern Thailand · Age 8</h3>
-        <p>Washing towers of dishes, scrubbing floors, trimming mountains of morning-market vegetables — little Waree lived inside her parents' café. Each chore was a lesson, each aroma a promise that <em>one day the kitchen would be hers</em>.</p>
+        <p>Waree grew up helping in her parents’ café, washing dishes, preparing vegetables and learning the rhythms of the kitchen.</p>
       </li>
       <li>
         <span class="tl-dot"></span>
         <h3>Corporate Detour</h3>
-        <p>HR files, accounting ledgers, fluorescent lights. Good jobs — yet every lunch break she sketched menus in the margins of meeting notes, certain a cubicle could never contain her creativity.</p>
+        <p>Before opening her restaurant, she worked in HR and accounting. Her ambition to cook professionally stayed with her.</p>
       </li>
       <li>
         <span class="tl-dot"></span>
         <h3>Nov 2015 · Pearl River Pop-Up</h3>
-        <p>A five-foot cooking line in the back of a neighborhood bar became her laboratory. One sizzling wok, thirty adventurous regulars, and a tidal wave of word-of-mouth proved the dream could pay its own rent.</p>
+        <p>A five-foot cooking line in a neighborhood bar gave Waree a place to start her own food business.</p>
       </li>
       <li>
         <span class="tl-dot"></span>
@@ -323,7 +324,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 
 <section class="section reveal">
   <div class="section-inner">
-    <h2>What We Stand For</h2>
+    <h2>How we cook</h2>
     <p class="lead">Three principles guide every dish that leaves our kitchen.</p>
 
     <div class="values-grid">
@@ -383,7 +384,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 </section>
 
 <section class="dream-section reveal">
-  <h2 class="dream-title">Come Taste the Dream</h2>
+  <h2 class="dream-title">Come meet us in West Nyack</h2>
   <img src="/public/images/getgrubon.png" alt="Get Your Grub On graphic" class="grub-graphic" decoding="async">
   <div class="dream-actions">
     <a href="/menu" class="btn"><i class="fas fa-utensils"></i> View the Menu</a>
@@ -434,7 +435,7 @@ document.getElementById('burger').addEventListener('click', () =>
 
 document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
   btn.addEventListener('click', e => {
-    if (window.innerWidth <= 768) {
+    if (window.innerWidth <= 900) {
       e.preventDefault();
       btn.parentElement.classList.toggle('open');
     }

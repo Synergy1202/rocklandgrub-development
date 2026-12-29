@@ -299,8 +299,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 <style id="human-details-v3">html{overflow-x:clip}
 .nav-dropdown-trigger .fa-chevron-down{display:none}</style>
 <link rel="stylesheet" href="/public/css/development-refresh.css">
+<link rel="stylesheet" href="/public/css/restaurant-identity.css">
 </head>
-<body class="home-page">
+<body class="home-page grub-site grub-index">
 
 <header id="navbar">
   <div class="nav-container">
@@ -310,7 +311,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
     <nav class="nav-links" id="navLinks">
       <a href="/" class="active">Home</a>
       <div class="nav-dropdown">
-        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down"></i></button>
+        <button class="nav-dropdown-trigger" type="button">Menus <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
         <div class="nav-dropdown-menu">
           <a href="/menu">Dine-In Menu</a>
           <a href="/takehome">Take Home Trays</a>
@@ -318,12 +319,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
         </div>
       </div>
       <a href="/reservations">Reservations</a>
-      <a href="/location">Our Location</a>
-      <a href="/about">About Us</a>
+      <a href="/location">Visit Us</a>
+      <a href="/about">Our Story</a>
       <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer">
         <i class="fas fa-utensils"></i> Order&nbsp;Online
       </a>
-      <a href="/contact">Contact Us</a>
+      <a href="/contact">Contact</a>
       <a href="tel:+18455353580" class="header-phone" aria-label="Call (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>(845) 535-3580</span></a>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -332,9 +333,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
 
 <section class="hero hero-refresh">
   <div class="hero-content">
-    <p class="hero-kicker"><span></span> ASIAN FUSION · WEST NYACK, NEW YORK</p>
-    <h1 class="hero-headline">Big flavor.<em>Made to share.</em></h1>
-    <p class="hero-tagline">Southern Thai roots, bold Asian-fusion favorites, and warm hospitality from Chef Waree.</p>
+    <p class="hero-kicker"><span></span> CHEF WAREE’S KITCHEN · WEST NYACK, NY</p>
+    <h1 class="hero-headline">Southern Thai roots.<em>Rockland heart.</em></h1>
+    <p class="hero-tagline">At Grub, Chef Waree brings the flavors of her family kitchen to West Nyack, from steamed bao and curries to wok-fired noodles.</p>
     <div class="hero-actions" aria-label="Choose how to visit Rockland Grub">
       <a href="/reservations" class="btn"><i class="fas fa-calendar-check" aria-hidden="true"></i> Reserve a Table</a>
       <a href="/catering" class="btn btn-outline"><i class="fas fa-utensils" aria-hidden="true"></i> Book a Private Event</a>
@@ -348,7 +349,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
     </div>
     <div class="hero-chef-note">
       <img src="/public/images/Chef_Waree.jpg" alt="Chef Waree, owner and chef of Rockland Grub" decoding="async">
-      <div><span>THE HEART OF GRUB</span><strong>Chef Waree</strong><small>Southern Thai roots. West Nyack soul.</small></div>
+      <div><span>IN THE KITCHEN</span><strong>Chef Waree</strong><small>Chef &amp; owner</small></div>
     </div>
   </div>
 </section>
@@ -378,10 +379,99 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
   </div>
 </div>
 
+
+
+<section class="section grub-edit-section reveal" id="grub-edit">
+  <div class="section-inner">
+    <div class="grub-edit-heading">
+      
+      <h2>On the menu today</h2>
+      <p>Dine with us, order dinner to go, or plan a meal for the whole group.</p>
+    </div>
+    <div class="grub-edit-grid">
+      <a class="grub-edit-card grub-edit-menu" href="/menu"><strong>Dine-in menu</strong><span>Small plates, noodles, curries and more.</span></a>
+      <a class="grub-edit-card grub-edit-card-feature grub-edit-takeout" href="https://www.toasttab.com/grub-719-west-nyack-road" target="_blank" rel="noopener noreferrer">
+        <strong>Order Online</strong><span>Browse the menu and place your order through Toast.</span>
+      </a>
+      <a class="grub-edit-card grub-edit-party" href="/catering#party-menu-builder">
+        <strong>Build a Party Menu</strong><span>Choose a package, select dishes and put together your event menu.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<aside class="press-bar reveal">
+  <span class="press-bar-label">Featured In</span>
+  <div class="press-bar-items">
+    <a href="https://rcbizjournal.com/2021/10/19/restaurateur-builds-new-culinary-dream-in-old-bank-building/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-newspaper"></i> Rockland County Business Journal
+    </a>
+    <a href="https://dailyvoice.com/new-york/ramapo/lifestyle/eatery-offers-people-place-to-get-their-grub-on-at-new-rockland-locale/816651/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-newspaper"></i> Daily Voice
+    </a>
+    <a href="https://hudsonvalleyexplored.com/best-restaurants-in-rockland-county/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-newspaper"></i> Hudson Valley Explored
+    </a>
+  </div>
+</aside>
+
 <section class="section reveal">
   <div class="section-inner">
-    <h2>What People Are Saying</h2>
-    <p class="lead">Nine-plus years in West Nyack — and the locals keep telling us we're doing something right.</p>
+    <div class="feature-row">
+      <div class="feature-img">
+        <img src="/public/images/chef_image2.png" alt="Chef Waree at the kitchen line" loading="lazy" decoding="async">
+      </div>
+      <div class="feature-text">
+        <h2>From Waree’s family kitchen</h2>
+        <p>Chef Waree grew up in her parents’ café in Southern Thailand. After opening a small pop-up in Pearl River, she brought her own restaurant to West Nyack.</p>
+        <div class="feature-actions">
+          <a href="/about" class="btn"><i class="fas fa-utensils"></i> Meet Chef Waree</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt reveal">
+  <div class="section-inner">
+    <div class="feature-row reverse">
+      <div class="feature-img">
+        <img src="/public/images/perfect_for_dates.jpeg" alt="A candlelit table at Rockland Grub set for two" loading="lazy">
+      </div>
+      <div class="feature-text">
+        <h2>At the table</h2>
+        <p>Come for lunch or dinner, try something new from the menu, and settle in with your favorite people.</p>
+        <div class="feature-actions">
+          <a href="/gallery" class="btn btn-outline"><i class="fas fa-images"></i> Browse the Gallery</a>
+          <a href="/menu" class="btn"><i class="fas fa-book-open"></i> See the Menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-inner">
+    <div class="feature-row">
+      <div class="feature-img">
+        <img src="/public/images/catering_hero.jpg" alt="Private event spread at Rockland Grub" loading="lazy" decoding="async">
+      </div>
+      <div class="feature-text">
+        <h2>Bring everyone together</h2>
+        <p>Plan a birthday, work lunch or family gathering in our event space. For meals at home, order our family-style trays.</p>
+        <div class="feature-actions">
+          <a href="/catering" class="btn"><i class="fas fa-utensils"></i> Explore Private Events</a>
+          <a href="/takehome" class="btn btn-outline"><i class="fas fa-box"></i> Take-Home Trays</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section review-section reveal">
+  <div class="section-inner">
+    <h2>Read what our guests say</h2>
+    <p class="lead">Find us on your favorite review and social platforms.</p>
 
     <div class="platforms-grid">
       <a class="platform-card" href="https://www.google.com/maps?q=Rockland+Grub+West+Nyack" target="_blank" rel="noopener noreferrer">
@@ -410,111 +500,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{m
       </a>
     </div>
 
-    <div class="reviews-grid">
-      <div class="review-card">
-        Diners single out the bold spices and house-made sauces — Pad Thai and Drunken Noodles get name-checked again and again, often with a recommendation to order them medium-spicy at minimum.
-      </div>
-      <div class="review-card">
-        Regulars mention Chef Waree by name. She tends to come out of the kitchen to greet familiar faces, and first-time guests leave feeling like they've already been adopted.
-      </div>
-      <div class="review-card">
-        Take-out and party trays earn steady praise for arriving hot, generously portioned, and on time — even for last-minute office orders.
-      </div>
-      <div class="review-card">
-        Many describe it as their go-to for date nights and family birthdays alike: a small dining room with an open kitchen, ambient lighting, and food that holds up to the hype.
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section grub-edit-section reveal" id="grub-edit">
-  <div class="section-inner">
-    <div class="grub-edit-heading">
-      <p class="grub-edit-eyebrow">FROM OUR KITCHEN</p>
-      <h2>What are you planning?</h2>
-      <p>Ordering dinner tonight or putting together food for a group? Choose the option that works for you.</p>
-    </div>
-    <div class="grub-edit-grid">
-      <a class="grub-edit-card grub-edit-card-feature" href="https://www.toasttab.com/grub-719-west-nyack-road" target="_blank" rel="noopener noreferrer">
-        <span class="grub-edit-number">01</span><strong>Order Online</strong><span>Browse the menu and place your order through Toast.</span>
-      </a>
-      <a class="grub-edit-card" href="/catering#party-menu-builder">
-        <span class="grub-edit-number">02</span><strong>Build a Party Menu</strong><span>Choose a package, select dishes and put together your event menu.</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<aside class="press-bar reveal">
-  <span class="press-bar-label">Featured In</span>
-  <div class="press-bar-items">
-    <a href="https://rcbizjournal.com/2021/10/19/restaurateur-builds-new-culinary-dream-in-old-bank-building/" target="_blank" rel="noopener noreferrer">
-      <i class="fas fa-newspaper"></i> Rockland County Business Journal
-    </a>
-    <a href="https://dailyvoice.com/new-york/ramapo/lifestyle/eatery-offers-people-place-to-get-their-grub-on-at-new-rockland-locale/816651/" target="_blank" rel="noopener noreferrer">
-      <i class="fas fa-newspaper"></i> Daily Voice
-    </a>
-    <a href="https://hudsonvalleyexplored.com/best-restaurants-in-rockland-county/" target="_blank" rel="noopener noreferrer">
-      <i class="fas fa-newspaper"></i> Hudson Valley Explored
-    </a>
-  </div>
-</aside>
-
-<section class="section reveal">
-  <div class="section-inner">
-    <div class="feature-row">
-      <div class="feature-img">
-        <img src="/public/images/chef_image2.png" alt="Chef Waree at the kitchen line" loading="lazy" decoding="async">
-      </div>
-      <div class="feature-text">
-        <h2>Get Your Grub On <span class="dream-line">For a Dream Come True</span></h2>
-        <p>From family-run kitchens in Southern Thailand to a beloved pop-up in Pearl River, Chef Waree has chased one flavor-packed dream for over a decade. Today, that dream lives in West Nyack — and every plate is part of the story.</p>
-        <div class="feature-actions">
-          <a href="/about" class="btn"><i class="fas fa-utensils"></i> Meet Chef Waree</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt reveal">
-  <div class="section-inner">
-    <div class="feature-row reverse">
-      <div class="feature-img">
-        <img src="/public/images/perfect_for_dates.jpeg" alt="A candlelit table at Rockland Grub set for two" loading="lazy">
-      </div>
-      <div class="feature-text">
-        <h2>Our Food, Up Close</h2>
-        <p>Immerse yourself in a West Nyack culinary adventure where pan-Asian flavors, locally-sourced produce, and contemporary techniques collide on every plate.</p>
-        <div class="feature-actions">
-          <a href="/gallery" class="btn btn-outline"><i class="fas fa-images"></i> Browse the Gallery</a>
-          <a href="/menu" class="btn"><i class="fas fa-book-open"></i> See the Menu</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section reveal">
-  <div class="section-inner">
-    <div class="feature-row">
-      <div class="feature-img">
-        <img src="/public/images/catering_hero.jpg" alt="Private event spread at Rockland Grub" loading="lazy" decoding="async">
-      </div>
-      <div class="feature-text">
-        <h2>Turn Any Gathering Into a Grub-Fest</h2>
-        <p>From corporate luncheons to weddings to backyard birthdays — Rockland Grub builds wok-fired menus and private events designed around your guest list, your timing, and your budget.</p>
-        <div class="feature-actions">
-          <a href="/catering" class="btn"><i class="fas fa-utensils"></i> Explore Private Events</a>
-          <a href="/takehome" class="btn btn-outline"><i class="fas fa-box"></i> Take-Home Trays</a>
-        </div>
-      </div>
-    </div>
+    
   </div>
 </section>
 
 <section class="location-cta reveal">
-  <h2>Flavorful Journey, Every Visit</h2>
+  <h2>Find us in West Nyack</h2>
   <a class="map-thumb" href="https://www.google.com/maps?daddr=719+W+Nyack+Rd+Unit+1,+West+Nyack,+NY+10994" target="_blank" rel="noopener noreferrer">
     <img src="/public/images/map_image.JPG" alt="Map to Rockland Grub, 719 W Nyack Rd" loading="lazy" decoding="async">
   </a>
@@ -569,7 +560,7 @@ document.getElementById('burger').addEventListener('click', () =>
 
 document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
   btn.addEventListener('click', e => {
-    if (window.innerWidth <= 768) {
+    if (window.innerWidth <= 900) {
       e.preventDefault();
       btn.parentElement.classList.toggle('open');
     }
