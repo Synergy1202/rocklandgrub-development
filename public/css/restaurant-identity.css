@@ -115,10 +115,11 @@
 .grub-site:is(.grub-menu,.grub-takehome,.grub-catering,.grub-reservations) .hero .btn:not(.btn-outline){background:#e9bd83;color:#202e29;border-color:#e9bd83}
 .grub-site:is(.grub-menu,.grub-takehome,.grub-catering,.grub-reservations) .hero .btn-outline{color:#f8f1e5;border-color:#e9bd83}
 .grub-takehome .hero-content::after{content:none}
-.grub-menu .hero-bg{background-image:url('/public/images/gallery_pics/IMG_0030.jpg')}
+.grub-menu .hero-bg{background-image:url('/public/images/gallery_pics/image1.jpeg');background-position:center 48%}
 .grub-site:is(.grub-menu,.grub-takehome) .quick-nav{background:var(--grub-white);border-bottom:1px solid var(--grub-line);box-shadow:none}
 .grub-site:is(.grub-menu,.grub-takehome) .quick-strip a{border-radius:2px;font-weight:650}
 .grub-site:is(.grub-menu,.grub-takehome) .quick-strip a i{display:none}
+.grub-site:is(.grub-menu,.grub-takehome) .menu-toolbar .search-input{padding-left:2.5rem;padding-right:2.2rem}
 .grub-site:is(.grub-menu,.grub-takehome) .menu-toolbar{background:var(--grub-white);box-shadow:none;border-radius:2px;border-color:var(--grub-line)}
 .grub-site:is(.grub-menu,.grub-takehome) .menu-section{margin-bottom:2.4rem}
 .grub-site:is(.grub-menu,.grub-takehome) .section-header{background:transparent;border-bottom:2px solid var(--grub-green);justify-content:flex-start;padding-bottom:.65rem;margin-bottom:.85rem}
@@ -152,7 +153,7 @@
 .grub-catering .tier-card-head{text-align:left;display:block}
 .grub-catering .tier-card-head h3{font-size:2rem;color:var(--grub-green)}
 .grub-catering .inquiry-form,.grub-reservations .reserve-card,.grub-contact .contact-form-wrap{border-radius:2px;border:1px solid var(--grub-line);border-top:4px solid var(--grub-green);background:var(--grub-white);box-shadow:none}
-.grub-reservations .hero .reserve-hero-call{color:#f2d8b2}
+.grub-reservations .hero .reserve-hero-call{color:var(--grub-ink);background:var(--grub-gold);border-color:var(--grub-gold);border-radius:2px;box-shadow:none}.grub-reservations .hero .reserve-hero-call:hover{background:#f4d3a9;color:var(--grub-ink);transform:none;box-shadow:none}
 .grub-reservations .reservation-details-strip{max-width:1200px;margin:0 auto;background:transparent;box-shadow:none;border:0;border-bottom:1px solid var(--grub-line);border-radius:0;padding:1.15rem 1.5rem}
 .grub-reservations .reservation-detail-icon{border-radius:0;background:transparent;color:var(--grub-rust)}
 .grub-reservations .reserve-wrap{max-width:830px;padding-top:2rem;padding-bottom:2.5rem}
@@ -197,7 +198,7 @@
 
 /* Gallery is a photo gallery, not a second homepage. */
 .grub-gallery .hero:not(.hero-refresh){min-height:0;height:auto;position:relative;display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:clamp(3rem,6vw,5rem) max(1.3rem,5vw);background:var(--grub-green-dark);overflow:hidden}
-.grub-gallery .hero::before{content:"";position:absolute;inset:0 0 0 47%;background:url('/public/images/gallery_pics/IMG_0030.jpg') center/cover no-repeat}
+.grub-gallery .hero::before{content:"";position:absolute;inset:0 0 0 47%;background:url('/public/images/cover_image_catering.jpeg') center/cover no-repeat}
 .grub-gallery .hero::after{inset:0 45% 0 37%;background:linear-gradient(90deg,var(--grub-green-dark),transparent)}
 .grub-gallery .hero-content{width:46%;padding:0;max-width:600px;margin:0;text-align:left;position:relative;z-index:3}
 .grub-gallery .hero h1{font-size:clamp(3rem,6vw,5.6rem);letter-spacing:-.04em;line-height:1;color:#f7f1e5;text-align:left}
