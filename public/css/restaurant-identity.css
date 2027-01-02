@@ -354,3 +354,88 @@
 @media(max-width:900px){.grub-index.home-page .hero-refresh{min-height:clamp(490px,72vh,680px);padding:3rem 1.25rem}.grub-index.home-page .hero-refresh .hero-content{padding:1rem 0}.grub-index.home-page .hero-refresh .hero-headline{font-size:clamp(3.4rem,9vw,5.5rem);max-width:100%}}
 @media(max-width:520px){.grub-index.home-page .hero-refresh{min-height:500px;padding:2.5rem 1rem}.grub-index.home-page .hero-refresh .hero-background{object-position:62% center}.grub-index.home-page .hero-refresh .hero-headline{font-size:clamp(3rem,12vw,4.4rem)}.grub-index.home-page .hero-refresh .hero-actions{width:100%;max-width:340px;flex-direction:row;gap:.6rem}.grub-index.home-page .hero-refresh .hero-actions .btn{width:auto;flex:1 1 138px;min-width:0;min-height:48px;font-size:.96rem;padding:.75rem .9rem}}
 }
+
+/* Ordering and final responsive polish: one checkout, generous tap targets,
+   flexible action rows, and no collision between the tray list and mobile bar. */
+@media screen {
+.grub-site #navbar .nav-container,.grub-site #navbar .logo-link,.grub-site #navbar .nav-links{min-width:0}
+.grub-site #navbar .logo-link{flex:0 0 auto}
+.grub-site #navbar .nav-links{justify-content:flex-end}
+.grub-site #navbar .burger{min-width:44px;min-height:44px;align-items:center;justify-content:center;flex-shrink:0}
+.grub-index.home-page .hero-refresh .hero-actions{max-width:100%;align-items:stretch;gap:.8rem}
+.grub-index.home-page .hero-refresh .hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-width:175px;max-width:100%;min-height:54px;line-height:1.3;white-space:normal;text-align:center}
+.grub-site .hero .btn-order-online{background:#fffdfa!important;border:1px solid #fffdfa!important;color:#302820!important}
+.grub-site .hero .btn-order-online:hover{background:#f3e8d8!important;border-color:#dfbf91!important;color:#302820!important}
+.grub-site .hero .btn i,.mobile-action-bar a i,.order-online-btn i{flex-shrink:0}
+.grub-site .hero-ctas,.grub-site .feature-actions,.grub-site .cta-actions{max-width:100%;flex-wrap:wrap;align-items:center}
+.grub-site .hero-ctas .btn,.grub-site .feature-actions .btn,.grub-site .cta-actions .btn{max-width:100%;min-width:0;white-space:normal;line-height:1.35;text-align:center;justify-content:center}
+.grub-site .hero-content,.grub-site .section-inner,.grub-site .footer-col,.grub-site .form-row>*,
+.grub-site .hours-item>div,.grub-site .item-card,.grub-site .finder-card,.grub-site .order-item-name,
+.grub-site .grub-edit-card,.grub-site .feature-text,.grub-site .contact-intro-copy,.grub-site .chef-intro-copy{min-width:0}
+.grub-site :is(h1,h2,h3,h4,p,label,.item-card,.order-item-name,.footer-col){overflow-wrap:break-word}
+.grub-site .footer-col a,.grub-site .footer-address{overflow-wrap:anywhere}
+.grub-site .footer-col .social-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.grub-site .section-header h2,.grub-site .item-card h3{min-width:0;white-space:normal;line-height:1.3}
+.grub-site .card-footer{flex-wrap:wrap;min-width:0;gap:.5rem}
+.grub-site .card-footer .price,.grub-site .order-item-price{flex-shrink:0}
+.grub-site .quick-nav{top:78px;scrollbar-width:thin}
+.grub-site .quick-strip{max-width:none}
+.grub-site :is(.order-panel,.order-panel-foot,.order-items){min-width:0}
+.grub-site .order-panel{width:min(350px,calc(100vw - 24px));max-height:min(72vh,calc(100dvh - 155px));overflow-y:auto;overscroll-behavior:contain}
+.grub-site .order-items{min-height:3.5rem}
+.grub-site .order-panel-foot{padding:.75rem .85rem}
+.grub-site .order-item-name{overflow-wrap:anywhere}
+.grub-site .order-total-row{gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.grub-site .order-checkout-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+.grub-site .order-online-btn,.grub-site .order-checkout-actions .call-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;width:100%;padding:.65rem .8rem;border-radius:3px;line-height:1.3;font-size:.9rem;font-weight:700;text-align:center;text-decoration:none}
+.grub-site .order-online-btn{background:var(--grub-gold);color:var(--grub-charcoal);border:1px solid var(--grub-gold)}
+.grub-site .order-online-btn:hover{background:#cfa573;border-color:#cfa573}
+.grub-site .order-checkout-actions .call-btn{background:var(--grub-white);color:#624a30;border:1px solid #ab8b63}
+.grub-site .order-checkout-actions .call-btn:hover{background:#f2e4cf;transform:none}
+.grub-site .order-checkout-note{font-size:.79rem;line-height:1.4;max-width:100%;color:var(--text-secondary);margin:.55rem 0 0}
+.grub-admin .admin-header,.grub-admin .toolbar,.grub-admin .toolbar>div,.grub-admin .tab-panel,.grub-admin .table-card,.grub-admin .m-card,.grub-admin .stat{min-width:0}
+.grub-admin :is(.stat-label,.stat-meta,.dash-intro,.m-card dd,.login-card p){overflow-wrap:anywhere}
+.grub-admin .toolbar{flex-wrap:wrap;gap:.65rem;align-items:flex-end}
+.grub-admin .m-card dl{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
+@media(min-width:901px) {
+  .grub-site:is(.grub-menu,.grub-takehome,.grub-catering,.grub-reservations) .hero-content{width:46%;max-width:690px}
+  .grub-gallery .hero-content{width:44%}
+}
+@media(min-width:901px) and (max-width:1180px){
+  .grub-site #navbar .header-phone{display:none}
+  .grub-site #navbar .nav-links{gap:clamp(.7rem,1.2vw,.95rem)}
+}
+@media(max-width:900px){
+  .grub-site #navbar .nav-links{justify-content:flex-start;max-height:calc(100dvh - 74px)}
+  .grub-site #navbar .order-link{width:100%;min-height:46px}
+  .grub-site .quick-nav{top:74px}
+  .grub-site:is(.grub-menu,.grub-takehome,.grub-catering,.grub-reservations) .hero:not(.hero-refresh){display:flex;flex-direction:column-reverse;align-items:stretch;padding:0;min-height:0;height:auto;gap:0}
+  .grub-site:is(.grub-menu,.grub-takehome,.grub-catering,.grub-reservations) .hero-bg{position:relative;inset:auto;order:-1;min-height:205px;width:100%;height:clamp(205px,43vw,325px);background-position:center}
+  .grub-site:is(.grub-menu,.grub-takehome,.grub-catering,.grub-reservations) .hero-content{width:100%;padding:2rem clamp(1.15rem,4vw,2.5rem);max-width:none}
+  .grub-site:is(.grub-menu,.grub-takehome,.grub-catering,.grub-reservations) .hero h1{font-size:clamp(2.5rem,7vw,4rem);line-height:1.1}
+}
+@media(max-width:768px){
+  .grub-site{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+  .grub-site .mobile-call-bar.mobile-action-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--grub-charcoal);min-height:52px;border-top:1px solid #d8c3a3;box-shadow:0 -3px 15px #3028201a}
+  .grub-site .mobile-action-bar a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-width:0;min-height:52px;padding:.65rem .35rem;font-size:.95rem;letter-spacing:0;line-height:1.25;text-align:center;text-decoration:none;white-space:normal}
+  .grub-site .mobile-action-bar a i{margin:0;color:inherit}
+  .grub-site .mobile-action-call{color:#fffaf2;background:var(--grub-charcoal)}
+  .grub-site .mobile-action-order{background:var(--grub-gold);color:var(--grub-charcoal)}
+  .grub-site .mobile-action-bar:focus-within{transform:none}
+  .grub-site #order-fab{right:12px;bottom:calc(65px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px)}
+  .grub-site #navbar.open ~ #order-fab{visibility:hidden}
+  .grub-site .order-panel{max-height:min(70vh,calc(100dvh - 135px - env(safe-area-inset-bottom,0px)))}
+  .grub-site .footer-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+}
+@media(max-width:520px){
+  .grub-index.home-page .hero-refresh .hero-content{gap:.85rem}
+  .grub-index.home-page .hero-refresh .hero-headline{font-size:clamp(2.85rem,10.5vw,4.4rem);line-height:1.08}
+  .grub-index.home-page .hero-refresh .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,310px);gap:.55rem}
+  .grub-index.home-page .hero-refresh .hero-actions .btn{width:100%;min-width:0;min-height:48px;padding:.75rem 1rem}
+  .grub-site .footer-container{grid-template-columns:minmax(0,1fr)}
+  .grub-site .hero-ctas .btn{flex:1 1 130px;min-height:44px;padding:.7rem .65rem;font-size:.9rem}
+  .grub-admin #loginView .login-card{padding:1.35rem 1rem}
+  .grub-admin .toolbar>div{flex:1 1 125px;max-width:100%}
+  .grub-admin .m-card dl{column-gap:.5rem}
+}
+}

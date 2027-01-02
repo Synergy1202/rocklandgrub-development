@@ -207,7 +207,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
       <a href="/reservations">Reservations</a>
       <a href="/location">Visit Us</a>
       <a href="/about">Our Story</a>
-      <a href="https://www.toasttab.com/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer">
+      <a href="https://order.toasttab.com/online/grub-719-west-nyack-road" class="order-link" target="_blank" rel="noopener noreferrer">
         <i class="fas fa-utensils"></i> Order&nbsp;Online
       </a>
       <a href="/contact">Contact</a>
@@ -229,7 +229,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   <div class="thanks-actions-grid">
    <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><h3>Explore the menu</h3><p>Take a look at the dishes and flavours coming out of Chef Waree’s kitchen.</p><a href="/menu">View the dine-in menu</a></article>
    <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span><h3>Talk to our team</h3><p>Have a quick question? Give the restaurant a call during opening hours.</p><a href="tel:+18455353580">(845) 535-3580</a></article>
-   <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-utensils" aria-hidden="true"></i></span><h3>Order something good</h3><p>Enjoy Rockland Grub at home with online ordering through Toast.</p><a href="https://www.toasttab.com/grub-719-west-nyack-road" target="_blank" rel="noopener noreferrer">Order online</a></article>
+   <article class="thanks-action"><span class="thanks-action-icon"><i class="fas fa-utensils" aria-hidden="true"></i></span><h3>Order something good</h3><p>Enjoy Rockland Grub at home with online ordering through Toast.</p><a href="https://order.toasttab.com/online/grub-719-west-nyack-road" target="_blank" rel="noopener noreferrer">Order online</a></article>
   </div>
   <div class="thanks-bottom-cta"><p>Rather visit in person? We’re at 719 West Nyack Rd, Suite #1, West Nyack, NY.</p><a href="/location">Get directions</a></div>
  </div></section>
@@ -252,6 +252,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
       <h3>Explore</h3>
       <a href="/menu">Dine-In Menu</a>
       <a href="/takehome">Take Home Trays</a>
+      <a href="https://order.toasttab.com/online/grub-719-west-nyack-road" target="_blank" rel="noopener noreferrer">Order Online</a>
       <a href="/catering">Private Events</a>
       <a href="/gallery">Gallery</a>
       <a href="/reservations">Reservations</a>
@@ -293,9 +294,10 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <!-- Mobile-only Call CTA — slim sticky bar with scroll-aware hide. -->
-<a href="tel:+18455353580" class="mobile-call-bar" id="mobileCallBar" aria-label="Call (845) 535-3580 to reach Rockland Grub">
-  <i class="fas fa-phone-alt" aria-hidden="true"></i>(845) 535-3580 — Tap to Call
-</a>
+<div class="mobile-call-bar mobile-action-bar" id="mobileCallBar" role="navigation" aria-label="Quick actions">
+  <a class="mobile-action-call" href="tel:+18455353580" aria-label="Call Rockland Grub at (845) 535-3580"><i class="fas fa-phone-alt" aria-hidden="true"></i> Call Grub</a>
+  <a class="mobile-action-order" href="https://order.toasttab.com/online/grub-719-west-nyack-road" target="_blank" rel="noopener noreferrer"><i class="fas fa-utensils" aria-hidden="true"></i> Order Online</a>
+</div>
 <script>
 (function initMobileCallBar(){
   var bar = document.getElementById('mobileCallBar');

@@ -471,3 +471,10 @@ document.addEventListener('click', e => {
 - Updated dine-in prices, protein selection matrix, recommendation prices, take-home tray prices and order list values from supplied January menus. Both new menus are available as web-optimized, searchable-layout PDFs, linked from the respective menus. Private event PDF and packages retain their separate existing prices because no replacement event menu was supplied.
 - Branded customer decision emails with GRUB wordmark, Chef Waree signature, warm palette, restaurant address/phone and 12-hour clock. Spam/junk reminder moved to successful on-site reservation and catering submissions. All ten email handler tests pass.
 - Owner/staff role code already supports owner invitations and staff activation. Provision owner only in the verified development Supabase project; do not store any password in this repository or touch production. At time of edit, the connected Supabase account did not have access to the existing Grub project.
+
+
+### January 2 ordering and layout polish
+- The original restaurant checkout is Toast, verified at https://order.toasttab.com/online/grub-719-west-nyack-road. All public header, footer, mobile, and menu order links now point directly to that checkout. The site does not take payments or transfer planning lists to Toast.
+- Home hero has View the Menu, Order Online, and Reserve a Table actions. Take-home trays and both menu-list panels link to Toast as well as telephone ordering.
+- Toast has scheduled pickup and maintains its own menu, prices, availability and payments. Menu price changes on this website and in PDFs do not update the Toast catalog; obtain separate owner authorization before editing the live POS.
+- Shared stylesheet improved action wrapping, tablet split mastheads, safe-area mobile bar, menu-list panel scrolling, and admin text overflow.
