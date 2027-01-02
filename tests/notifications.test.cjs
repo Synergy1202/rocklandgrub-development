@@ -15,3 +15,12 @@ test('private event approval and decline each send',async()=>{assert.equal((awai
 test('unrelated changes are ignored',async()=>{assert.equal((await run(payload('reservations','UPDATE','seated','confirmed'))).body.ignored,true);assert.equal(calls.length,0)});
 test('email is not sent without a valid recipient',async()=>{let p=payload();p.record.email='';assert.equal((await run(p)).body.reason,'missing_valid_customer_email');assert.equal(calls.length,0)});
 test('unconfigured or provider failure does not report success',async()=>{delete process.env.RESEND_API_KEY;assert.equal((await run(payload())).code,503);process.env.RESEND_API_KEY='fake-test-key';global.fetch=async()=>({ok:false,status:403,json:async()=>({name:'validation_error'})});assert.equal((await run(payload())).code,502)});
+test('branded approval email uses a 12-hour clock and no inbox warning',async()=>{
+  await run(payload());const body=JSON.parse(calls[0].params.body);
+  assert.match(body.html,/6:00 PM/);assert.match(body.html,/Chef Waree/);assert.match(body.html,/WEST NYACK/);
+  assert.doesNotMatch(body.html,/18:00|spam or junk/i);
+});
+test('midnight and noon are formatted correctly',async()=>{
+  const p=payload();p.record.time_slot='00:30:00';await run(p);assert.match(JSON.parse(calls[0].params.body).html,/12:30 AM/);
+  p.record.time_slot='12:00:00';await run(p);assert.match(JSON.parse(calls[1].params.body).html,/12:00 PM/);
+});

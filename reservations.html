@@ -404,7 +404,7 @@ footer{background-color:var(--footer-bg);color:var(--footer-text);padding:3.5rem
   <div class="confirm-card" id="confirmCard">
     <div class="confirm-icon"><i class="fas fa-check"></i></div>
     <h2 id="confirmTitle">Reservation request received</h2>
-    <p id="confirmMessage">Thanks — your request has been received. Our team will review it and email you once your table is approved. Your reservation is not confirmed yet.</p>
+    <p id="confirmMessage">Thank you! Your reservation request has been received. Our team will email you after reviewing it. If you do not receive an update, please check your spam or junk folder. Your reservation is not confirmed yet.</p>
     <div class="confirm-details" id="confirmDetails"></div>
     <div class="confirm-actions">
       <a href="/menu" class="btn btn-gold"><i class="fas fa-book-open"></i> Browse Menu</a>
@@ -1019,7 +1019,7 @@ async function attemptInsert(payload){
   document.getElementById('confirmTitle').textContent = DEMO_MODE ? 'Preview booking saved' : 'Reservation request received';
   document.getElementById('confirmMessage').textContent = DEMO_MODE
     ? 'This test booking is stored only in this browser. It has not been sent to Rockland Grub or reserved as a real table.'
-    : 'Thank you for choosing Rockland Grub. We look forward to welcoming you.';
+    : 'Thank you for choosing Grub! Your request is pending review, not confirmed yet. Look out for our email with your reservation decision. If you do not receive an update, check your spam or junk folder.';
   const dateLabel = new Date(selectedDate + 'T12:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
   document.getElementById('confirmDetails').innerHTML =
     `<p><strong>Date:</strong> ${dateLabel}</p>` +
